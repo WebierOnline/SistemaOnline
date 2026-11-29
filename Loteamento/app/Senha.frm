@@ -35,6 +35,51 @@ Begin VB.Form Senha
       Top             =   2040
       Width           =   1635
    End
+   Begin VB.Label lblVersao 
+      Alignment       =   1  'Right Justify
+      Appearance      =   0  'Flat
+      AutoSize        =   -1  'True
+      BackColor       =   &H80000005&
+      BackStyle       =   0  'Transparent
+      Caption         =   "000"
+      BeginProperty Font 
+         Name            =   "Arial"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00FFFFFF&
+      Height          =   210
+      Left            =   4110
+      TabIndex        =   5
+      Top             =   3480
+      Width           =   270
+   End
+   Begin VB.Label lblCopyright 
+      Appearance      =   0  'Flat
+      AutoSize        =   -1  'True
+      BackColor       =   &H80000005&
+      BackStyle       =   0  'Transparent
+      Caption         =   "000"
+      BeginProperty Font 
+         Name            =   "Arial"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00FFFFFF&
+      Height          =   210
+      Left            =   60
+      TabIndex        =   4
+      Top             =   3480
+      Width           =   270
+   End
    Begin VB.Label Label5 
       AutoSize        =   -1  'True
       BackStyle       =   0  'Transparent
@@ -48,6 +93,7 @@ Begin VB.Form Senha
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
+      ForeColor       =   &H00FFFFFF&
       Height          =   195
       Left            =   1680
       TabIndex        =   3
@@ -67,6 +113,7 @@ Begin VB.Form Senha
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
+      ForeColor       =   &H00FFFFFF&
       Height          =   195
       Left            =   1800
       TabIndex        =   2
@@ -106,7 +153,7 @@ End Sub
 Private Sub Entrar()
    Dim sSQL As String
    Dim r As ADODB.Recordset
-   Dim codUsuario As Long, nomeUsuario As String
+   Dim CodUsuario As Long, nomeUsuario As String
    Dim nivelAcesso As Integer
    
    Static Tag As Byte
@@ -115,11 +162,11 @@ Private Sub Entrar()
    If cboUsuario.Text = "" Then Exit Sub
    
    'Recupera o código e o login do usuário
-   codUsuario = cboUsuario.ItemData(cboUsuario.ListIndex)
+   CodUsuario = cboUsuario.ItemData(cboUsuario.ListIndex)
    nomeUsuario = cboUsuario.Text
    
    'Consulta os dados do usuário
-   sSQL = "SELECT login, senha, nivel FROM usuario WHERE (codigo = " & codUsuario & ")"
+   sSQL = "SELECT login, senha, nivel FROM usuario WHERE (codigo = " & CodUsuario & ")"
    Set r = dbData.OpenRecordset(sSQL)
    
    If r.BOF And r.RecordCount = 0 Then
@@ -152,7 +199,7 @@ Private Sub Entrar()
    Set r = Nothing
 
    'Licença online (painel de licenças): bloqueia por falta de pagamento, com o Pix para liberar na hora
-   If Not VerificarLicencaOnline(codUsuario) Then
+   If Not VerificarLicencaOnline(CodUsuario) Then
       EncerrarPrograma
       End
    End If
@@ -164,7 +211,7 @@ Private Sub Entrar()
    
    'Carrega o form principal
    Load Tela_Principal
-   Tela_Principal.txtCodFuncionario.Text = codUsuario
+   Tela_Principal.txtCodFuncionario.Text = CodUsuario
    Tela_Principal.StatusBar1.Panels(2).Text = nomeUsuario
    Tela_Principal.txtNivel.Text = nivelAcesso
    Tela_Principal.Show
@@ -188,12 +235,12 @@ End Sub
 Private Sub cboUsuario_Validate(Cancel As Boolean)
    Dim sSQL As String
    Dim r As ADODB.Recordset
-   Dim codUsuario As Long
+   Dim CodUsuario As Long
    
    If cboUsuario.ListIndex = -1 Then Exit Sub
    If cboUsuario.Text = "" Then Exit Sub
    
-   sSQL = "SELECT senha FROM usuario WHERE (codigo = " & codUsuario & ");"
+   sSQL = "SELECT senha FROM usuario WHERE (codigo = " & CodUsuario & ");"
    Set r = dbData.OpenRecordset(sSQL)
    
    If IsNull(r("senha")) Then
@@ -223,6 +270,9 @@ Private Sub Form_Load()
    CenterForm Me, Width, Height
    Set moCombo = New cComboHelper
    pListarUsuarios
+   
+lblVersao.Caption = "Versão: " & Trim(Str(App.Major)) & "." & Trim(Str(App.Minor)) & "." & Trim(Str(App.Revision))
+lblCopyright.Caption = "Online.Info Sistemas (1998 - " & Year(Now) & ")"
 End Sub
 
 Private Sub txtSenha_KeyDown(KeyCode As Integer, Shift As Integer)

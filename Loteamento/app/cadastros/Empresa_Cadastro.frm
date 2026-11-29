@@ -510,6 +510,15 @@ Begin VB.Form Empresa_Cadastro
          _Version        =   393216
          PromptChar      =   "_"
       End
+      Begin VB.ComboBox cboTipoDoc
+         Height          =   315
+         Left            =   3270
+         Style           =   2  'Dropdown List
+         TabIndex        =   99
+         ToolTipText     =   "Escolha CNPJ (empresa) ou CPF (pessoa fisica)"
+         Top             =   700
+         Width           =   1000
+      End
       Begin MSMask.MaskEdBox mskTelefone 
          Height          =   285
          Left            =   1320
@@ -889,6 +898,8 @@ End Type
 
 Private moCombo As cComboHelper
 Private Caminho As String
+Private mTipoDoc As String            'CNPJ ou CPF (cboTipoDoc)
+Private mCarregandoDoc As Boolean     'True enquanto o campo e preenchido por codigo
 
 Private Function Inserir_Dados() As Boolean
 Dim sSQL As String
@@ -901,7 +912,7 @@ If txtpICMSSN.Text = "" Then txtpICMSSN.Text = 0
 'Comando de inclusão
 sSQL = "INSERT INTO empresa (" & _
    "fantasia, razao, cnpj, ie, endereco, cidade, estado, telefone, celular, cep, email, caminho, CodigoIBGE, CRT, DiretorioXML, CertificadoDigital, NFCeIDToken, NFCeCSC, LicencaDLL, BAIRRO, AmbienteNF, pCreditoICMSSimplesNacional, numero, InscricaoMunicipal) VALUES ('" & _
-   txtFantasia.Text & "', '" & txtRazao.Text & "', '" & mskCNPJ.Text & "', '" & txtIE.Text & "', '" & _
+   txtFantasia.Text & "', '" & txtRazao.Text & "', '" & DocParaGravar() & "', '" & txtIE.Text & "', '" & _
    txtEndereco.Text & "', '" & cboCidade.Text & "', '" & cboEstado.Text & "', '" & mskTelefone.Text & "', '" & mskCelular.Text & "','" & _
    mskCep.Text & "', '" & txtEmail.Text & "', '" & txtCaminho.Text & "', " & txtCodigoIBGE.Text & ", " & txtCRT.Text & ", '" & txtDiretorioXML.Text & "', '" & txtCertificadoDigital.Text & "', '" & LPad(txtNFCeIDToken.Text, 6, "0") & "', '" & txtNFCeCSC.Text & "', '" & txtLicencaDLL.Text & "', '" & txtBairro.Text & "', " & txtAmbienteNF.Text & ", " & FSQL(txtpICMSSN.Text, 2) & ", " & txtNum.Text & ", '" & txtIM.Text & "')"
 
@@ -952,7 +963,7 @@ Private Function Atualizar_Dados() As Boolean
    sSQL = "UPDATE empresa SET " & _
       "fantasia = '" & txtFantasia.Text & "', " & _
       "razao = '" & txtRazao.Text & "', " & _
-      "cnpj = '" & mskCNPJ.Text & "', " & _
+      "cnpj = '" & DocParaGravar() & "', " & _
       "ie = '" & txtIE.Text & "', " & _
       "endereco = '" & txtEndereco.Text & "', " & _
       "bairro = '" & txtBairro.Text & "', " & _
@@ -992,8 +1003,7 @@ End Function
 Private Sub Limpar_Objetos()
    txtFantasia.Text = ""
    txtRazao.Text = ""
-   mskCNPJ.Mask = ""
-   mskCNPJ.Text = ""
+   AplicarTipoDoc "CNPJ", ""
    txtIE.Text = ""
    txtEndereco.Text = ""
    txtBairro.Text = ""
@@ -1024,7 +1034,7 @@ Private Sub Mostrar_Dados(rTabela As ADODB.Recordset)
    If Not rTabela Is Nothing Then
       txtFantasia.Text = rTabela("fantasia")
       txtRazao.Text = rTabela("razao")
-      mskCNPJ.Text = rTabela("cnpj")
+      MostrarDoc ValidateNull(rTabela("cnpj"))
       txtIE.Text = ValidateNull(rTabela("ie"))
       txtEndereco.Text = rTabela("endereco")
       txtBairro.Text = rTabela("bairro")
@@ -1190,6 +1200,7 @@ End Sub
 
 Private Sub cmdAlterar_Click()
    If txtFantasia.Text = "" Or txtRazao.Text = "" Or cboCidade.Text = "" Then Exit Sub
+   If Not ValidarDoc Then Exit Sub
    
    'Não é necessário consulta o registro antes de atualiza-lo
    'sSQL = "SELECT * FROM empresa ORDER BY fantasia;"
@@ -1297,6 +1308,7 @@ Dim r As ADODB.Recordset
 
 'Se os dados não foram informados, sai da rotina
 If txtFantasia.Text = "" Or txtRazao.Text = "" Or cboCidade.Text = "" Then Exit Sub
+If Not ValidarDoc Then Exit Sub
 
 'Faz a inserção de forma direta e verifica se houve algum erro
 If Not Inserir_Dados Then
@@ -1314,6 +1326,12 @@ Private Sub Form_Load()
    Dim totalRegistros As Long
    
    Set moCombo = New cComboHelper
+
+   If cboTipoDoc.ListCount = 0 Then
+      cboTipoDoc.AddItem "CNPJ"
+      cboTipoDoc.AddItem "CPF"
+   End If
+   AplicarTipoDoc "CNPJ", ""
    
    Caminho = appPathApp
    
@@ -1382,15 +1400,169 @@ Private Sub mskCep_LostFocus()
    End If
 End Sub
 
+'------------------------------------------------------------ CNPJ / CPF
+'O usuario escolhe o tipo (cboTipoDoc) e o campo mskCNPJ troca o rotulo e a mascara.
+'Grava na coluna CNPJ, formatado (CNPJ: 18 caracteres, CPF: 14). O modulo de licenca usa so os digitos (11 ou 14).
+Private Function SoDigitosDoc(ByVal s As String) As String
+   Dim i As Long
+   Dim c As String
+   For i = 1 To Len(s)
+      c = Mid$(s, i, 1)
+      If c >= "0" And c <= "9" Then SoDigitosDoc = SoDigitosDoc & c
+   Next
+End Function
+
+Private Function FormatarDoc(ByVal sDig As String, ByVal sTipo As String) As String
+   If sTipo = "CPF" Then
+      FormatarDoc = Left$(sDig, 3) & "." & Mid$(sDig, 4, 3) & "." & Mid$(sDig, 7, 3) & "-" & Mid$(sDig, 10, 2)
+   Else
+      FormatarDoc = Left$(sDig, 2) & "." & Mid$(sDig, 3, 3) & "." & Mid$(sDig, 6, 3) & "/" & Mid$(sDig, 9, 4) & "-" & Mid$(sDig, 13, 2)
+   End If
+End Function
+
+Private Sub AplicarTipoDoc(ByVal sTipo As String, ByVal sDigitos As String)
+   'ajusta o combo, o rotulo e a mascara ao tipo; sDigitos = numero a mostrar ("" = campo vazio)
+   Dim lTam As Long
+   mCarregandoDoc = True
+   mTipoDoc = sTipo
+   If sTipo = "CPF" Then lTam = 11 Else lTam = 14
+   Label3.Caption = sTipo & ":"
+   If cboTipoDoc.ListCount >= 2 Then
+      If sTipo = "CPF" Then cboTipoDoc.ListIndex = 1 Else cboTipoDoc.ListIndex = 0
+   End If
+   'sem mascara enquanto digita: o numero e formatado ao sair do campo (mskCNPJ_LostFocus)
+   mskCNPJ.Mask = ""
+   mskCNPJ.Text = ""
+   If Len(sDigitos) = lTam Then mskCNPJ.Text = FormatarDoc(sDigitos, sTipo)
+   mCarregandoDoc = False
+End Sub
+
+Private Sub MostrarDoc(ByVal sValor As String)
+   'mostra o numero gravado, escolhendo CPF ou CNPJ pela quantidade de digitos
+   Dim sDig As String
+   sDig = SoDigitosDoc(sValor)
+   If Len(sDig) = 11 Then
+      AplicarTipoDoc "CPF", sDig
+   ElseIf Len(sDig) = 14 Then
+      AplicarTipoDoc "CNPJ", sDig
+   Else
+      'valor antigo fora do padrao: mostra como esta (sem mascara) para nao perder o conteudo
+      AplicarTipoDoc "CNPJ", ""
+      mskCNPJ.Mask = ""
+      mskCNPJ.Text = sValor
+   End If
+End Sub
+
+Private Function TamanhoDoc() As Long
+   If mTipoDoc = "CPF" Then TamanhoDoc = 11 Else TamanhoDoc = 14
+End Function
+
+Private Function DocParaGravar() As String
+   'digitos completos: grava formatado; vazio: grava vazio; valor fora do padrao (antigo): grava como esta
+   Dim sDig As String
+   sDig = SoDigitosDoc(mskCNPJ.Text)
+   If Len(sDig) = 0 Then
+      DocParaGravar = ""
+   ElseIf Len(sDig) = TamanhoDoc() Then
+      DocParaGravar = FormatarDoc(sDig, mTipoDoc)
+   Else
+      DocParaGravar = mskCNPJ.Text
+   End If
+End Function
+
+Private Function CpfValido(ByVal d As String) As Boolean
+   Dim i As Long, s As Long, r As Long
+   s = 0
+   For i = 1 To 9
+      s = s + Val(Mid$(d, i, 1)) * (11 - i)
+   Next
+   r = (s * 10) Mod 11
+   If r = 10 Then r = 0
+   If r <> Val(Mid$(d, 10, 1)) Then Exit Function
+   s = 0
+   For i = 1 To 10
+      s = s + Val(Mid$(d, i, 1)) * (12 - i)
+   Next
+   r = (s * 10) Mod 11
+   If r = 10 Then r = 0
+   CpfValido = (r = Val(Mid$(d, 11, 1)))
+End Function
+
+Private Function CnpjValido(ByVal d As String) As Boolean
+   Dim p1 As Variant, p2 As Variant
+   Dim i As Long, s As Long, r As Long
+   p1 = Array(5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2)
+   p2 = Array(6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2)
+   s = 0
+   For i = 0 To 11
+      s = s + Val(Mid$(d, i + 1, 1)) * p1(i)
+   Next
+   r = s Mod 11
+   If r < 2 Then r = 0 Else r = 11 - r
+   If r <> Val(Mid$(d, 13, 1)) Then Exit Function
+   s = 0
+   For i = 0 To 12
+      s = s + Val(Mid$(d, i + 1, 1)) * p2(i)
+   Next
+   r = s Mod 11
+   If r < 2 Then r = 0 Else r = 11 - r
+   CnpjValido = (r = Val(Mid$(d, 14, 1)))
+End Function
+
+Private Function ValidarDoc() As Boolean
+   'campo vazio passa; preenchido precisa estar completo e com os digitos verificadores certos
+   Dim sDig As String
+   Dim lTam As Long
+   ValidarDoc = True
+   sDig = SoDigitosDoc(mskCNPJ.Text)
+   If Len(sDig) = 0 Then Exit Function
+   If mTipoDoc = "CPF" Then lTam = 11 Else lTam = 14
+   If Len(sDig) <> lTam Then
+      MsgBox "Informe o " & mTipoDoc & " completo (" & lTam & " digitos).", vbInformation, "Cadastro da Empresa"
+      ValidarDoc = False
+   ElseIf mTipoDoc = "CPF" And Not CpfValido(sDig) Then
+      MsgBox "CPF invalido: confira os numeros digitados.", vbInformation, "Cadastro da Empresa"
+      ValidarDoc = False
+   ElseIf mTipoDoc <> "CPF" And Not CnpjValido(sDig) Then
+      MsgBox "CNPJ invalido: confira os numeros digitados.", vbInformation, "Cadastro da Empresa"
+      ValidarDoc = False
+   End If
+   If Not ValidarDoc Then mskCNPJ.SetFocus
+End Function
+
+Private Sub mskCNPJ_GotFocus()
+   'ao entrar no campo mostra so os digitos (mais facil de corrigir) e seleciona tudo
+   Dim sDig As String
+   sDig = SoDigitosDoc(mskCNPJ.Text)
+   If Len(sDig) = TamanhoDoc() Then mskCNPJ.Text = sDig
+   mskCNPJ.SelStart = 0
+   mskCNPJ.SelLength = Len(mskCNPJ.Text)
+End Sub
+
 Private Sub mskCNPJ_KeyPress(KeyAscii As Integer)
-   mskCNPJ.Mask = "##.###.###/####-##"
+   'so numeros, ate o tamanho do tipo escolhido (CNPJ 14, CPF 11)
+   If KeyAscii = 8 Then Exit Sub
+   If KeyAscii < 48 Or KeyAscii > 57 Then
+      KeyAscii = 0
+   ElseIf mskCNPJ.SelLength = 0 And Len(SoDigitosDoc(mskCNPJ.Text)) >= TamanhoDoc() Then
+      KeyAscii = 0
+   End If
 End Sub
 
 Private Sub mskCNPJ_LostFocus()
-   If mskCNPJ.Text = "__.___.___/____-__" Then
-      mskCNPJ.Mask = ""
-      mskCNPJ.Text = ""
-   End If
+   'ao perder o foco, formata o numero (CNPJ 00.000.000/0000-00 ou CPF 000.000.000-00)
+   Dim sDig As String
+   If mCarregandoDoc Then Exit Sub
+   sDig = SoDigitosDoc(mskCNPJ.Text)
+   If Len(sDig) = TamanhoDoc() Then mskCNPJ.Text = FormatarDoc(sDig, mTipoDoc)
+End Sub
+
+Private Sub cboTipoDoc_Click()
+   If mCarregandoDoc Then Exit Sub
+   If cboTipoDoc.ListIndex < 0 Then Exit Sub
+   If cboTipoDoc.Text = mTipoDoc Then Exit Sub
+   AplicarTipoDoc cboTipoDoc.Text, ""
+   mskCNPJ.SetFocus
 End Sub
 
 Private Sub mskTelefone_KeyPress(KeyAscii As Integer)
