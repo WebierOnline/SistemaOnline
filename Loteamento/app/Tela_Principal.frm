@@ -770,6 +770,9 @@ Begin VB.MDIForm Tela_Principal
       Begin VB.Menu Menu_CAD_Empresa 
          Caption         =   "&Licença"
       End
+      Begin VB.Menu Menu_Sistema_PagarLicenca 
+         Caption         =   "&Pagar mensalidade (Pix)"
+      End
       Begin VB.Menu menuseparar1 
          Caption         =   "-"
       End
@@ -1110,6 +1113,11 @@ End Sub
 
 Private Sub Menu_CAD_Empresa_Click()
 Empresa_Cadastro.Show
+End Sub
+
+Private Sub Menu_Sistema_PagarLicenca_Click()
+   'Antecipar a mensalidade pelo Pix (painel de licenças)
+   LicPagarMensalidade Val(txtCodFuncionario.Text)
 End Sub
 
 Private Sub Menu_CAD_Faturas_Click()

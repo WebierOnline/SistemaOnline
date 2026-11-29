@@ -150,6 +150,12 @@ Private Sub Entrar()
    'Fecha a tabela
    If r.State <> 0 Then r.Close
    Set r = Nothing
+
+   'Licença online (painel de licenças): bloqueia por falta de pagamento, com o Pix para liberar na hora
+   If Not VerificarLicencaOnline(codUsuario) Then
+      EncerrarPrograma
+      End
+   End If
    
    'Reseta as variáveis
    Tag = 0
