@@ -3344,3 +3344,25 @@ Public Function fsoAbre(sArquivo As String, Optional sDir As String) As String
  Set fso = Nothing
 End Function
 
+Public Function TemTabelasOS(Optional ByVal bAvisar As Boolean = False) As Boolean
+   'True se o cliente USA Ordem de Servico: configuracao OS = 1 E as tabelas OS e OS_Servicos_Auto existem.
+   'Cliente sem OS (ou que tem as tabelas mas nao usa): as telas devem pular a parte de OS em vez de dar erro.
+   'bAvisar = True mostra a mensagem quando nao usa OS (use quando a consulta so faz sentido com OS).
+   Static vStatus As Integer   '0 = nao verificado, 1 = tabelas existem, 2 = nao existem
+   Dim r As ADODB.Recordset
+   Dim bConfigOS As Boolean
+   If vStatus = 0 Then
+      Set r = dbData.OpenRecordset("SELECT COUNT(*) AS qtd FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME IN ('OS', 'OS_Servicos_Auto')")
+      If r("qtd") = 2 Then vStatus = 1 Else vStatus = 2
+      If r.State <> 0 Then r.Close
+      Set r = Nothing
+   End If
+   If vStatus = 1 Then
+      On Error Resume Next
+      bConfigOS = (Val(CStr(sysConfig("OS").Value)) <> 0)   'lido a cada chamada: acompanha a Configuracao_Geral
+      If Err.Number <> 0 Then bConfigOS = False
+      On Error GoTo 0
+   End If
+   TemTabelasOS = (vStatus = 1 And bConfigOS)
+   If Not TemTabelasOS And bAvisar Then MsgBox "Este cliente não possui o módulo de Ordem de Serviço.", vbInformation, "Ordem de Serviço"
+End Function

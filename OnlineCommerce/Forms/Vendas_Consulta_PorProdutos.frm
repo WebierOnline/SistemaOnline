@@ -1338,7 +1338,7 @@ End Sub
 
 Private Sub PreencherTipoConsulta()
 cboTipo.AddItem "POR PRODUTOS"
-cboTipo.AddItem "POR SERVIÇOS"
+If TemTabelasOS() Then cboTipo.AddItem "POR SERVIÇOS"   'sem modulo OS nao ha servicos
 End Sub
 
 Private Sub cboAno_GotFocus()
@@ -1905,7 +1905,7 @@ End Sub
 Private Sub cboTipo_GotFocus()
 cboTipo.Clear
 cboTipo.AddItem "POR PRODUTOS"
-cboTipo.AddItem "POR SERVIÇOS"
+If TemTabelasOS() Then cboTipo.AddItem "POR SERVIÇOS"   'sem modulo OS nao ha servicos
 moCombo.AttachTo cboTipo
 End Sub
 
@@ -2209,7 +2209,7 @@ If cboTipo.Text = "POR SERVIÇOS" Then
    End If
 End If
 
-sSQL = "SELECT pedidos_itens.codigo, pedidos.DATA_COMPRA as varData, pedidos_itens.cod_pedido as varCodPed, pedidos_itens.cod_produto as varCodProd, produtos.descricao as varNome, produtos.fabricante as varFab, produtos.tamanho as varTam, produtos.REF as varRef, pedidos_itens.preco as varValor, pedidos_itens.quantidade as varQuant, pedidos_itens.SUBTOTAL as varSubtotal, pedidos_itens.Desconto as varDesc, pedidos_itens.Total as varTotal, ISNULL((SELECT TOP 1 COD_OS FROM OS WHERE OS.COD_PEDIDO = pedidos.COD_PEDIDO), 0) AS var_CodOS, produtos.COD_BARRA as varCodBarra " & _
+sSQL = "SELECT pedidos_itens.codigo, pedidos.DATA_COMPRA as varData, pedidos_itens.cod_pedido as varCodPed, pedidos_itens.cod_produto as varCodProd, produtos.descricao as varNome, produtos.fabricante as varFab, produtos.tamanho as varTam, produtos.REF as varRef, pedidos_itens.preco as varValor, pedidos_itens.quantidade as varQuant, pedidos_itens.SUBTOTAL as varSubtotal, pedidos_itens.Desconto as varDesc, pedidos_itens.Total as varTotal, " & IIf(TemTabelasOS(), "ISNULL((SELECT TOP 1 COD_OS FROM OS WHERE OS.COD_PEDIDO = pedidos.COD_PEDIDO), 0)", "0") & " AS var_CodOS, produtos.COD_BARRA as varCodBarra " & _
         "FROM pedidos_itens INNER JOIN pedidos ON pedidos_itens.cod_pedido = pedidos.cod_pedido INNER JOIN produtos ON pedidos_itens.cod_produto = produtos.codigo " & _
         "WHERE pedidos.CANCELADO = 0 AND pedidos.tipo_pedido <> 'ORÇAMENTO' AND pedidos.tipo_pagamento IN ('À Vista', 'À prazo')"
    

@@ -818,6 +818,15 @@ End Sub
 
 
 
+Private Function SubQueryServicos() As String
+   'Servicos do pedido vem das tabelas do modulo OS; cliente que nao usa OS: servicos = 0
+   If TemTabelasOS() Then
+      SubQueryServicos = "ISNULL((SELECT SUM(sv.total) FROM OS_Servicos_Auto sv INNER JOIN OS ON sv.cod_os=OS.COD_OS WHERE OS.COD_PEDIDO=p.COD_PEDIDO),0)"
+   Else
+      SubQueryServicos = "CONVERT(money, 0)"
+   End If
+End Function
+
 Private Sub cmdExibirParcelas_Click()
 If Grid.Col = 0 Then Exit Sub
    If IsNumeric(Grid.TextMatrix(Grid.Row, 1)) = True Then
@@ -900,7 +909,7 @@ CalcularFiltrosConsulta varTipoConsulta, varFormaConsulta
 
 sSQLBase = "(SELECT p.COD_PEDIDO, p.DATA_COMPRA, p.TIPO_PAGAMENTO, p.tipo_pedido, p.SUBTOTAL, p.ValorDescReal, p.ValorAcrescReal, p.TOTAL, " & _
            "ISNULL((SELECT SUM(total) FROM pedidos_itens WHERE cod_pedido=p.COD_PEDIDO),0) AS vProdPedido, " & _
-           "ISNULL((SELECT SUM(sv.total) FROM OS_Servicos_Auto sv INNER JOIN OS ON sv.cod_os=OS.COD_OS WHERE OS.COD_PEDIDO=p.COD_PEDIDO),0) AS vServPedido " & _
+           SubQueryServicos() & " AS vServPedido " & _
            "FROM pedidos p " & _
            "WHERE (Month(p.DATA_COMPRA) = " & cboMes.ListIndex + 1 & ") AND (Year(p.DATA_COMPRA) = " & cboAno & ") " & _
            "AND (p.CANCELADO = 0) AND (p.STATUS_PEDIDO = 1) AND (" & varTipoConsulta & ") AND (" & varFormaConsulta & ")) AS base"
@@ -1059,7 +1068,7 @@ sSQL = "SELECT DATA_COMPRA, TIPO_PAGAMENTO, " & _
        "FROM (" & _
           "SELECT p.COD_PEDIDO, p.DATA_COMPRA, p.TIPO_PAGAMENTO, p.SUBTOTAL, p.ValorDescReal, p.ValorAcrescReal, p.TOTAL, " & _
           "ISNULL((SELECT SUM(total) FROM pedidos_itens WHERE cod_pedido=p.COD_PEDIDO),0) AS vProdPedido, " & _
-          "ISNULL((SELECT SUM(sv.total) FROM OS_Servicos_Auto sv INNER JOIN OS ON sv.cod_os=OS.COD_OS WHERE OS.COD_PEDIDO=p.COD_PEDIDO),0) AS vServPedido " & _
+          SubQueryServicos() & " AS vServPedido " & _
           "FROM pedidos p " & _
           "WHERE (Month(p.DATA_COMPRA) = " & cboMes.ListIndex + 1 & ") AND (Year(p.DATA_COMPRA) = " & cboAno & ") " & _
           "AND (p.CANCELADO = 0) AND (p.STATUS_PEDIDO = 1) AND (" & varTipoConsulta & ") AND (" & varFormaConsulta & ")" & _
@@ -1302,7 +1311,7 @@ sSQL = "SELECT q.tipo_pedido, " & _
        "FROM (" & _
           "SELECT p.tipo_pedido, p.SUBTOTAL, p.ValorDescReal, p.ValorAcrescReal, p.TOTAL, " & _
           "ISNULL((SELECT SUM(total) FROM pedidos_itens WHERE cod_pedido=p.COD_PEDIDO),0) AS vProdPedido, " & _
-          "ISNULL((SELECT SUM(sv.total) FROM OS_Servicos_Auto sv INNER JOIN OS ON sv.cod_os=OS.COD_OS WHERE OS.COD_PEDIDO=p.COD_PEDIDO),0) AS vServPedido " & _
+          SubQueryServicos() & " AS vServPedido " & _
           "FROM pedidos p " & _
           "WHERE (p.DATA_COMPRA = CONVERT(DATETIME, '" & sDataCrua & "', 120)) AND (p.TIPO_PAGAMENTO = '" & sFormaCrua & "') " & _
           "AND (p.CANCELADO = 0) AND (p.STATUS_PEDIDO = 1) AND (p.tipo_pedido IN ('VENDA','OFICINA'))" & _

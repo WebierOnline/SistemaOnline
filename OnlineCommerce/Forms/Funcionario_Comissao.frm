@@ -1278,14 +1278,14 @@ cboFormaPgto.Clear
 cboFormaPgto.AddItem "À VISTA"
 cboFormaPgto.AddItem "À PRAZO"
 cboFormaPgto.AddItem "RECEBIDOS"
-cboFormaPgto.AddItem "SERVIÇOS"
+If TemTabelasOS() Then cboFormaPgto.AddItem "SERVIÇOS"
 End Sub
 
 Private Sub PreencherTipoConsulta()
 cboTipo.Clear
 cboTipo.AddItem "TODOS"
 cboTipo.AddItem "VENDA"
-cboTipo.AddItem "OFICINA"
+If TemTabelasOS() Then cboTipo.AddItem "OFICINA"
 End Sub
 
 Private Sub cboAno_GotFocus()
@@ -1522,6 +1522,7 @@ Else
     'TODOS
     sSQL = sSQLOficina & " UNION ALL " & sSQLVenda
 End If
+If Not TemTabelasOS() Then sSQL = sSQLVenda   'cliente sem modulo OS: so ha vendas de balcao
 Set r = dbData.OpenRecordset(sSQL, totalRegistros)
 printSQL = sSQL '" & TipoPgto & "
 '(pedidos.TIPO_PAGAMENTO = 'À Vista')
@@ -1743,6 +1744,7 @@ Dim vValorTotalServicos As Currency
 sSQL = "SELECT ISNULL(SUM(sv.total), 0) AS varTotalServicos " & _
        "FROM OS_Servicos_Auto sv INNER JOIN OS ON sv.cod_os = OS.COD_OS INNER JOIN pedidos ON OS.COD_PEDIDO = pedidos.COD_PEDIDO " & _
        "WHERE (pedidos.TIPO_PEDIDO = 'OFICINA') AND (pedidos.cancelado = 0) AND (sv.cod_mecanico = " & txtCodFunc.Text & ") " & vCriterioServicos & " "
+If Not TemTabelasOS() Then sSQL = "SELECT CONVERT(money, 0) AS varTotalServicos WHERE 1 = 0"   'sem modulo OS
 Set r = dbData.OpenRecordset(sSQL, totalRegistros)
 
 If Not r.EOF Then
@@ -1786,6 +1788,7 @@ Else
     sSQL = "SELECT ISNULL(SUM(sv.total * " & Replace(CDbl(vComissaoServicos), ",", ".") & " / 100), 0) AS var_ComServicos, COUNT(sv.codigo) AS var_ContServicos " & _
            "FROM OS_Servicos_Auto sv INNER JOIN OS ON sv.cod_os = OS.COD_OS INNER JOIN pedidos ON OS.COD_PEDIDO = pedidos.COD_PEDIDO " & _
            "WHERE (pedidos.TIPO_PEDIDO = 'OFICINA') AND (pedidos.cancelado = 0) AND (sv.cod_mecanico = " & txtCodFunc.Text & ") " & vCriterioServicos & " "
+    If Not TemTabelasOS() Then sSQL = "SELECT CONVERT(money, 0) AS var_ComServicos, 0 AS var_ContServicos WHERE 1 = 0"   'sem modulo OS
     Set r = dbData.OpenRecordset(sSQL, totalRegistros)
 
     If Not r.EOF Then

@@ -2168,6 +2168,7 @@ If cboCriterioPrinc.Text = "" Then Exit Sub
 
    'MECÂNICO - TODOS
     ElseIf cboCriterioPrinc.Text = "MECÂNICO" And cboCriterioSec.Text = "TODOS" Then
+        If Not TemTabelasOS(True) Then Limpar_Grid_Venda: Exit Sub
         If cboVendedor.Text = "" Then Limpar_Grid_Venda: Exit Sub
 
         sSQL = "SELECT DISTINCT pedidos_1.COD_PEDIDO AS var_codped, pedidos_1.DATA_COMPRA, pedidos_1.SUBTOTAL, pedidos_1.ValorAcrescReal, pedidos_1.ValorDescReal, pedidos_1.TOTAL AS var_total, pedidos_1.TIPO_PAGAMENTO, pedidos_1.PAGAMENTO, pedidos_1.TIPO_PEDIDO, pedidos_1.COD_CLIENTE,  " & _
@@ -2178,6 +2179,7 @@ If cboCriterioPrinc.Text = "" Then Exit Sub
 
    'MECÂNICO - MENSAL
     ElseIf cboCriterioPrinc.Text = "MECÂNICO" And cboCriterioSec.Text = "MENSAL" Then
+        If Not TemTabelasOS(True) Then Limpar_Grid_Venda: Exit Sub
         If cboVendedor.Text = "" Then Limpar_Grid_Venda: Exit Sub
         If cboMes.Text = "" Or cboAno.Text = "" Then Limpar_Grid_Venda: Exit Sub
 
@@ -2189,6 +2191,7 @@ If cboCriterioPrinc.Text = "" Then Exit Sub
 
    'MECÂNICO - DATA
     ElseIf cboCriterioPrinc.Text = "MECÂNICO" And cboCriterioSec.Text = "DATA" Then
+        If Not TemTabelasOS(True) Then Limpar_Grid_Venda: Exit Sub
         If cboVendedor.Text = "" Then Limpar_Grid_Venda: Exit Sub
         If mskData.Text = "" Then Exit Sub
 
@@ -2345,9 +2348,17 @@ If cboCriterioPrinc.Text = "" Then Exit Sub
       idxOrderTipo = InStrRev(sSQL, "ORDER BY")
       If idxOrderTipo > 0 Then sSQL = Left(sSQL, idxOrderTipo - 1)
       If cboTipo.Text = "BALCÃO" Then
-         sSQL = "SELECT * FROM (" & sSQL & ") AS qTipo WHERE NOT EXISTS (SELECT 1 FROM OS WHERE OS.COD_PEDIDO = qTipo.var_codped)"
+         If TemTabelasOS() Then
+            sSQL = "SELECT * FROM (" & sSQL & ") AS qTipo WHERE NOT EXISTS (SELECT 1 FROM OS WHERE OS.COD_PEDIDO = qTipo.var_codped)"
+         Else
+            sSQL = "SELECT * FROM (" & sSQL & ") AS qTipo"   'sem OS: toda venda e balcao
+         End If
       ElseIf cboTipo.Text = "OFICINA" Then
-         sSQL = "SELECT * FROM (" & sSQL & ") AS qTipo WHERE EXISTS (SELECT 1 FROM OS WHERE OS.COD_PEDIDO = qTipo.var_codped)"
+         If TemTabelasOS() Then
+            sSQL = "SELECT * FROM (" & sSQL & ") AS qTipo WHERE EXISTS (SELECT 1 FROM OS WHERE OS.COD_PEDIDO = qTipo.var_codped)"
+         Else
+            sSQL = "SELECT * FROM (" & sSQL & ") AS qTipo WHERE 1 = 0"   'sem OS: nao ha oficina
+         End If
       Else
          sSQL = "SELECT * FROM (" & sSQL & ") AS qTipo WHERE qTipo.TIPO_PEDIDO = 'ALUGUEL'"
       End If
@@ -2384,8 +2395,8 @@ sOrder = Replace(sOrder, "total", "var_total")
 sOrder = Replace(sOrder, "cod_pedido", "var_codped")
 printSQL = "SELECT *, " & _
     "(SELECT ISNULL(SUM(pi.total),0) FROM pedidos_itens pi WHERE pi.cod_pedido=q.var_codped) AS vProd, " & _
-    "(SELECT ISNULL(SUM(sv.total),0) FROM OS_Servicos_Auto sv INNER JOIN OS ON sv.cod_os=OS.COD_OS WHERE OS.COD_PEDIDO=q.var_codped) AS vServ, " & _
-    "(SELECT COD_OS FROM OS WHERE OS.COD_PEDIDO=q.var_codped) AS var_CodOS, " & _
+    IIf(TemTabelasOS(), "(SELECT ISNULL(SUM(sv.total),0) FROM OS_Servicos_Auto sv INNER JOIN OS ON sv.cod_os=OS.COD_OS WHERE OS.COD_PEDIDO=q.var_codped) AS vServ, ", "0 AS vServ, ") & _
+    IIf(TemTabelasOS(), "(SELECT COD_OS FROM OS WHERE OS.COD_PEDIDO=q.var_codped) AS var_CodOS, ", "NULL AS var_CodOS, ") & _
     "CASE q.TIPO_PEDIDO WHEN 'OFICINA' THEN 'OFICINA' WHEN 'VENDA' THEN 'BALCÃO' WHEN 'ALUGUEL' THEN 'ALUGUEL' ELSE q.TIPO_PEDIDO END AS var_tipo_exibicao " & _
     "FROM (" & sPrintBase & ") AS q ORDER BY " & sOrder
 End Sub
@@ -2575,7 +2586,7 @@ DoEvents
             Dim rSub As ADODB.Recordset
             Dim lCodPed As Long
             lCodPed = CLng(rTabela("var_codped"))
-            RsOpen rSub, "SELECT COD_OS FROM OS WHERE COD_PEDIDO=" & lCodPed
+            RsOpen rSub, IIf(TemTabelasOS(), "SELECT COD_OS FROM OS WHERE COD_PEDIDO=" & lCodPed, "SELECT CONVERT(int, 0) AS COD_OS WHERE 1 = 0")
             If Not rSub.EOF Then
                 .TextMatrix(.rows - 1, 2) = Format(rSub("COD_OS"), "000000")
             Else
@@ -2596,7 +2607,7 @@ DoEvents
                 .TextMatrix(.rows - 1, 6) = Format(dProdRaw, ocMONEY)
                 rSub.Close
             End If
-            RsOpen rSub, "SELECT ISNULL(SUM(sv.total),0) AS vServ FROM OS_Servicos_Auto sv INNER JOIN OS ON sv.cod_os=OS.COD_OS WHERE OS.COD_PEDIDO=" & lCodPed
+            RsOpen rSub, IIf(TemTabelasOS(), "SELECT ISNULL(SUM(sv.total),0) AS vServ FROM OS_Servicos_Auto sv INNER JOIN OS ON sv.cod_os=OS.COD_OS WHERE OS.COD_PEDIDO=" & lCodPed, "SELECT CONVERT(money, 0) AS vServ")
             dServRaw = rSub("vServ")
             .TextMatrix(.rows - 1, 7) = Format(dServRaw, ocMONEY)
             rSub.Close

@@ -595,7 +595,7 @@ Begin VB.MDIForm Tela_Principal
             Alignment       =   1
             Object.Width           =   2117
             MinWidth        =   2117
-            TextSave        =   "15:55"
+            TextSave        =   "12:15"
          EndProperty
          BeginProperty Panel5 {8E3867AB-8586-11D1-B16A-00C0F0283628} 
             Alignment       =   1
@@ -1151,6 +1151,17 @@ Set oCfg = Nothing            'Destroi o objeto
 
 'Habilita/desabilida conforme valor
 MENU_SERV.Visible = False   'menu Ordem de Servicos oculto
+
+'Captions das consultas de vendas conforme o cliente use ou nao Ordem de Servico
+If TemTabelasOS() Then
+   Menu_CONS_VendasServicos.Caption = "Vendas e Ordem Serviço - Detalhado"
+   Menu_CONS_VendasServicosAgrupada.Caption = "Vendas e Ordem Serviço - Resumo Diário"
+   Menu_CONS_VendasPorProdutos.Caption = "Vendas por Produtos e Serviços"
+Else
+   Menu_CONS_VendasServicos.Caption = "Vendas - Detalhado"
+   Menu_CONS_VendasServicosAgrupada.Caption = "Vendas - Resumo Diário"
+   Menu_CONS_VendasPorProdutos.Caption = "Vendas por Produtos"
+End If
 
 
 
