@@ -508,6 +508,50 @@ Begin VB.Form Produtos_AjustoPreco
       TabIndex        =   11
       Top             =   2580
       Width           =   11175
+      Begin VB.Frame Frame11 
+         Caption         =   "Caixa"
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   915
+         Left            =   9780
+         TabIndex        =   62
+         Top             =   300
+         Width           =   1305
+         Begin VB.TextBox txtValorCX 
+            Alignment       =   1  'Right Justify
+            BeginProperty Font 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   315
+            Left            =   60
+            TabIndex        =   63
+            Top             =   480
+            Width           =   1155
+         End
+         Begin VB.Label Label16 
+            AutoSize        =   -1  'True
+            BackStyle       =   0  'Transparent
+            Caption         =   "Valor"
+            Height          =   195
+            Left            =   60
+            TabIndex        =   64
+            Top             =   240
+            Width           =   360
+         End
+      End
       Begin VB.Frame Frame1 
          Caption         =   "Varejo - À vista"
          BeginProperty Font 
@@ -520,17 +564,17 @@ Begin VB.Form Produtos_AjustoPreco
             Strikethrough   =   0   'False
          EndProperty
          Height          =   915
-         Left            =   1860
+         Left            =   1560
          TabIndex        =   23
          Top             =   300
-         Width           =   2415
+         Width           =   2235
          Begin VB.TextBox txtMargemVV 
             Alignment       =   1  'Right Justify
             Height          =   315
-            Left            =   120
+            Left            =   90
             TabIndex        =   1
             Top             =   480
-            Width           =   895
+            Width           =   780
          End
          Begin VB.TextBox txtValorVV 
             Alignment       =   1  'Right Justify
@@ -544,14 +588,14 @@ Begin VB.Form Produtos_AjustoPreco
                Strikethrough   =   0   'False
             EndProperty
             Height          =   315
-            Left            =   1080
+            Left            =   900
             TabIndex        =   2
             Top             =   480
             Width           =   975
          End
          Begin ChamaleonBtn.chameleonButton cmdRepetir 
             Height          =   315
-            Left            =   2100
+            Left            =   1920
             TabIndex        =   60
             Top             =   480
             Width           =   195
@@ -592,7 +636,7 @@ Begin VB.Form Produtos_AjustoPreco
             BackStyle       =   0  'Transparent
             Caption         =   "Margem %"
             Height          =   195
-            Left            =   180
+            Left            =   90
             TabIndex        =   25
             Top             =   240
             Width           =   735
@@ -602,7 +646,7 @@ Begin VB.Form Produtos_AjustoPreco
             BackStyle       =   0  'Transparent
             Caption         =   "Valor"
             Height          =   195
-            Left            =   1140
+            Left            =   960
             TabIndex        =   24
             Top             =   240
             Width           =   360
@@ -620,10 +664,10 @@ Begin VB.Form Produtos_AjustoPreco
             Strikethrough   =   0   'False
          EndProperty
          Height          =   915
-         Left            =   4320
+         Left            =   3840
          TabIndex        =   20
          Top             =   300
-         Width           =   2175
+         Width           =   1950
          Begin VB.TextBox txtValorVP 
             Alignment       =   1  'Right Justify
             BeginProperty Font 
@@ -636,7 +680,7 @@ Begin VB.Form Produtos_AjustoPreco
                Strikethrough   =   0   'False
             EndProperty
             Height          =   315
-            Left            =   1080
+            Left            =   900
             TabIndex        =   4
             Top             =   480
             Width           =   975
@@ -644,17 +688,17 @@ Begin VB.Form Produtos_AjustoPreco
          Begin VB.TextBox txtMargemVP 
             Alignment       =   1  'Right Justify
             Height          =   315
-            Left            =   120
+            Left            =   90
             TabIndex        =   3
             Top             =   480
-            Width           =   895
+            Width           =   780
          End
          Begin VB.Label Label19 
             AutoSize        =   -1  'True
             BackStyle       =   0  'Transparent
             Caption         =   "Valor"
             Height          =   195
-            Left            =   1140
+            Left            =   960
             TabIndex        =   22
             Top             =   240
             Width           =   360
@@ -664,7 +708,7 @@ Begin VB.Form Produtos_AjustoPreco
             BackStyle       =   0  'Transparent
             Caption         =   "Margem %"
             Height          =   195
-            Left            =   180
+            Left            =   90
             TabIndex        =   21
             Top             =   240
             Width           =   735
@@ -682,17 +726,17 @@ Begin VB.Form Produtos_AjustoPreco
             Strikethrough   =   0   'False
          EndProperty
          Height          =   915
-         Left            =   6540
+         Left            =   5820
          TabIndex        =   17
          Top             =   300
-         Width           =   2175
+         Width           =   1950
          Begin VB.TextBox txtMargemAV 
             Alignment       =   1  'Right Justify
             Height          =   315
-            Left            =   120
+            Left            =   90
             TabIndex        =   5
             Top             =   480
-            Width           =   895
+            Width           =   780
          End
          Begin VB.TextBox txtValorAV 
             Alignment       =   1  'Right Justify
@@ -706,7 +750,7 @@ Begin VB.Form Produtos_AjustoPreco
                Strikethrough   =   0   'False
             EndProperty
             Height          =   315
-            Left            =   1080
+            Left            =   900
             TabIndex        =   6
             Top             =   480
             Width           =   975
@@ -716,7 +760,7 @@ Begin VB.Form Produtos_AjustoPreco
             BackStyle       =   0  'Transparent
             Caption         =   "Margem %"
             Height          =   195
-            Left            =   180
+            Left            =   90
             TabIndex        =   19
             Top             =   240
             Width           =   735
@@ -726,7 +770,7 @@ Begin VB.Form Produtos_AjustoPreco
             BackStyle       =   0  'Transparent
             Caption         =   "Valor"
             Height          =   195
-            Left            =   1140
+            Left            =   960
             TabIndex        =   18
             Top             =   240
             Width           =   360
@@ -744,10 +788,10 @@ Begin VB.Form Produtos_AjustoPreco
             Strikethrough   =   0   'False
          EndProperty
          Height          =   915
-         Left            =   8760
+         Left            =   7800
          TabIndex        =   14
          Top             =   300
-         Width           =   2175
+         Width           =   1950
          Begin VB.TextBox txtValorAP 
             Alignment       =   1  'Right Justify
             BeginProperty Font 
@@ -760,7 +804,7 @@ Begin VB.Form Produtos_AjustoPreco
                Strikethrough   =   0   'False
             EndProperty
             Height          =   315
-            Left            =   1080
+            Left            =   900
             TabIndex        =   8
             Top             =   480
             Width           =   975
@@ -768,17 +812,17 @@ Begin VB.Form Produtos_AjustoPreco
          Begin VB.TextBox txtMargemAP 
             Alignment       =   1  'Right Justify
             Height          =   315
-            Left            =   180
+            Left            =   90
             TabIndex        =   7
             Top             =   480
-            Width           =   895
+            Width           =   780
          End
          Begin VB.Label Label24 
             AutoSize        =   -1  'True
             BackStyle       =   0  'Transparent
             Caption         =   "Valor"
             Height          =   195
-            Left            =   1140
+            Left            =   960
             TabIndex        =   16
             Top             =   240
             Width           =   360
@@ -788,7 +832,7 @@ Begin VB.Form Produtos_AjustoPreco
             BackStyle       =   0  'Transparent
             Caption         =   "Margem %"
             Height          =   195
-            Left            =   180
+            Left            =   90
             TabIndex        =   15
             Top             =   240
             Width           =   735
@@ -809,14 +853,14 @@ Begin VB.Form Produtos_AjustoPreco
          Left            =   120
          TabIndex        =   12
          Top             =   300
-         Width           =   1695
+         Width           =   1395
          Begin VB.TextBox txtCusto 
             Alignment       =   1  'Right Justify
             Height          =   315
             Left            =   60
             TabIndex        =   0
             Top             =   480
-            Width           =   1515
+            Width           =   1275
          End
          Begin VB.Label Label13 
             AutoSize        =   -1  'True
@@ -953,6 +997,7 @@ txtValorVV.Text = ""
 txtValorVP.Text = ""
 txtValorAV.Text = ""
 txtValorAP.Text = ""
+txtValorCX.Text = ""
 txtCusto.Text = ""
 txtMargemVVAnt.Text = ""
 txtMargemVPant.Text = ""
@@ -985,6 +1030,8 @@ If Not r.EOF Then
     txtValorVPant.Text = Format$(r("VALOR_VP"), ocMONEY)
     txtValorAVant.Text = Format$(r("VALOR_AV"), ocMONEY)
     txtValorAPant.Text = Format$(r("VALOR_AP"), ocMONEY)
+    'o valor da caixa vem preenchido com o atual (cada ajuste grava uma linha nova de precos)
+    If IsNull(r("VALOR_CX")) Then txtValorCX.Text = Format$(0, ocMONEY) Else txtValorCX.Text = Format$(r("VALOR_CX"), ocMONEY)
     txtMargemVVAnt.Text = FormatNumber(r("MARGEM_VV"), 2) & "%"
     txtMargemVPant.Text = FormatNumber(r("MARGEM_VP"), 2) & "%"
     txtMargemAVant.Text = FormatNumber(r("MARGEM_AV"), 2) & "%"
@@ -1022,6 +1069,7 @@ txtValorVV.Text = Format$(ValidateNull(rP("VALOR_VV")), ocMONEY)
 txtValorVP.Text = Format$(ValidateNull(rP("VALOR_VP")), ocMONEY)
 txtValorAV.Text = Format$(ValidateNull(rP("VALOR_AV")), ocMONEY)
 txtValorAP.Text = Format$(ValidateNull(rP("VALOR_AP")), ocMONEY)
+If IsNull(rP("VALOR_CX")) Then txtValorCX.Text = Format$(0, ocMONEY) Else txtValorCX.Text = Format$(rP("VALOR_CX"), ocMONEY)
 
 If rP.State <> 0 Then rP.Close
 Set rP = Nothing
@@ -1034,6 +1082,7 @@ txtValorVV.Enabled = False
 txtValorVP.Enabled = False
 txtValorAV.Enabled = False
 txtValorAP.Enabled = False
+txtValorCX.Enabled = False
 cmdRepetir.Enabled = False
 cmdRepetirLucro.Enabled = False
 
@@ -1103,6 +1152,17 @@ If txtMargemAV.Text = "" Then Exit Sub
 If txtMargemAP.Text = "" Then Exit Sub
 If txtCusto.Text = "" Then Exit Sub
 
+'produto com EAN da caixa: o valor da caixa e obrigatorio
+Dim sEANCx As String
+sEANCx = Trim$(CStr(SQLExecutaRetorno("SELECT ISNULL(EANCaixa, '') AS r FROM produtos WHERE (codigo = " & Val(txtCodProduto.Text) & ")", "r", "")))
+If sEANCx <> "" And UCase$(sEANCx) <> "SEM GTIN" Then
+   If Val(Replace(Replace(txtValorCX.Text, ".", ""), ",", ".")) <= 0 Then
+      MsgBox "Este produto tem EAN da caixa: informe o valor da caixa.", vbExclamation
+      txtValorCX.SetFocus
+      Exit Sub
+   End If
+End If
+
 'AUTONUMERAÇÃO
 sSQL = "SELECT ISNULL(MAX(codigo), 0) AS cod_itens FROM produtos_precos;"
 Set r = dbData.OpenRecordset(sSQL)
@@ -1121,8 +1181,8 @@ varMargemVP = Left$(txtMargemVP.Text, Len(txtMargemVP.Text) - 1)
 varMargemAV = Left$(txtMargemAV.Text, Len(txtMargemAV.Text) - 1)
 varMargemAP = Left$(txtMargemAP.Text, Len(txtMargemAP.Text) - 1)
 
-sSQL = "INSERT INTO produtos_precos (Codigo, COD_PRODUTO, Data, COD_ENTRADA, FORMA, MARGEM_VV, VALOR_VV, MARGEM_VP, VALOR_VP, MARGEM_AV, VALOR_AV, MARGEM_AP, VALOR_AP, CUSTO) VALUES (" & _
-   AutoNumeracao & ", " & txtCodProduto.Text & ", CONVERT(DATETIME, '" & Format(Date, ocDATA) & "', 103), " & txtCodProduto.Text & ", 'AJUSTE', " & Replace(CDbl(varMargemVV), ",", ".") & ", " & Replace(CCur(txtValorVV.Text), ",", ".") & ", " & Replace(CDbl(varMargemVP), ",", ".") & ", " & Replace(CCur(txtValorVP.Text), ",", ".") & ", " & Replace(CDbl(varMargemAV), ",", ".") & ", " & Replace(CCur(txtValorAV.Text), ",", ".") & ", " & Replace(CDbl(varMargemAP), ",", ".") & ", " & Replace(CCur(txtValorAP.Text), ",", ".") & ", " & Replace(CCur(txtCusto.Text), ",", ".") & "  );"
+sSQL = "INSERT INTO produtos_precos (Codigo, COD_PRODUTO, Data, COD_ENTRADA, FORMA, MARGEM_VV, VALOR_VV, MARGEM_VP, VALOR_VP, MARGEM_AV, VALOR_AV, MARGEM_AP, VALOR_AP, CUSTO, VALOR_CX) VALUES (" & _
+   AutoNumeracao & ", " & txtCodProduto.Text & ", CONVERT(DATETIME, '" & Format(Date, ocDATA) & "', 103), " & txtCodProduto.Text & ", 'AJUSTE', " & Replace(CDbl(varMargemVV), ",", ".") & ", " & Replace(CCur(txtValorVV.Text), ",", ".") & ", " & Replace(CDbl(varMargemVP), ",", ".") & ", " & Replace(CCur(txtValorVP.Text), ",", ".") & ", " & Replace(CDbl(varMargemAV), ",", ".") & ", " & Replace(CCur(txtValorAV.Text), ",", ".") & ", " & Replace(CDbl(varMargemAP), ",", ".") & ", " & Replace(CCur(txtValorAP.Text), ",", ".") & ", " & Replace(CCur(txtCusto.Text), ",", ".") & ", " & Replace(CCur(IIf(Trim$(txtValorCX.Text) = "", "0", txtValorCX.Text)), ",", ".") & "  );"
 dbData.Execute sSQL
 Debug.Print sSQL
 
@@ -1451,6 +1511,21 @@ c = ((b - a) / a) * 100
 txtMargemAP.Text = FormatNumber(c, 2) & "%"
 End Sub
 
+
+Private Sub txtValorCX_Click()
+SelectControl txtValorCX
+End Sub
+
+Private Sub txtValorCX_GotFocus()
+SelectControl txtValorCX
+End Sub
+
+Private Sub txtValorCX_LostFocus()
+'valor da caixa fechada: so formata (nao tem margem)
+If Trim$(txtValorCX.Text) = "" Then Exit Sub
+If Not IsNumeric(txtValorCX.Text) Then txtValorCX.Text = Format(0, ocMONEY): Exit Sub
+txtValorCX.Text = Format(txtValorCX.Text, ocMONEY)
+End Sub
 
 Private Sub txtValorAV_Click()
 SelectControl txtValorAV

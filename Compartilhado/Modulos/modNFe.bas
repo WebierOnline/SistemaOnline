@@ -453,7 +453,7 @@ End Function
 Private Function BaseItemNFCe(ByRef NFeItens As ADODB.Recordset) As Double
     BaseItemNFCe = CDbl(NzD(SN_Campo(NFeItens, "IBS_vBC", 0)))
     If BaseItemNFCe <= 0 Then
-        BaseItemNFCe = NzD(NFeItens!QtdeMov) * NzD(NFeItens!ValorUnit) - NzD(NFeItens!Desconto) + NzD(NFeItens!ValorFrete) + NzD(NFeItens!ValorSeguro) + NzD(NFeItens!ValorOutras)
+        BaseItemNFCe = Round(NzD(NFeItens!QtdeMov) * NzD(NFeItens!ValorUnit), 2) - NzD(NFeItens!Desconto) + NzD(NFeItens!ValorFrete) + NzD(NFeItens!ValorSeguro) + NzD(NFeItens!ValorOutras)
     End If
     If BaseItemNFCe < 0 Then BaseItemNFCe = 0
 End Function
@@ -2100,7 +2100,7 @@ Public Function TransmitirNFCe(ByVal NumeroNota As Variant, ByVal SerieNF As Var
         infAdProd = Trim(infAdProd)
        
         iRetorno = sistNFCe.GerarItens(i, Trim$(NFeItens!IDProduto), RemoveAcento(NFeItens!DescricaoProduto), NFeItens!NCM, "", "", NFeItens!CodBarras, NFeItens!CodBarras, _
-                                       NFeItens!CFOP, NFeItens!QtdeMov, NFeItens!ValorUnit, NFeItens!UN, NFeItens!QtdeMov, NFeItens!ValorUnit, NFeItens!UN, (NFeItens!QtdeMov * NFeItens!ValorUnit), NFeItens!ValorFrete, NFeItens!Desconto, NFeItens!ValorOutras, IIf(IsNull(NFeItens!ValorSeguro), 0, NFeItens!ValorSeguro), "", "", 0, "", "", "", "", "", IIf(NFeItens!CFOP = 1603, 0, 1), infAdProd, 0, "", 0, (NFeItens!QtdeMov * NFeItens!ValorUnit), mensagemAlerta, mensagemErro)
+                                       NFeItens!CFOP, NFeItens!QtdeMov, NFeItens!ValorUnit, NFeItens!UN, NFeItens!QtdeMov, NFeItens!ValorUnit, NFeItens!UN, Round(NFeItens!QtdeMov * NFeItens!ValorUnit, 2), NFeItens!ValorFrete, NFeItens!Desconto, NFeItens!ValorOutras, IIf(IsNull(NFeItens!ValorSeguro), 0, NFeItens!ValorSeguro), "", "", 0, "", "", "", "", "", IIf(NFeItens!CFOP = 1603, 0, 1), infAdProd, 0, "", 0, Round(NFeItens!QtdeMov * NFeItens!ValorUnit, 2), mensagemAlerta, mensagemErro)
         
         GerarCAtivSNItem sistNFCe, NFeItens!IDProduto, SN_Campo(NFeItens, "cAtivSN", "")
 

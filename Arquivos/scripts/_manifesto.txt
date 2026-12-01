@@ -195,3 +195,7 @@
 197|Alter_SimplesNacionalAliquota.sql|GERAL
 198|Alter_SimplesNacionalApuracao.sql|GERAL
 199|Categoria - Preencher 17.sql|GERAL
+201|AlterTable_PedidosItens_AddVendaCaixa.sql|GERAL
+202|AlterTable_ProdutosPrecos_AddValorCX.sql|GERAL
+203|AlterTable_TbNFCe_Itens_ValorUnit6Casas.sql|GERAL
+204|AlterProcedure_NFCeIncluir_VendaCaixa.sql|GERAL

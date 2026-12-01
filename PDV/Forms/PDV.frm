@@ -23,6 +23,830 @@ Begin VB.Form PDV
    ScaleHeight     =   11160
    ScaleWidth      =   15375
    StartUpPosition =   2  'CenterScreen
+   Begin VB.PictureBox picAguarde 
+      Appearance      =   0  'Flat
+      BackColor       =   &H80000005&
+      BorderStyle     =   0  'None
+      ForeColor       =   &H80000008&
+      Height          =   1095
+      Left            =   1680
+      Picture         =   "PDV.frx":FEAD
+      ScaleHeight     =   1095
+      ScaleWidth      =   2895
+      TabIndex        =   159
+      Top             =   3180
+      Visible         =   0   'False
+      Width           =   2895
+   End
+   Begin VB.PictureBox frmSenha 
+      Appearance      =   0  'Flat
+      BackColor       =   &H00C0C0FF&
+      ForeColor       =   &H80000008&
+      Height          =   1455
+      Left            =   11700
+      ScaleHeight     =   1425
+      ScaleWidth      =   2025
+      TabIndex        =   96
+      Top             =   1740
+      Visible         =   0   'False
+      Width           =   2055
+      Begin VB.ComboBox cboUsuario 
+         Height          =   315
+         Left            =   120
+         TabIndex        =   95
+         Top             =   360
+         Width           =   1815
+      End
+      Begin VB.TextBox txtNivelUsuario 
+         Appearance      =   0  'Flat
+         Height          =   285
+         Left            =   1560
+         TabIndex        =   111
+         Top             =   60
+         Visible         =   0   'False
+         Width           =   375
+      End
+      Begin VB.TextBox txtCodUsuario 
+         Appearance      =   0  'Flat
+         Height          =   285
+         Left            =   1140
+         TabIndex        =   109
+         Top             =   60
+         Visible         =   0   'False
+         Width           =   375
+      End
+      Begin VB.TextBox txtSenha 
+         Height          =   285
+         IMEMode         =   3  'DISABLE
+         Left            =   120
+         PasswordChar    =   "*"
+         TabIndex        =   97
+         Top             =   1020
+         Width           =   1335
+      End
+      Begin ChamaleonBtn.chameleonButton cmdSenha 
+         Height          =   315
+         Left            =   1500
+         TabIndex        =   98
+         Top             =   1020
+         Width           =   375
+         _ExtentX        =   661
+         _ExtentY        =   556
+         BTYPE           =   3
+         TX              =   "OK"
+         ENAB            =   -1  'True
+         BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         COLTYPE         =   1
+         FOCUSR          =   -1  'True
+         BCOL            =   12632256
+         BCOLO           =   12632256
+         FCOL            =   0
+         FCOLO           =   0
+         MCOL            =   12632256
+         MPTR            =   1
+         MICON           =   "PDV.frx":10EE5
+         UMCOL           =   -1  'True
+         SOFT            =   0   'False
+         PICPOS          =   0
+         NGREY           =   0   'False
+         FX              =   0
+         HAND            =   0   'False
+         CHECK           =   0   'False
+         VALUE           =   0   'False
+      End
+      Begin MSMask.MaskEdBox mskCPF 
+         Height          =   315
+         Left            =   120
+         TabIndex        =   120
+         Top             =   360
+         Width           =   1815
+         _ExtentX        =   3201
+         _ExtentY        =   556
+         _Version        =   393216
+         BackColor       =   16777215
+         MaxLength       =   14
+         Mask            =   "###.###.###-##"
+         PromptChar      =   "_"
+      End
+      Begin VB.Label Label1 
+         AutoSize        =   -1  'True
+         BackStyle       =   0  'Transparent
+         Caption         =   "Usuário"
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   195
+         Left            =   120
+         TabIndex        =   110
+         Top             =   120
+         Width           =   645
+      End
+      Begin VB.Label Label2 
+         AutoSize        =   -1  'True
+         BackStyle       =   0  'Transparent
+         Caption         =   "Senha"
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   195
+         Left            =   120
+         TabIndex        =   99
+         Top             =   780
+         Width           =   555
+      End
+   End
+   Begin VB.Frame frmAvancado 
+      BackColor       =   &H00C0FFFF&
+      Caption         =   "MENU AVANÇADO"
+      BeginProperty Font 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Height          =   6435
+      Left            =   8520
+      TabIndex        =   82
+      Top             =   1680
+      Visible         =   0   'False
+      Width           =   3135
+      Begin ChamaleonBtn.chameleonButton cmdAvanClientes 
+         CausesValidation=   0   'False
+         Height          =   315
+         Left            =   180
+         TabIndex        =   83
+         Top             =   480
+         Width           =   2775
+         _ExtentX        =   4895
+         _ExtentY        =   556
+         BTYPE           =   3
+         TX              =   "Cadastro de Clientes"
+         ENAB            =   -1  'True
+         BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         COLTYPE         =   1
+         FOCUSR          =   -1  'True
+         BCOL            =   12632256
+         BCOLO           =   12632256
+         FCOL            =   0
+         FCOLO           =   0
+         MCOL            =   12632256
+         MPTR            =   1
+         MICON           =   "PDV.frx":10F01
+         UMCOL           =   -1  'True
+         SOFT            =   0   'False
+         PICPOS          =   0
+         NGREY           =   0   'False
+         FX              =   0
+         HAND            =   0   'False
+         CHECK           =   0   'False
+         VALUE           =   0   'False
+      End
+      Begin ChamaleonBtn.chameleonButton cmdAvanProdutos 
+         CausesValidation=   0   'False
+         Height          =   315
+         Left            =   180
+         TabIndex        =   84
+         Top             =   840
+         Width           =   2775
+         _ExtentX        =   4895
+         _ExtentY        =   556
+         BTYPE           =   3
+         TX              =   "Cadastro de Produtos"
+         ENAB            =   -1  'True
+         BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         COLTYPE         =   1
+         FOCUSR          =   -1  'True
+         BCOL            =   12632256
+         BCOLO           =   12632256
+         FCOL            =   0
+         FCOLO           =   0
+         MCOL            =   12632256
+         MPTR            =   1
+         MICON           =   "PDV.frx":10F1D
+         UMCOL           =   -1  'True
+         SOFT            =   0   'False
+         PICPOS          =   0
+         NGREY           =   0   'False
+         FX              =   0
+         HAND            =   0   'False
+         CHECK           =   0   'False
+         VALUE           =   0   'False
+      End
+      Begin ChamaleonBtn.chameleonButton cmdAvanFinanceiro 
+         CausesValidation=   0   'False
+         Height          =   315
+         Left            =   180
+         TabIndex        =   85
+         Top             =   1560
+         Width           =   2775
+         _ExtentX        =   4895
+         _ExtentY        =   556
+         BTYPE           =   3
+         TX              =   "Financeiro"
+         ENAB            =   -1  'True
+         BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         COLTYPE         =   1
+         FOCUSR          =   -1  'True
+         BCOL            =   12632256
+         BCOLO           =   12632256
+         FCOL            =   0
+         FCOLO           =   0
+         MCOL            =   12632256
+         MPTR            =   1
+         MICON           =   "PDV.frx":10F39
+         UMCOL           =   -1  'True
+         SOFT            =   0   'False
+         PICPOS          =   0
+         NGREY           =   0   'False
+         FX              =   0
+         HAND            =   0   'False
+         CHECK           =   0   'False
+         VALUE           =   0   'False
+      End
+      Begin ChamaleonBtn.chameleonButton cmdAvanPedReabrir 
+         CausesValidation=   0   'False
+         Height          =   315
+         Left            =   180
+         TabIndex        =   86
+         Top             =   4320
+         Width           =   2775
+         _ExtentX        =   4895
+         _ExtentY        =   556
+         BTYPE           =   3
+         TX              =   "Consultar"
+         ENAB            =   -1  'True
+         BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         COLTYPE         =   1
+         FOCUSR          =   -1  'True
+         BCOL            =   12632256
+         BCOLO           =   12632256
+         FCOL            =   0
+         FCOLO           =   0
+         MCOL            =   12632256
+         MPTR            =   1
+         MICON           =   "PDV.frx":10F55
+         UMCOL           =   -1  'True
+         SOFT            =   0   'False
+         PICPOS          =   0
+         NGREY           =   0   'False
+         FX              =   0
+         HAND            =   0   'False
+         CHECK           =   0   'False
+         VALUE           =   0   'False
+      End
+      Begin ChamaleonBtn.chameleonButton cmdAvanNFCe 
+         CausesValidation=   0   'False
+         Height          =   315
+         Left            =   180
+         TabIndex        =   87
+         Top             =   6000
+         Width           =   2775
+         _ExtentX        =   4895
+         _ExtentY        =   556
+         BTYPE           =   3
+         TX              =   "Consultar"
+         ENAB            =   -1  'True
+         BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         COLTYPE         =   1
+         FOCUSR          =   -1  'True
+         BCOL            =   12632256
+         BCOLO           =   12632256
+         FCOL            =   0
+         FCOLO           =   0
+         MCOL            =   12632256
+         MPTR            =   1
+         MICON           =   "PDV.frx":10F71
+         UMCOL           =   -1  'True
+         SOFT            =   0   'False
+         PICPOS          =   0
+         NGREY           =   0   'False
+         FX              =   0
+         HAND            =   0   'False
+         CHECK           =   0   'False
+         VALUE           =   0   'False
+      End
+      Begin ChamaleonBtn.chameleonButton cmdAvanVendaReiniciar 
+         CausesValidation=   0   'False
+         Height          =   315
+         Left            =   180
+         TabIndex        =   88
+         Top             =   5040
+         Width           =   2775
+         _ExtentX        =   4895
+         _ExtentY        =   556
+         BTYPE           =   3
+         TX              =   "Reiniciar"
+         ENAB            =   -1  'True
+         BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         COLTYPE         =   1
+         FOCUSR          =   -1  'True
+         BCOL            =   12632256
+         BCOLO           =   12632256
+         FCOL            =   0
+         FCOLO           =   0
+         MCOL            =   12632256
+         MPTR            =   1
+         MICON           =   "PDV.frx":10F8D
+         UMCOL           =   -1  'True
+         SOFT            =   0   'False
+         PICPOS          =   0
+         NGREY           =   0   'False
+         FX              =   0
+         HAND            =   0   'False
+         CHECK           =   0   'False
+         VALUE           =   0   'False
+      End
+      Begin ChamaleonBtn.chameleonButton cmdAvanVendaPausar 
+         CausesValidation=   0   'False
+         Height          =   315
+         Left            =   180
+         TabIndex        =   91
+         Top             =   4680
+         Width           =   2775
+         _ExtentX        =   4895
+         _ExtentY        =   556
+         BTYPE           =   3
+         TX              =   "Pausar"
+         ENAB            =   -1  'True
+         BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         COLTYPE         =   1
+         FOCUSR          =   -1  'True
+         BCOL            =   12632256
+         BCOLO           =   12632256
+         FCOL            =   0
+         FCOLO           =   0
+         MCOL            =   12632256
+         MPTR            =   1
+         MICON           =   "PDV.frx":10FA9
+         UMCOL           =   -1  'True
+         SOFT            =   0   'False
+         PICPOS          =   0
+         NGREY           =   0   'False
+         FX              =   0
+         HAND            =   0   'False
+         CHECK           =   0   'False
+         VALUE           =   0   'False
+      End
+      Begin ChamaleonBtn.chameleonButton cmdAvanVendaTransferir 
+         CausesValidation=   0   'False
+         Height          =   315
+         Left            =   180
+         TabIndex        =   92
+         Top             =   5400
+         Width           =   2775
+         _ExtentX        =   4895
+         _ExtentY        =   556
+         BTYPE           =   3
+         TX              =   "Transferir"
+         ENAB            =   -1  'True
+         BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         COLTYPE         =   1
+         FOCUSR          =   -1  'True
+         BCOL            =   12632256
+         BCOLO           =   12632256
+         FCOL            =   0
+         FCOLO           =   0
+         MCOL            =   12632256
+         MPTR            =   1
+         MICON           =   "PDV.frx":10FC5
+         UMCOL           =   -1  'True
+         SOFT            =   0   'False
+         PICPOS          =   0
+         NGREY           =   0   'False
+         FX              =   0
+         HAND            =   0   'False
+         CHECK           =   0   'False
+         VALUE           =   0   'False
+      End
+      Begin ChamaleonBtn.chameleonButton cmdAvanSaidaProd 
+         CausesValidation=   0   'False
+         Height          =   315
+         Left            =   180
+         TabIndex        =   141
+         Top             =   1200
+         Width           =   2775
+         _ExtentX        =   4895
+         _ExtentY        =   556
+         BTYPE           =   3
+         TX              =   "Saída de Produtos"
+         ENAB            =   -1  'True
+         BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         COLTYPE         =   1
+         FOCUSR          =   -1  'True
+         BCOL            =   12632256
+         BCOLO           =   12632256
+         FCOL            =   0
+         FCOLO           =   0
+         MCOL            =   12632256
+         MPTR            =   1
+         MICON           =   "PDV.frx":10FE1
+         UMCOL           =   -1  'True
+         SOFT            =   0   'False
+         PICPOS          =   0
+         NGREY           =   0   'False
+         FX              =   0
+         HAND            =   0   'False
+         CHECK           =   0   'False
+         VALUE           =   0   'False
+      End
+      Begin ChamaleonBtn.chameleonButton cmdAvanCarne 
+         CausesValidation=   0   'False
+         Height          =   315
+         Left            =   180
+         TabIndex        =   153
+         Top             =   3360
+         Width           =   2775
+         _ExtentX        =   4895
+         _ExtentY        =   556
+         BTYPE           =   3
+         TX              =   "Carnê"
+         ENAB            =   -1  'True
+         BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         COLTYPE         =   1
+         FOCUSR          =   -1  'True
+         BCOL            =   12632256
+         BCOLO           =   12632256
+         FCOL            =   0
+         FCOLO           =   0
+         MCOL            =   12632256
+         MPTR            =   1
+         MICON           =   "PDV.frx":10FFD
+         UMCOL           =   -1  'True
+         SOFT            =   0   'False
+         PICPOS          =   0
+         NGREY           =   0   'False
+         FX              =   0
+         HAND            =   0   'False
+         CHECK           =   0   'False
+         VALUE           =   0   'False
+      End
+      Begin ChamaleonBtn.chameleonButton cmdAvanEtiquetas 
+         CausesValidation=   0   'False
+         Height          =   315
+         Left            =   180
+         TabIndex        =   154
+         Top             =   3720
+         Width           =   2775
+         _ExtentX        =   4895
+         _ExtentY        =   556
+         BTYPE           =   3
+         TX              =   "Etiquetas"
+         ENAB            =   -1  'True
+         BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         COLTYPE         =   1
+         FOCUSR          =   -1  'True
+         BCOL            =   12632256
+         BCOLO           =   12632256
+         FCOL            =   0
+         FCOLO           =   0
+         MCOL            =   12632256
+         MPTR            =   1
+         MICON           =   "PDV.frx":11019
+         UMCOL           =   -1  'True
+         SOFT            =   0   'False
+         PICPOS          =   0
+         NGREY           =   0   'False
+         FX              =   0
+         HAND            =   0   'False
+         CHECK           =   0   'False
+         VALUE           =   0   'False
+      End
+      Begin ChamaleonBtn.chameleonButton cmdAvanRecibo 
+         CausesValidation=   0   'False
+         Height          =   315
+         Left            =   180
+         TabIndex        =   155
+         Top             =   2640
+         Width           =   2775
+         _ExtentX        =   4895
+         _ExtentY        =   556
+         BTYPE           =   3
+         TX              =   "Recibo"
+         ENAB            =   -1  'True
+         BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         COLTYPE         =   1
+         FOCUSR          =   -1  'True
+         BCOL            =   12632256
+         BCOLO           =   12632256
+         FCOL            =   0
+         FCOLO           =   0
+         MCOL            =   12632256
+         MPTR            =   1
+         MICON           =   "PDV.frx":11035
+         UMCOL           =   -1  'True
+         SOFT            =   0   'False
+         PICPOS          =   0
+         NGREY           =   0   'False
+         FX              =   0
+         HAND            =   0   'False
+         CHECK           =   0   'False
+         VALUE           =   0   'False
+      End
+      Begin ChamaleonBtn.chameleonButton cmdAvanRecAvulso 
+         CausesValidation=   0   'False
+         Height          =   315
+         Left            =   180
+         TabIndex        =   156
+         Top             =   3000
+         Width           =   2775
+         _ExtentX        =   4895
+         _ExtentY        =   556
+         BTYPE           =   3
+         TX              =   "Recibo Avulso"
+         ENAB            =   -1  'True
+         BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         COLTYPE         =   1
+         FOCUSR          =   -1  'True
+         BCOL            =   12632256
+         BCOLO           =   12632256
+         FCOL            =   0
+         FCOLO           =   0
+         MCOL            =   12632256
+         MPTR            =   1
+         MICON           =   "PDV.frx":11051
+         UMCOL           =   -1  'True
+         SOFT            =   0   'False
+         PICPOS          =   0
+         NGREY           =   0   'False
+         FX              =   0
+         HAND            =   0   'False
+         CHECK           =   0   'False
+         VALUE           =   0   'False
+      End
+      Begin ChamaleonBtn.chameleonButton cmdLicenca 
+         CausesValidation=   0   'False
+         Height          =   315
+         Left            =   180
+         TabIndex        =   157
+         Top             =   1920
+         Width           =   2775
+         _ExtentX        =   4895
+         _ExtentY        =   556
+         BTYPE           =   3
+         TX              =   "Licença"
+         ENAB            =   -1  'True
+         BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         COLTYPE         =   1
+         FOCUSR          =   -1  'True
+         BCOL            =   12632256
+         BCOLO           =   12632256
+         FCOL            =   0
+         FCOLO           =   0
+         MCOL            =   12632256
+         MPTR            =   1
+         MICON           =   "PDV.frx":1106D
+         UMCOL           =   -1  'True
+         SOFT            =   0   'False
+         PICPOS          =   0
+         NGREY           =   0   'False
+         FX              =   0
+         HAND            =   0   'False
+         CHECK           =   0   'False
+         VALUE           =   0   'False
+      End
+      Begin VB.Label lblNfce2 
+         AutoSize        =   -1  'True
+         Caption         =   "!"
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         ForeColor       =   &H000000FF&
+         Height          =   195
+         Left            =   1860
+         TabIndex        =   143
+         Top             =   4260
+         Width           =   75
+      End
+      Begin VB.Label Label26 
+         Alignment       =   2  'Center
+         Appearance      =   0  'Flat
+         BackColor       =   &H80000005&
+         BackStyle       =   0  'Transparent
+         Caption         =   "NFCe"
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         ForeColor       =   &H8000000D&
+         Height          =   195
+         Left            =   240
+         TabIndex        =   94
+         Top             =   5760
+         Width           =   2685
+      End
+      Begin VB.Label Label25 
+         Alignment       =   2  'Center
+         Appearance      =   0  'Flat
+         BackColor       =   &H80000005&
+         BackStyle       =   0  'Transparent
+         Caption         =   "IMPRESSÕES"
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         ForeColor       =   &H8000000D&
+         Height          =   195
+         Left            =   240
+         TabIndex        =   93
+         Top             =   2400
+         Width           =   2685
+      End
+      Begin VB.Label Label24 
+         Alignment       =   2  'Center
+         Appearance      =   0  'Flat
+         BackColor       =   &H80000005&
+         BackStyle       =   0  'Transparent
+         Caption         =   "VENDAS"
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         ForeColor       =   &H8000000D&
+         Height          =   195
+         Left            =   240
+         TabIndex        =   90
+         Top             =   4080
+         Width           =   2685
+      End
+      Begin VB.Label Label3 
+         Alignment       =   2  'Center
+         Appearance      =   0  'Flat
+         BackColor       =   &H80000005&
+         BackStyle       =   0  'Transparent
+         Caption         =   "GERAL"
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         ForeColor       =   &H8000000D&
+         Height          =   195
+         Left            =   180
+         TabIndex        =   89
+         Top             =   240
+         Width           =   2685
+      End
+   End
    Begin VB.Frame frmVendaFechamento 
       BackColor       =   &H00C0FFFF&
       BeginProperty Font 
@@ -215,7 +1039,7 @@ Begin VB.Form PDV
          Begin VB.Image imgDinheiroDesa 
             Height          =   825
             Left            =   840
-            Picture         =   "PDV.frx":FEAD
+            Picture         =   "PDV.frx":11089
             Stretch         =   -1  'True
             Top             =   230
             Visible         =   0   'False
@@ -224,7 +1048,7 @@ Begin VB.Form PDV
          Begin VB.Image imgPixDesa 
             Height          =   810
             Left            =   2830
-            Picture         =   "PDV.frx":11990
+            Picture         =   "PDV.frx":12B6C
             Stretch         =   -1  'True
             Top             =   230
             Visible         =   0   'False
@@ -233,7 +1057,7 @@ Begin VB.Form PDV
          Begin VB.Image imgDebitoDesa 
             Height          =   825
             Left            =   4830
-            Picture         =   "PDV.frx":1327F
+            Picture         =   "PDV.frx":1445B
             Stretch         =   -1  'True
             Top             =   230
             Visible         =   0   'False
@@ -242,7 +1066,7 @@ Begin VB.Form PDV
          Begin VB.Image imgCreditoDesa 
             Height          =   810
             Left            =   840
-            Picture         =   "PDV.frx":14D13
+            Picture         =   "PDV.frx":15EEF
             Stretch         =   -1  'True
             Top             =   1140
             Visible         =   0   'False
@@ -251,7 +1075,7 @@ Begin VB.Form PDV
          Begin VB.Image imgOutrosDesa 
             Height          =   825
             Left            =   4830
-            Picture         =   "PDV.frx":167F0
+            Picture         =   "PDV.frx":179CC
             Stretch         =   -1  'True
             Top             =   1140
             Visible         =   0   'False
@@ -260,7 +1084,7 @@ Begin VB.Form PDV
          Begin VB.Image imgCredLojaDesa 
             Height          =   825
             Left            =   2830
-            Picture         =   "PDV.frx":1834C
+            Picture         =   "PDV.frx":19528
             Stretch         =   -1  'True
             Top             =   1140
             Visible         =   0   'False
@@ -269,7 +1093,7 @@ Begin VB.Form PDV
          Begin VB.Image imgCredLojaSel 
             Height          =   825
             Left            =   2830
-            Picture         =   "PDV.frx":19F94
+            Picture         =   "PDV.frx":1B170
             Stretch         =   -1  'True
             Top             =   1140
             Visible         =   0   'False
@@ -278,14 +1102,14 @@ Begin VB.Form PDV
          Begin VB.Image imgCredLoja 
             Height          =   825
             Left            =   2830
-            Picture         =   "PDV.frx":1B9B2
+            Picture         =   "PDV.frx":1CB8E
             Top             =   1140
             Width           =   1650
          End
          Begin VB.Image imgOutrosSel 
             Height          =   825
             Left            =   4830
-            Picture         =   "PDV.frx":1D2DF
+            Picture         =   "PDV.frx":1E4BB
             Stretch         =   -1  'True
             Top             =   1140
             Visible         =   0   'False
@@ -294,7 +1118,7 @@ Begin VB.Form PDV
          Begin VB.Image imgCreditoSel 
             Height          =   825
             Left            =   840
-            Picture         =   "PDV.frx":1ECD3
+            Picture         =   "PDV.frx":1FEAF
             Stretch         =   -1  'True
             Top             =   1140
             Visible         =   0   'False
@@ -303,7 +1127,7 @@ Begin VB.Form PDV
          Begin VB.Image imgDebitoSel 
             Height          =   825
             Left            =   4830
-            Picture         =   "PDV.frx":2064C
+            Picture         =   "PDV.frx":21828
             Stretch         =   -1  'True
             Top             =   230
             Visible         =   0   'False
@@ -312,7 +1136,7 @@ Begin VB.Form PDV
          Begin VB.Image imgPixSel 
             Height          =   825
             Left            =   2830
-            Picture         =   "PDV.frx":21F34
+            Picture         =   "PDV.frx":23110
             Stretch         =   -1  'True
             Top             =   230
             Visible         =   0   'False
@@ -321,7 +1145,7 @@ Begin VB.Form PDV
          Begin VB.Image imgDinheiroSel 
             Height          =   825
             Left            =   840
-            Picture         =   "PDV.frx":2383A
+            Picture         =   "PDV.frx":24A16
             Stretch         =   -1  'True
             Top             =   230
             Visible         =   0   'False
@@ -330,35 +1154,35 @@ Begin VB.Form PDV
          Begin VB.Image imgOutros 
             Height          =   825
             Left            =   4830
-            Picture         =   "PDV.frx":251FC
+            Picture         =   "PDV.frx":263D8
             Top             =   1140
             Width           =   1650
          End
          Begin VB.Image imgDinheiro 
             Height          =   825
             Left            =   840
-            Picture         =   "PDV.frx":26ACA
+            Picture         =   "PDV.frx":27CA6
             Top             =   230
             Width           =   1620
          End
          Begin VB.Image imgCredito 
             Height          =   825
             Left            =   840
-            Picture         =   "PDV.frx":283A0
+            Picture         =   "PDV.frx":2957C
             Top             =   1140
             Width           =   1620
          End
          Begin VB.Image imgDebito 
             Height          =   825
             Left            =   4830
-            Picture         =   "PDV.frx":29C7D
+            Picture         =   "PDV.frx":2AE59
             Top             =   230
             Width           =   1635
          End
          Begin VB.Image imgPix 
             Height          =   825
             Left            =   2830
-            Picture         =   "PDV.frx":2B496
+            Picture         =   "PDV.frx":2C672
             Top             =   230
             Width           =   1635
          End
@@ -563,9 +1387,9 @@ Begin VB.Form PDV
             FCOLO           =   0
             MCOL            =   12632256
             MPTR            =   1
-            MICON           =   "PDV.frx":2CC82
-            PICN            =   "PDV.frx":2CC9E
-            PICH            =   "PDV.frx":2EFF1
+            MICON           =   "PDV.frx":2DE5E
+            PICN            =   "PDV.frx":2DE7A
+            PICH            =   "PDV.frx":301CD
             UMCOL           =   -1  'True
             SOFT            =   0   'False
             PICPOS          =   0
@@ -1093,7 +1917,7 @@ Begin VB.Form PDV
          FCOLO           =   0
          MCOL            =   12632256
          MPTR            =   1
-         MICON           =   "PDV.frx":31344
+         MICON           =   "PDV.frx":32520
          UMCOL           =   -1  'True
          SOFT            =   0   'False
          PICPOS          =   0
@@ -1131,7 +1955,7 @@ Begin VB.Form PDV
          FCOLO           =   0
          MCOL            =   12632256
          MPTR            =   1
-         MICON           =   "PDV.frx":31360
+         MICON           =   "PDV.frx":3253C
          UMCOL           =   -1  'True
          SOFT            =   0   'False
          PICPOS          =   0
@@ -1171,7 +1995,7 @@ Begin VB.Form PDV
          FCOLO           =   0
          MCOL            =   12632256
          MPTR            =   1
-         MICON           =   "PDV.frx":3137C
+         MICON           =   "PDV.frx":32558
          UMCOL           =   -1  'True
          SOFT            =   0   'False
          PICPOS          =   0
@@ -1290,7 +2114,7 @@ Begin VB.Form PDV
          FCOLO           =   0
          MCOL            =   12632256
          MPTR            =   1
-         MICON           =   "PDV.frx":31398
+         MICON           =   "PDV.frx":32574
          UMCOL           =   -1  'True
          SOFT            =   0   'False
          PICPOS          =   0
@@ -1329,7 +2153,7 @@ Begin VB.Form PDV
          FCOLO           =   0
          MCOL            =   12632256
          MPTR            =   1
-         MICON           =   "PDV.frx":313B4
+         MICON           =   "PDV.frx":32590
          UMCOL           =   -1  'True
          SOFT            =   0   'False
          PICPOS          =   0
@@ -1368,7 +2192,7 @@ Begin VB.Form PDV
          FCOLO           =   0
          MCOL            =   12632256
          MPTR            =   1
-         MICON           =   "PDV.frx":313D0
+         MICON           =   "PDV.frx":325AC
          UMCOL           =   -1  'True
          SOFT            =   0   'False
          PICPOS          =   0
@@ -1385,21 +2209,6 @@ Begin VB.Form PDV
       Left            =   1080
       Top             =   10200
    End
-   Begin VB.PictureBox picAguarde 
-      Appearance      =   0  'Flat
-      BackColor       =   &H80000005&
-      BorderStyle     =   0  'None
-      ForeColor       =   &H80000008&
-      Height          =   1095
-      Left            =   1200
-      Picture         =   "PDV.frx":313EC
-      ScaleHeight     =   1095
-      ScaleWidth      =   2895
-      TabIndex        =   159
-      Top             =   180
-      Visible         =   0   'False
-      Width           =   2895
-   End
    Begin VB.Frame frmCaixaFechado 
       BackColor       =   &H00C0C0FF&
       Caption         =   "AVISO"
@@ -1413,9 +2222,9 @@ Begin VB.Form PDV
          Strikethrough   =   0   'False
       EndProperty
       Height          =   1815
-      Left            =   -1080
+      Left            =   6780
       TabIndex        =   147
-      Top             =   4860
+      Top             =   3840
       Visible         =   0   'False
       Width           =   7755
       Begin ChamaleonBtn.chameleonButton cmdOrcamento 
@@ -1447,7 +2256,7 @@ Begin VB.Form PDV
          FCOLO           =   0
          MCOL            =   12632256
          MPTR            =   1
-         MICON           =   "PDV.frx":32424
+         MICON           =   "PDV.frx":325C8
          UMCOL           =   -1  'True
          SOFT            =   0   'False
          PICPOS          =   0
@@ -1486,7 +2295,7 @@ Begin VB.Form PDV
          FCOLO           =   0
          MCOL            =   12632256
          MPTR            =   1
-         MICON           =   "PDV.frx":32440
+         MICON           =   "PDV.frx":325E4
          UMCOL           =   -1  'True
          SOFT            =   0   'False
          PICPOS          =   0
@@ -1516,678 +2325,6 @@ Begin VB.Form PDV
          Width           =   5760
       End
    End
-   Begin VB.Frame frmAvancado 
-      BackColor       =   &H00C0FFFF&
-      Caption         =   "MENU AVANÇADO"
-      BeginProperty Font 
-         Name            =   "MS Sans Serif"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   6435
-      Left            =   1080
-      TabIndex        =   82
-      Top             =   1800
-      Visible         =   0   'False
-      Width           =   3135
-      Begin ChamaleonBtn.chameleonButton cmdAvanClientes 
-         CausesValidation=   0   'False
-         Height          =   315
-         Left            =   180
-         TabIndex        =   83
-         Top             =   480
-         Width           =   2775
-         _ExtentX        =   4895
-         _ExtentY        =   556
-         BTYPE           =   3
-         TX              =   "Cadastro de Clientes"
-         ENAB            =   -1  'True
-         BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         COLTYPE         =   1
-         FOCUSR          =   -1  'True
-         BCOL            =   12632256
-         BCOLO           =   12632256
-         FCOL            =   0
-         FCOLO           =   0
-         MCOL            =   12632256
-         MPTR            =   1
-         MICON           =   "PDV.frx":3245C
-         UMCOL           =   -1  'True
-         SOFT            =   0   'False
-         PICPOS          =   0
-         NGREY           =   0   'False
-         FX              =   0
-         HAND            =   0   'False
-         CHECK           =   0   'False
-         VALUE           =   0   'False
-      End
-      Begin ChamaleonBtn.chameleonButton cmdAvanProdutos 
-         CausesValidation=   0   'False
-         Height          =   315
-         Left            =   180
-         TabIndex        =   84
-         Top             =   840
-         Width           =   2775
-         _ExtentX        =   4895
-         _ExtentY        =   556
-         BTYPE           =   3
-         TX              =   "Cadastro de Produtos"
-         ENAB            =   -1  'True
-         BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         COLTYPE         =   1
-         FOCUSR          =   -1  'True
-         BCOL            =   12632256
-         BCOLO           =   12632256
-         FCOL            =   0
-         FCOLO           =   0
-         MCOL            =   12632256
-         MPTR            =   1
-         MICON           =   "PDV.frx":32478
-         UMCOL           =   -1  'True
-         SOFT            =   0   'False
-         PICPOS          =   0
-         NGREY           =   0   'False
-         FX              =   0
-         HAND            =   0   'False
-         CHECK           =   0   'False
-         VALUE           =   0   'False
-      End
-      Begin ChamaleonBtn.chameleonButton cmdAvanFinanceiro 
-         CausesValidation=   0   'False
-         Height          =   315
-         Left            =   180
-         TabIndex        =   85
-         Top             =   1560
-         Width           =   2775
-         _ExtentX        =   4895
-         _ExtentY        =   556
-         BTYPE           =   3
-         TX              =   "Financeiro"
-         ENAB            =   -1  'True
-         BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         COLTYPE         =   1
-         FOCUSR          =   -1  'True
-         BCOL            =   12632256
-         BCOLO           =   12632256
-         FCOL            =   0
-         FCOLO           =   0
-         MCOL            =   12632256
-         MPTR            =   1
-         MICON           =   "PDV.frx":32494
-         UMCOL           =   -1  'True
-         SOFT            =   0   'False
-         PICPOS          =   0
-         NGREY           =   0   'False
-         FX              =   0
-         HAND            =   0   'False
-         CHECK           =   0   'False
-         VALUE           =   0   'False
-      End
-      Begin ChamaleonBtn.chameleonButton cmdAvanPedReabrir 
-         CausesValidation=   0   'False
-         Height          =   315
-         Left            =   180
-         TabIndex        =   86
-         Top             =   4320
-         Width           =   2775
-         _ExtentX        =   4895
-         _ExtentY        =   556
-         BTYPE           =   3
-         TX              =   "Consultar"
-         ENAB            =   -1  'True
-         BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         COLTYPE         =   1
-         FOCUSR          =   -1  'True
-         BCOL            =   12632256
-         BCOLO           =   12632256
-         FCOL            =   0
-         FCOLO           =   0
-         MCOL            =   12632256
-         MPTR            =   1
-         MICON           =   "PDV.frx":324B0
-         UMCOL           =   -1  'True
-         SOFT            =   0   'False
-         PICPOS          =   0
-         NGREY           =   0   'False
-         FX              =   0
-         HAND            =   0   'False
-         CHECK           =   0   'False
-         VALUE           =   0   'False
-      End
-      Begin ChamaleonBtn.chameleonButton cmdAvanNFCe 
-         CausesValidation=   0   'False
-         Height          =   315
-         Left            =   180
-         TabIndex        =   87
-         Top             =   6000
-         Width           =   2775
-         _ExtentX        =   4895
-         _ExtentY        =   556
-         BTYPE           =   3
-         TX              =   "Consultar"
-         ENAB            =   -1  'True
-         BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         COLTYPE         =   1
-         FOCUSR          =   -1  'True
-         BCOL            =   12632256
-         BCOLO           =   12632256
-         FCOL            =   0
-         FCOLO           =   0
-         MCOL            =   12632256
-         MPTR            =   1
-         MICON           =   "PDV.frx":324CC
-         UMCOL           =   -1  'True
-         SOFT            =   0   'False
-         PICPOS          =   0
-         NGREY           =   0   'False
-         FX              =   0
-         HAND            =   0   'False
-         CHECK           =   0   'False
-         VALUE           =   0   'False
-      End
-      Begin ChamaleonBtn.chameleonButton cmdAvanVendaReiniciar 
-         CausesValidation=   0   'False
-         Height          =   315
-         Left            =   180
-         TabIndex        =   88
-         Top             =   5040
-         Width           =   2775
-         _ExtentX        =   4895
-         _ExtentY        =   556
-         BTYPE           =   3
-         TX              =   "Reiniciar"
-         ENAB            =   -1  'True
-         BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         COLTYPE         =   1
-         FOCUSR          =   -1  'True
-         BCOL            =   12632256
-         BCOLO           =   12632256
-         FCOL            =   0
-         FCOLO           =   0
-         MCOL            =   12632256
-         MPTR            =   1
-         MICON           =   "PDV.frx":324E8
-         UMCOL           =   -1  'True
-         SOFT            =   0   'False
-         PICPOS          =   0
-         NGREY           =   0   'False
-         FX              =   0
-         HAND            =   0   'False
-         CHECK           =   0   'False
-         VALUE           =   0   'False
-      End
-      Begin ChamaleonBtn.chameleonButton cmdAvanVendaPausar 
-         CausesValidation=   0   'False
-         Height          =   315
-         Left            =   180
-         TabIndex        =   91
-         Top             =   4680
-         Width           =   2775
-         _ExtentX        =   4895
-         _ExtentY        =   556
-         BTYPE           =   3
-         TX              =   "Pausar"
-         ENAB            =   -1  'True
-         BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         COLTYPE         =   1
-         FOCUSR          =   -1  'True
-         BCOL            =   12632256
-         BCOLO           =   12632256
-         FCOL            =   0
-         FCOLO           =   0
-         MCOL            =   12632256
-         MPTR            =   1
-         MICON           =   "PDV.frx":32504
-         UMCOL           =   -1  'True
-         SOFT            =   0   'False
-         PICPOS          =   0
-         NGREY           =   0   'False
-         FX              =   0
-         HAND            =   0   'False
-         CHECK           =   0   'False
-         VALUE           =   0   'False
-      End
-      Begin ChamaleonBtn.chameleonButton cmdAvanVendaTransferir 
-         CausesValidation=   0   'False
-         Height          =   315
-         Left            =   180
-         TabIndex        =   92
-         Top             =   5400
-         Width           =   2775
-         _ExtentX        =   4895
-         _ExtentY        =   556
-         BTYPE           =   3
-         TX              =   "Transferir"
-         ENAB            =   -1  'True
-         BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         COLTYPE         =   1
-         FOCUSR          =   -1  'True
-         BCOL            =   12632256
-         BCOLO           =   12632256
-         FCOL            =   0
-         FCOLO           =   0
-         MCOL            =   12632256
-         MPTR            =   1
-         MICON           =   "PDV.frx":32520
-         UMCOL           =   -1  'True
-         SOFT            =   0   'False
-         PICPOS          =   0
-         NGREY           =   0   'False
-         FX              =   0
-         HAND            =   0   'False
-         CHECK           =   0   'False
-         VALUE           =   0   'False
-      End
-      Begin ChamaleonBtn.chameleonButton cmdAvanSaidaProd 
-         CausesValidation=   0   'False
-         Height          =   315
-         Left            =   180
-         TabIndex        =   141
-         Top             =   1200
-         Width           =   2775
-         _ExtentX        =   4895
-         _ExtentY        =   556
-         BTYPE           =   3
-         TX              =   "Saída de Produtos"
-         ENAB            =   -1  'True
-         BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         COLTYPE         =   1
-         FOCUSR          =   -1  'True
-         BCOL            =   12632256
-         BCOLO           =   12632256
-         FCOL            =   0
-         FCOLO           =   0
-         MCOL            =   12632256
-         MPTR            =   1
-         MICON           =   "PDV.frx":3253C
-         UMCOL           =   -1  'True
-         SOFT            =   0   'False
-         PICPOS          =   0
-         NGREY           =   0   'False
-         FX              =   0
-         HAND            =   0   'False
-         CHECK           =   0   'False
-         VALUE           =   0   'False
-      End
-      Begin ChamaleonBtn.chameleonButton cmdAvanCarne 
-         CausesValidation=   0   'False
-         Height          =   315
-         Left            =   180
-         TabIndex        =   153
-         Top             =   3360
-         Width           =   2775
-         _ExtentX        =   4895
-         _ExtentY        =   556
-         BTYPE           =   3
-         TX              =   "Carnê"
-         ENAB            =   -1  'True
-         BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         COLTYPE         =   1
-         FOCUSR          =   -1  'True
-         BCOL            =   12632256
-         BCOLO           =   12632256
-         FCOL            =   0
-         FCOLO           =   0
-         MCOL            =   12632256
-         MPTR            =   1
-         MICON           =   "PDV.frx":32558
-         UMCOL           =   -1  'True
-         SOFT            =   0   'False
-         PICPOS          =   0
-         NGREY           =   0   'False
-         FX              =   0
-         HAND            =   0   'False
-         CHECK           =   0   'False
-         VALUE           =   0   'False
-      End
-      Begin ChamaleonBtn.chameleonButton cmdAvanEtiquetas 
-         CausesValidation=   0   'False
-         Height          =   315
-         Left            =   180
-         TabIndex        =   154
-         Top             =   3720
-         Width           =   2775
-         _ExtentX        =   4895
-         _ExtentY        =   556
-         BTYPE           =   3
-         TX              =   "Etiquetas"
-         ENAB            =   -1  'True
-         BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         COLTYPE         =   1
-         FOCUSR          =   -1  'True
-         BCOL            =   12632256
-         BCOLO           =   12632256
-         FCOL            =   0
-         FCOLO           =   0
-         MCOL            =   12632256
-         MPTR            =   1
-         MICON           =   "PDV.frx":32574
-         UMCOL           =   -1  'True
-         SOFT            =   0   'False
-         PICPOS          =   0
-         NGREY           =   0   'False
-         FX              =   0
-         HAND            =   0   'False
-         CHECK           =   0   'False
-         VALUE           =   0   'False
-      End
-      Begin ChamaleonBtn.chameleonButton cmdAvanRecibo 
-         CausesValidation=   0   'False
-         Height          =   315
-         Left            =   180
-         TabIndex        =   155
-         Top             =   2640
-         Width           =   2775
-         _ExtentX        =   4895
-         _ExtentY        =   556
-         BTYPE           =   3
-         TX              =   "Recibo"
-         ENAB            =   -1  'True
-         BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         COLTYPE         =   1
-         FOCUSR          =   -1  'True
-         BCOL            =   12632256
-         BCOLO           =   12632256
-         FCOL            =   0
-         FCOLO           =   0
-         MCOL            =   12632256
-         MPTR            =   1
-         MICON           =   "PDV.frx":32590
-         UMCOL           =   -1  'True
-         SOFT            =   0   'False
-         PICPOS          =   0
-         NGREY           =   0   'False
-         FX              =   0
-         HAND            =   0   'False
-         CHECK           =   0   'False
-         VALUE           =   0   'False
-      End
-      Begin ChamaleonBtn.chameleonButton cmdAvanRecAvulso 
-         CausesValidation=   0   'False
-         Height          =   315
-         Left            =   180
-         TabIndex        =   156
-         Top             =   3000
-         Width           =   2775
-         _ExtentX        =   4895
-         _ExtentY        =   556
-         BTYPE           =   3
-         TX              =   "Recibo Avulso"
-         ENAB            =   -1  'True
-         BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         COLTYPE         =   1
-         FOCUSR          =   -1  'True
-         BCOL            =   12632256
-         BCOLO           =   12632256
-         FCOL            =   0
-         FCOLO           =   0
-         MCOL            =   12632256
-         MPTR            =   1
-         MICON           =   "PDV.frx":325AC
-         UMCOL           =   -1  'True
-         SOFT            =   0   'False
-         PICPOS          =   0
-         NGREY           =   0   'False
-         FX              =   0
-         HAND            =   0   'False
-         CHECK           =   0   'False
-         VALUE           =   0   'False
-      End
-      Begin ChamaleonBtn.chameleonButton cmdLicenca 
-         CausesValidation=   0   'False
-         Height          =   315
-         Left            =   180
-         TabIndex        =   157
-         Top             =   1920
-         Width           =   2775
-         _ExtentX        =   4895
-         _ExtentY        =   556
-         BTYPE           =   3
-         TX              =   "Licença"
-         ENAB            =   -1  'True
-         BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         COLTYPE         =   1
-         FOCUSR          =   -1  'True
-         BCOL            =   12632256
-         BCOLO           =   12632256
-         FCOL            =   0
-         FCOLO           =   0
-         MCOL            =   12632256
-         MPTR            =   1
-         MICON           =   "PDV.frx":325C8
-         UMCOL           =   -1  'True
-         SOFT            =   0   'False
-         PICPOS          =   0
-         NGREY           =   0   'False
-         FX              =   0
-         HAND            =   0   'False
-         CHECK           =   0   'False
-         VALUE           =   0   'False
-      End
-      Begin VB.Label lblNfce2 
-         AutoSize        =   -1  'True
-         Caption         =   "!"
-         BeginProperty Font 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H000000FF&
-         Height          =   195
-         Left            =   1860
-         TabIndex        =   143
-         Top             =   4260
-         Width           =   75
-      End
-      Begin VB.Label Label26 
-         Alignment       =   2  'Center
-         Appearance      =   0  'Flat
-         BackColor       =   &H80000005&
-         BackStyle       =   0  'Transparent
-         Caption         =   "NFCe"
-         BeginProperty Font 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H8000000D&
-         Height          =   195
-         Left            =   240
-         TabIndex        =   94
-         Top             =   5760
-         Width           =   2685
-      End
-      Begin VB.Label Label25 
-         Alignment       =   2  'Center
-         Appearance      =   0  'Flat
-         BackColor       =   &H80000005&
-         BackStyle       =   0  'Transparent
-         Caption         =   "IMPRESSÕES"
-         BeginProperty Font 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H8000000D&
-         Height          =   195
-         Left            =   240
-         TabIndex        =   93
-         Top             =   2400
-         Width           =   2685
-      End
-      Begin VB.Label Label24 
-         Alignment       =   2  'Center
-         Appearance      =   0  'Flat
-         BackColor       =   &H80000005&
-         BackStyle       =   0  'Transparent
-         Caption         =   "VENDAS"
-         BeginProperty Font 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H8000000D&
-         Height          =   195
-         Left            =   240
-         TabIndex        =   90
-         Top             =   4080
-         Width           =   2685
-      End
-      Begin VB.Label Label3 
-         Alignment       =   2  'Center
-         Appearance      =   0  'Flat
-         BackColor       =   &H80000005&
-         BackStyle       =   0  'Transparent
-         Caption         =   "GERAL"
-         BeginProperty Font 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H8000000D&
-         Height          =   195
-         Left            =   180
-         TabIndex        =   89
-         Top             =   240
-         Width           =   2685
-      End
-   End
    Begin VB.Frame frmTipoVenda 
       Caption         =   "Tipo de Venda"
       BeginProperty Font 
@@ -2200,9 +2337,9 @@ Begin VB.Form PDV
          Strikethrough   =   0   'False
       EndProperty
       Height          =   1875
-      Left            =   -1800
+      Left            =   6480
       TabIndex        =   100
-      Top             =   4860
+      Top             =   3780
       Width           =   8295
       Begin VB.Frame Frame15 
          Caption         =   "ATACADO"
@@ -2249,7 +2386,7 @@ Begin VB.Form PDV
             FCOLO           =   0
             MCOL            =   12632256
             MPTR            =   1
-            MICON           =   "PDV.frx":325E4
+            MICON           =   "PDV.frx":32600
             UMCOL           =   -1  'True
             SOFT            =   0   'False
             PICPOS          =   0
@@ -2288,7 +2425,7 @@ Begin VB.Form PDV
             FCOLO           =   0
             MCOL            =   12632256
             MPTR            =   1
-            MICON           =   "PDV.frx":32600
+            MICON           =   "PDV.frx":3261C
             UMCOL           =   -1  'True
             SOFT            =   0   'False
             PICPOS          =   0
@@ -2344,7 +2481,7 @@ Begin VB.Form PDV
             FCOLO           =   0
             MCOL            =   12632256
             MPTR            =   1
-            MICON           =   "PDV.frx":3261C
+            MICON           =   "PDV.frx":32638
             UMCOL           =   -1  'True
             SOFT            =   0   'False
             PICPOS          =   0
@@ -2383,7 +2520,7 @@ Begin VB.Form PDV
             FCOLO           =   0
             MCOL            =   12632256
             MPTR            =   1
-            MICON           =   "PDV.frx":32638
+            MICON           =   "PDV.frx":32654
             UMCOL           =   -1  'True
             SOFT            =   0   'False
             PICPOS          =   0
@@ -2408,9 +2545,9 @@ Begin VB.Form PDV
          Strikethrough   =   0   'False
       EndProperty
       Height          =   1815
-      Left            =   -1020
+      Left            =   6780
       TabIndex        =   130
-      Top             =   5100
+      Top             =   3840
       Visible         =   0   'False
       Width           =   7755
       Begin ChamaleonBtn.chameleonButton cmdCadastarProduto 
@@ -2442,7 +2579,7 @@ Begin VB.Form PDV
          FCOLO           =   0
          MCOL            =   12632256
          MPTR            =   1
-         MICON           =   "PDV.frx":32654
+         MICON           =   "PDV.frx":32670
          UMCOL           =   -1  'True
          SOFT            =   0   'False
          PICPOS          =   0
@@ -2481,7 +2618,7 @@ Begin VB.Form PDV
          FCOLO           =   0
          MCOL            =   12632256
          MPTR            =   1
-         MICON           =   "PDV.frx":32670
+         MICON           =   "PDV.frx":3268C
          UMCOL           =   -1  'True
          SOFT            =   0   'False
          PICPOS          =   0
@@ -2520,7 +2657,7 @@ Begin VB.Form PDV
          FCOLO           =   0
          MCOL            =   12632256
          MPTR            =   1
-         MICON           =   "PDV.frx":3268C
+         MICON           =   "PDV.frx":326A8
          UMCOL           =   -1  'True
          SOFT            =   0   'False
          PICPOS          =   0
@@ -2563,9 +2700,9 @@ Begin VB.Form PDV
          Strikethrough   =   0   'False
       EndProperty
       Height          =   1035
-      Left            =   -60
+      Left            =   8760
       TabIndex        =   135
-      Top             =   6060
+      Top             =   4140
       Visible         =   0   'False
       Width           =   4395
       Begin VB.TextBox txtDescProdAvulso 
@@ -2616,7 +2753,7 @@ Begin VB.Form PDV
          FCOLO           =   0
          MCOL            =   12632256
          MPTR            =   1
-         MICON           =   "PDV.frx":326A8
+         MICON           =   "PDV.frx":326C4
          UMCOL           =   -1  'True
          SOFT            =   0   'False
          PICPOS          =   0
@@ -2827,143 +2964,6 @@ Begin VB.Form PDV
       Visible         =   0   'False
       Width           =   1515
    End
-   Begin VB.PictureBox frmSenha 
-      Appearance      =   0  'Flat
-      BackColor       =   &H00C0C0FF&
-      ForeColor       =   &H80000008&
-      Height          =   1455
-      Left            =   4260
-      ScaleHeight     =   1425
-      ScaleWidth      =   2025
-      TabIndex        =   96
-      Top             =   6960
-      Visible         =   0   'False
-      Width           =   2055
-      Begin VB.ComboBox cboUsuario 
-         Height          =   315
-         Left            =   120
-         TabIndex        =   95
-         Top             =   360
-         Width           =   1815
-      End
-      Begin VB.TextBox txtNivelUsuario 
-         Appearance      =   0  'Flat
-         Height          =   285
-         Left            =   1560
-         TabIndex        =   111
-         Top             =   60
-         Visible         =   0   'False
-         Width           =   375
-      End
-      Begin VB.TextBox txtCodUsuario 
-         Appearance      =   0  'Flat
-         Height          =   285
-         Left            =   1140
-         TabIndex        =   109
-         Top             =   60
-         Visible         =   0   'False
-         Width           =   375
-      End
-      Begin VB.TextBox txtSenha 
-         Height          =   285
-         IMEMode         =   3  'DISABLE
-         Left            =   120
-         PasswordChar    =   "*"
-         TabIndex        =   97
-         Top             =   1020
-         Width           =   1335
-      End
-      Begin ChamaleonBtn.chameleonButton cmdSenha 
-         Height          =   315
-         Left            =   1500
-         TabIndex        =   98
-         Top             =   1020
-         Width           =   375
-         _ExtentX        =   661
-         _ExtentY        =   556
-         BTYPE           =   3
-         TX              =   "OK"
-         ENAB            =   -1  'True
-         BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         COLTYPE         =   1
-         FOCUSR          =   -1  'True
-         BCOL            =   12632256
-         BCOLO           =   12632256
-         FCOL            =   0
-         FCOLO           =   0
-         MCOL            =   12632256
-         MPTR            =   1
-         MICON           =   "PDV.frx":326C4
-         UMCOL           =   -1  'True
-         SOFT            =   0   'False
-         PICPOS          =   0
-         NGREY           =   0   'False
-         FX              =   0
-         HAND            =   0   'False
-         CHECK           =   0   'False
-         VALUE           =   0   'False
-      End
-      Begin MSMask.MaskEdBox mskCPF 
-         Height          =   315
-         Left            =   120
-         TabIndex        =   120
-         Top             =   360
-         Width           =   1815
-         _ExtentX        =   3201
-         _ExtentY        =   556
-         _Version        =   393216
-         BackColor       =   16777215
-         MaxLength       =   14
-         Mask            =   "###.###.###-##"
-         PromptChar      =   "_"
-      End
-      Begin VB.Label Label1 
-         AutoSize        =   -1  'True
-         BackStyle       =   0  'Transparent
-         Caption         =   "Usuário"
-         BeginProperty Font 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   195
-         Left            =   120
-         TabIndex        =   110
-         Top             =   120
-         Width           =   645
-      End
-      Begin VB.Label Label2 
-         AutoSize        =   -1  'True
-         BackStyle       =   0  'Transparent
-         Caption         =   "Senha"
-         BeginProperty Font 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   195
-         Left            =   120
-         TabIndex        =   99
-         Top             =   780
-         Width           =   555
-      End
-   End
    Begin VB.TextBox txtDataCompra 
       Appearance      =   0  'Flat
       Height          =   285
@@ -3014,9 +3014,9 @@ Begin VB.Form PDV
          Strikethrough   =   0   'False
       EndProperty
       Height          =   675
-      Left            =   3240
+      Left            =   5940
       TabIndex        =   71
-      Top             =   9780
+      Top             =   10140
       Visible         =   0   'False
       Width           =   2595
       Begin VB.ComboBox cboMaquina 
@@ -3510,7 +3510,7 @@ Begin VB.Form PDV
             Alignment       =   1
             Object.Width           =   2293
             MinWidth        =   2293
-            TextSave        =   "10/11/2026"
+            TextSave        =   "17/11/2026"
             Object.ToolTipText     =   "Data atual"
          EndProperty
          BeginProperty Panel9 {8E3867AB-8586-11D1-B16A-00C0F0283628} 
@@ -3518,7 +3518,7 @@ Begin VB.Form PDV
             Alignment       =   1
             Object.Width           =   1411
             MinWidth        =   1411
-            TextSave        =   "09:10"
+            TextSave        =   "10:45"
             Object.ToolTipText     =   "Hora atual"
          EndProperty
       EndProperty
@@ -3663,7 +3663,7 @@ Begin VB.Form PDV
       Height          =   210
       Left            =   6180
       TabIndex        =   167
-      Top             =   9720
+      Top             =   9900
       Width           =   2655
       WordWrap        =   -1  'True
    End
@@ -3683,7 +3683,7 @@ Begin VB.Form PDV
       Height          =   210
       Left            =   6180
       TabIndex        =   168
-      Top             =   9360
+      Top             =   9540
       Width           =   375
    End
    Begin VB.Label Label14 
@@ -3702,7 +3702,7 @@ Begin VB.Form PDV
       Height          =   210
       Left            =   6180
       TabIndex        =   176
-      Top             =   9540
+      Top             =   9720
       Width           =   2655
       WordWrap        =   -1  'True
    End
@@ -4085,6 +4085,12 @@ Public varUnidMed As String
 Public varCodBarra As String
 Public varCodProdMed As String
 Dim varPeso As String
+
+'venda por caixa fechada (Produtos.EANCaixa / Fracionamento)
+Dim mVendaCaixa As Boolean      'True quando o codigo lido e o EAN da caixa
+Dim mFatorCaixa As Double       'unidades por caixa (Produtos.Fracionamento)
+Dim mColValorCX As Integer     '0 = nao verificado, 1 = Produtos_Precos.VALOR_CX existe, 2 = nao existe
+Dim mColCaixa As Integer        '0 = nao verificado, 1 = pedidos_itens.VendaCaixa existe, 2 = nao existe
 
 Dim vEtapa As Integer           'desconto gradual
 Dim sSQL As String
@@ -4927,8 +4933,31 @@ Private Sub Adicionar_Produto()
 
 If txtCodBarra.Text = "" Or txtCodProduto.Text = "" Then Exit Sub
 
+'venda por caixa (ligada em txtCodBarra_Validate): guarda e desliga para nao vazar para a proxima leitura
+Dim bCaixa As Boolean, dFatorCaixa As Double
+bCaixa = mVendaCaixa
+dFatorCaixa = mFatorCaixa
+mVendaCaixa = False
+mFatorCaixa = 1
+
 'localizar o valor do produto
-If varTipoValorVenda = 1 Then
+If bCaixa Then
+    'caixa fechada: sempre preco de atacado (AV a vista / AP a prazo; modo de preco unico usa AV); se o atacado nao estiver preenchido, cai no varejo
+    Dim sColCaixa As String
+    Dim sCxSel As String
+    sColCaixa = "VALOR_AV"
+    'valor da caixa (Produtos_Precos.VALOR_CX): ultimo valor informado (>0); sem ele usa o atacado
+    sCxSel = ""
+    If TemColValorCX() Then sCxSel = "ISNULL((SELECT TOP 1 pcx.VALOR_CX FROM Produtos_Precos pcx WHERE pcx.COD_PRODUTO = produtos.codigo AND pcx.VALOR_CX > 0 ORDER BY pcx.CODIGO DESC), 0) AS vValorCX, "
+    If varTipoValorVenda = 2 Then
+        If TipoValorVenda = "VP" Or TipoValorVenda = "AP" Then sColCaixa = "VALOR_AP" Else sColCaixa = "VALOR_AV"
+    End If
+    sSQL = "SELECT DISTINCT produtos.codigo AS vCodProduto, produtos.cod_barra, produtos.quant_estoque as vQuant, produtos.UNID_MEDIDA as vUnid, produtos.PEDIRPESO, " & sCxSel & _
+    "(SELECT TOP 1 ISNULL(NULLIF(Produtos_Precos." & sColCaixa & ", 0), Produtos_Precos.VALOR_VV) FROM Produtos_Precos Where produtos_precos.COD_PRODUTO = produtos.codigo order by CODIGO desc) AS venda, " & _
+    "(SELECT TOP 1 Produtos_Precos.CUSTO FROM Produtos_Precos Where produtos_precos.COD_PRODUTO = produtos.codigo order by CODIGO desc) AS vcusto " & _
+    "FROM produtos WHERE (produtos.codigo = '" & txtCodProduto & "') AND (produtos.ativo = 1) " & _
+    "ORDER BY produtos.codigo;"
+ElseIf varTipoValorVenda = 1 Then
     sSQL = "SELECT DISTINCT produtos.codigo AS vCodProduto, produtos.cod_barra, produtos.quant_estoque as vQuant, produtos.UNID_MEDIDA as vUnid, produtos.PEDIRPESO, " & _
     "(SELECT TOP 1 Produtos_Precos.VALOR_VV FROM Produtos_Precos Where produtos_precos.COD_PRODUTO = produtos.codigo order by CODIGO desc) AS venda, " & _
     "(SELECT TOP 1 Produtos_Precos.CUSTO FROM Produtos_Precos Where produtos_precos.COD_PRODUTO = produtos.codigo order by CODIGO desc) AS vcusto " & _
@@ -5017,6 +5046,13 @@ Else
     var_Custo = ValidateNull(r("vcusto"))
 End If
 
+'caixa fechada com valor da caixa: preco unitario = valor da caixa / unidades (3 casas); o total da linha e gravado exato depois do insert
+Dim dValorCX As Double
+If bCaixa And TemColValorCX() Then
+    If Not IsNull(r("vValorCX")) Then dValorCX = CDbl(r("vValorCX"))
+End If
+If bCaixa And dValorCX > 0 And dFatorCaixa > 0 Then var_Venda = CCur(Int(dValorCX / dFatorCaixa * 1000 + 0.5) / 1000)
+
 var_Quant = r("vQuant")
 var_Data = Date
 varUnidMed = r("vUnid")
@@ -5028,7 +5064,7 @@ Dim itemVenda As Long
 Dim varIndiceItem As Long
 
 'Verifica se o produto está no grid
-itemVenda = existeVenda(txtCodProduto.Text)
+itemVenda = existeVenda(txtCodProduto.Text, bCaixa)
 
 'ver se a quantidade que está sendo vendida passo do limite do estoque
 If bEstNeg = False Then
@@ -5039,20 +5075,12 @@ If bEstNeg = False Then
             Exit Sub
         End If
     ElseIf vQtde > 0 Then
-        If itemVenda <> -1 Then
-            Dim varQuantGrid As Double
-            Dim varQuantSobrando As Double
-            
-            'verificar quantidade no grid
-            For i = 1 To Grid.Rows - 1
-                If Grid.TextMatrix(i, 2) = txtCodProduto.Text Then
-                    varQuantGrid = Grid.TextMatrix(i, 5)
-                    'Exit Function
-                End If
-            Next
-        End If
-            
-        If varQuantGrid >= vQtde Then
+        Dim varQuantGrid As Double
+        Dim varQuantSobrando As Double
+        'soma o produto em todas as linhas do carrinho (unidade + caixa)
+        varQuantGrid = QuantNoCarrinho(CLng(txtCodProduto.Text))
+
+        If varQuantGrid >= vQtde Or (bCaixa And (varQuantGrid + dFatorCaixa) > vQtde) Then
             MsgBox "Quantidade não disponivel!", vbInformation, "Aviso do Sistema"
             LimparObjetos_Produto
             txtCodBarra.SetFocus
@@ -5081,6 +5109,9 @@ Else
     varQuantMedidas = 1
 End If
 
+'caixa fechada: entra a quantidade de unidades da caixa (Produtos.Fracionamento)
+If bCaixa Then varQuantMedidas = dFatorCaixa
+
 'adicionar registos
 If txtCodProduto.Text = "1" Then
        lNovoCod = AutoNumeracao_Itens
@@ -5108,6 +5139,21 @@ End If
    
 'Debug.Print sSQL
 dbData.Execute sSQL
+
+'venda por caixa: marca a linha recem criada (separa da linha de unidade do mesmo produto)
+If bCaixa Then
+   If varUnidMed = "KG" Or itemVenda = -1 Then dbData.Execute "UPDATE pedidos_itens SET VendaCaixa = 1 WHERE (codigo = " & lNovoCod & ");"
+   If dValorCX > 0 And dFatorCaixa > 0 Then
+      'total exato = no de caixas x valor da caixa (o preco unitario tem so 3 casas e pode sobrar/faltar centavo)
+      Dim lCodLinhaCx As Long
+      Dim sValCx As String, sFatCx As String
+      If varUnidMed = "KG" Or itemVenda = -1 Then lCodLinhaCx = lNovoCod Else lCodLinhaCx = CLng(Grid.TextMatrix(itemVenda, 1))
+      sValCx = Replace(CStr(CCur(dValorCX)), ",", ".")
+      sFatCx = Replace(CStr(dFatorCaixa), ",", ".")
+      dbData.Execute "UPDATE pedidos_itens SET subtotal = ROUND(quantidade / " & sFatCx & ", 0) * " & sValCx & ", total = ROUND(quantidade / " & sFatCx & ", 0) * " & sValCx & " WHERE (codigo = " & lCodLinhaCx & ");"
+   End If
+End If
+
 LimparObjetos_Produto
 
 End Sub
@@ -5129,17 +5175,111 @@ Set r = Nothing
 AutoNumeracao_Indice = varIndiceItem
 End Function
 
-Function existeVenda(ByVal CodProduto As Long) As Long
+Function existeVenda(ByVal CodProduto As Long, Optional ByVal bCaixa As Boolean = False) As Long
+'Linha do carrinho do produto. Venda por caixa fechada fica em linha propria (pedidos_itens.VendaCaixa = 1),
+'separada da linha de unidade do mesmo produto (precos diferentes). Sem a coluna, comporta-se como antes.
 Dim i As Integer
+Dim sCaixas As String
+Dim bCarregou As Boolean
 
 existeVenda = -1
 
 For i = 1 To Grid.Rows - 1
    If Grid.TextMatrix(i, 2) = CodProduto Then
-      existeVenda = i
-      Exit Function
+      If Not TemColVendaCaixa() Then
+         existeVenda = i
+         Exit Function
+      Else
+         If Not bCarregou Then
+            sCaixas = CodigosLinhasCaixa()
+            bCarregou = True
+         End If
+         If (InStr(sCaixas, "," & Grid.TextMatrix(i, 1) & ",") > 0) = bCaixa Then
+            existeVenda = i
+            Exit Function
+         End If
+      End If
    End If
 Next
+End Function
+
+Private Function TemColVendaCaixa() As Boolean
+'True se a coluna pedidos_itens.VendaCaixa existe (script AlterTable_PedidosItens_AddVendaCaixa); verifica uma vez
+Dim r As ADODB.Recordset
+If mColCaixa = 0 Then
+   Set r = dbData.OpenRecordset("SELECT COL_LENGTH('pedidos_itens', 'VendaCaixa') AS c")
+   If dbData.FalhouPorConexao Then Exit Function
+   If IsNull(r("c")) Then mColCaixa = 2 Else mColCaixa = 1
+   If r.State <> 0 Then r.Close
+   Set r = Nothing
+End If
+TemColVendaCaixa = (mColCaixa = 1)
+End Function
+
+Private Function TemColValorCX() As Boolean
+'True se a coluna Produtos_Precos.VALOR_CX existe (script AlterTable_ProdutosPrecos_AddValorCX); verifica uma vez
+Dim r As ADODB.Recordset
+If mColValorCX = 0 Then
+   Set r = dbData.OpenRecordset("SELECT COL_LENGTH('Produtos_Precos', 'VALOR_CX') AS c")
+   If dbData.FalhouPorConexao Then Exit Function
+   If IsNull(r("c")) Then mColValorCX = 2 Else mColValorCX = 1
+   If r.State <> 0 Then r.Close
+   Set r = Nothing
+End If
+TemColValorCX = (mColValorCX = 1)
+End Function
+
+Private Function CodigosLinhasCaixa() As String
+'codigos (pedidos_itens.codigo) das linhas de venda por caixa do pedido atual, no formato ",12,15,"
+Dim r As ADODB.Recordset
+CodigosLinhasCaixa = ","
+If txtCodPedido.Text = "" Then Exit Function
+Set r = dbData.OpenRecordset("SELECT codigo FROM pedidos_itens WHERE (cod_pedido = " & txtCodPedido.Text & ") AND (VendaCaixa = 1);")
+Do While Not r.EOF
+   CodigosLinhasCaixa = CodigosLinhasCaixa & r("codigo") & ","
+   r.MoveNext
+Loop
+If r.State <> 0 Then r.Close
+Set r = Nothing
+End Function
+
+Private Function QuantNoCarrinho(ByVal CodProduto As Long, Optional ByVal lExcluirCodigo As Long = 0) As Double
+'soma a quantidade do produto em todas as linhas do carrinho (unidade + caixa); lExcluirCodigo = linha a desconsiderar (edicao)
+Dim i As Integer
+For i = 1 To Grid.Rows - 1
+   If Grid.TextMatrix(i, 2) = CodProduto Then
+      If lExcluirCodigo = 0 Or Val(Grid.TextMatrix(i, 1)) <> lExcluirCodigo Then
+         If IsNumeric(Grid.TextMatrix(i, 5)) Then QuantNoCarrinho = QuantNoCarrinho + CDbl(Grid.TextMatrix(i, 5))
+      End If
+   End If
+Next
+End Function
+
+Private Function LocalizarPorEANCaixa(ByVal sEAN As String) As ADODB.Recordset
+'Procura o produto pelo EAN da CAIXA fechada (Produtos.EANCaixa). Achando, devolve o produto da unidade e, se
+'Fracionamento > 1, liga mVendaCaixa/mFatorCaixa (a venda entra com a quantidade da caixa, preco de atacado).
+Dim r As ADODB.Recordset
+Dim dFator As Double
+Set LocalizarPorEANCaixa = Nothing
+mVendaCaixa = False
+mFatorCaixa = 1
+If Not TemColVendaCaixa() Then Exit Function    'sem a coluna nova nao da pra separar as linhas: nao trata caixa
+sEAN = Trim$(sEAN)
+If sEAN = "" Or Not IsNumeric(sEAN) Then Exit Function
+
+Set r = dbData.OpenRecordset("SELECT DISTINCT produtos.codigo AS vCodProduto, produtos.cod_barra, produtos.quant_estoque as vQuant, produtos.UNID_MEDIDA as vUnid, produtos.Fracionamento AS vFracao " & _
+   "FROM produtos WHERE (produtos.EANCaixa = '" & Replace(sEAN, "'", "''") & "') AND (produtos.ativo = 1) ORDER BY produtos.codigo;")
+If r.BOF Then
+   If r.State <> 0 Then r.Close
+   Set r = Nothing
+   Exit Function
+End If
+dFator = Val(Replace(CStr(ValidateNull(r("vFracao"))), ",", "."))
+If dFator > 1 Then
+   mVendaCaixa = True
+   mFatorCaixa = dFator
+End If
+Set LocalizarPorEANCaixa = r
 End Function
 
 Function ArredondaCentavos(Valor As String) As String
@@ -5496,6 +5636,7 @@ End Function
 
 Private Sub FormatarGrid_Produtos(rTabela As ADODB.Recordset)
    Dim i As Integer
+   Dim bCx As Boolean
    
    With Grid
       .Clear
@@ -5538,6 +5679,13 @@ Private Sub FormatarGrid_Produtos(rTabela As ADODB.Recordset)
             .TextMatrix(.Rows - 1, 4) = Format(rTabela("preco"), ocMONEY)
             .TextMatrix(.Rows - 1, 5) = rTabela("quantidade")
             .TextMatrix(.Rows - 1, 6) = Format(rTabela("total"), ocMONEY)
+
+            'marca a linha vendida por caixa fechada (quantidade continua em unidades)
+            bCx = False
+            On Error Resume Next
+            bCx = (CLng(rTabela("vCx")) <> 0)
+            On Error GoTo 0
+            If bCx Then .TextMatrix(.Rows - 1, 3) = .TextMatrix(.Rows - 1, 3) & "  [CAIXA]"
             
             rTabela.MoveNext
             .Rows = .Rows + 1
@@ -6292,8 +6440,18 @@ If txtCodPedido.Text = "" Then Exit Sub
 'Dim sSQL As String
 'Dim r As ADODB.Recordset
 
+'linha de caixa fechada: total = subtotal gravado (valor da caixa exato), nao preco x quantidade
+Dim sTotGrid As String, sCxGrid As String
+If TemColVendaCaixa() Then
+   sTotGrid = "(CASE WHEN pedidos_itens.VendaCaixa = 1 THEN pedidos_itens.subtotal ELSE (pedidos_itens.preco * pedidos_itens.quantidade) END)"
+   sCxGrid = "ISNULL(pedidos_itens.VendaCaixa, 0) AS vCx"
+Else
+   sTotGrid = "(pedidos_itens.preco * pedidos_itens.quantidade)"
+   sCxGrid = "0 AS vCx"
+End If
+
 sSQL = "SELECT pedidos_itens.codigo, produtos.ref AS var_ref, produtos.tamanho AS var_tam, produtos.fabricante AS var_fab, pedidos_itens.cod_produto, produtos.descricao, pedidos_itens.preco, produtos.PEDIRPESO, " & _
-   "pedidos_itens.quantidade, (pedidos_itens.preco * pedidos_itens.quantidade) as total FROM produtos INNER JOIN pedidos_itens ON produtos.codigo = pedidos_itens.cod_produto " & _
+   "pedidos_itens.quantidade, " & sTotGrid & " as total, " & sCxGrid & " FROM produtos INNER JOIN pedidos_itens ON produtos.codigo = pedidos_itens.cod_produto " & _
    "WHERE (pedidos_itens.cod_pedido = " & txtCodPedido.Text & ") ORDER BY pedidos_itens.codigo DESC;"
 Set r = dbData.OpenRecordset(sSQL, totalRegistros)
 'Debug.Print sSQL
@@ -11875,6 +12033,13 @@ End Sub
 
 Private Sub Grid_DblClick()
 If Grid.Rows >= 2 Then
+    'item vendido por caixa fechada: a quantidade e a da caixa e nao pode ser alterada (remova o item e leia de novo)
+    If TemColVendaCaixa() Then
+        If InStr(CodigosLinhasCaixa(), "," & Grid.TextMatrix(Grid.Row, 1) & ",") > 0 Then
+            ShowMsg "Este item foi vendido por caixa fechada: a quantidade nao pode ser alterada." & vbCrLf & "Para mudar, remova o item (Delete) e leia o codigo novamente.", vbInformation
+            Exit Sub
+        End If
+    End If
     cmdAlterar.Enabled = True
     txtCodItem.Text = ""
     txtCodItem.Text = (Grid.TextMatrix(Grid.Row, 1))
@@ -12177,6 +12342,7 @@ Dim r As ADODB.Recordset
 If txtCodPedido.Text = "" Then Exit Sub
 
 lstBusca.Visible = False
+mVendaCaixa = False: mFatorCaixa = 1
 
 Dim varSeVendeNegativo As String
 If bEstNeg = False Then
@@ -12270,10 +12436,17 @@ If txtCodBarra.Text <> "" And IsNumeric(txtCodBarra.Text) = True Then          '
                 Exit Sub
             End If
         
+            If r.BOF Then
+                'nao e codigo de barras de unidade: tenta o EAN da caixa fechada (Produtos.EANCaixa)
+                Dim rCx As ADODB.Recordset
+                Set rCx = LocalizarPorEANCaixa(txtCodBarra.Text)
+                If Not rCx Is Nothing Then Set r = rCx
+            End If
+
             If Not r.BOF Then
                 If r("vCodProduto") <> 1 Then
                     If bEstNeg = False Then         'não vende com estoque negativo
-                        If r("vQuant") <= 0 Then
+                        If r("vQuant") <= 0 Or (mVendaCaixa And (r("vQuant") - QuantNoCarrinho(r("vCodProduto"))) < mFatorCaixa) Then
                             'txtQuant.Enabled = False
                             MsgBox "PRODUTO COM ESTOQUE INSUFICIENTE", vbInformation, "Aviso do Sistema"
                             txtCodBarra.Text = ""
@@ -13128,6 +13301,17 @@ KeyAscii = aNumeros(KeyAscii, True)
 If KeyAscii = 13 Then
     'ADICIONAR O PRODUTO
     If txtQuant.Text = "" Then txtQuant.Text = 1
+    If Not IsNumeric(txtQuant.Text) Then
+        KeyAscii = 0
+        ShowMsg "Informe uma quantidade valida.", vbInformation
+        SelectControl txtQuant
+        Exit Sub
+    ElseIf CDbl(txtQuant.Text) <= 0 Then
+        KeyAscii = 0
+        ShowMsg "A quantidade deve ser maior que zero. Para tirar o item da venda, use o botao Remover (Delete).", vbInformation
+        SelectControl txtQuant
+        Exit Sub
+    End If
      
      'verificar quantidade
      vCodProduto = txtCodProduto.Text
@@ -13177,10 +13361,12 @@ If KeyAscii = 13 Then
    
     varQuantSobrando = vQtde - varQuantGrid
     varQuantAdicionada = txtQuant.Text
+    Dim varQuantOutras As Double
+    varQuantOutras = QuantNoCarrinho(CLng(txtCodProduto.Text), Val(txtCodItem.Text))   'outras linhas do mesmo produto (unidade e caixa)
         
         If r("codigo") <> 1 Then
             If Not bEstNeg Then
-                If varQuantAdicionada > vQtde Then
+                If varQuantAdicionada + varQuantOutras > vQtde Then
                     MsgBox "Quantidade não disponivel!", vbInformation, "Aviso do Sistema"
                     LimparObjetos_Produto
                     txtQuant.BackColor = &H80000005

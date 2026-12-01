@@ -1557,6 +1557,7 @@ Private Sub cmdCadastrar_Click()
       Produtos_Cadastro.txtValorVP.Text = "0,00"
       Produtos_Cadastro.txtValorAV.Text = "0,00"
       Produtos_Cadastro.txtValorAP.Text = "0,00"
+      Produtos_Cadastro.txtValorCX.Text = "0,00"
 
       Produtos_Cadastro.Show vbModal, Me
 

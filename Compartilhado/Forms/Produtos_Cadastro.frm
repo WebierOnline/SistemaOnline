@@ -101,7 +101,7 @@ Begin VB.Form Produtos_Cadastro
             Alignment       =   1
             Object.Width           =   2117
             MinWidth        =   2117
-            TextSave        =   "07:50"
+            TextSave        =   "10:36"
          EndProperty
          BeginProperty Panel3 {8E3867AB-8586-11D1-B16A-00C0F0283628} 
             Alignment       =   1
@@ -186,41 +186,41 @@ Begin VB.Form Produtos_Cadastro
       TabCaption(1)   =   "CONSULTA"
       TabPicture(1)   =   "Produtos_Cadastro.frx":2B49
       Tab(1).ControlEnabled=   0   'False
-      Tab(1).Control(0)=   "Label25"
-      Tab(1).Control(1)=   "cmdDesativar"
-      Tab(1).Control(2)=   "cmdApagar"
-      Tab(1).Control(3)=   "cmdEditar"
-      Tab(1).Control(4)=   "ccmdDuplicar"
-      Tab(1).Control(5)=   "cmdExibir"
-      Tab(1).Control(6)=   "cmdImprimir"
+      Tab(1).Control(0)=   "Frame6"
+      Tab(1).Control(1)=   "frmFiltro"
+      Tab(1).Control(2)=   "frmSituacao"
+      Tab(1).Control(3)=   "frmFiltroComum"
+      Tab(1).Control(4)=   "frmVenda"
+      Tab(1).Control(5)=   "frmCriterios"
+      Tab(1).Control(6)=   "frmOrdemComum"
       Tab(1).Control(7)=   "Grid"
-      Tab(1).Control(8)=   "frmOrdemComum"
-      Tab(1).Control(9)=   "frmCriterios"
-      Tab(1).Control(10)=   "frmVenda"
-      Tab(1).Control(11)=   "frmFiltroComum"
-      Tab(1).Control(12)=   "frmSituacao"
-      Tab(1).Control(13)=   "frmFiltro"
-      Tab(1).Control(14)=   "Frame6"
+      Tab(1).Control(8)=   "cmdImprimir"
+      Tab(1).Control(9)=   "cmdExibir"
+      Tab(1).Control(10)=   "ccmdDuplicar"
+      Tab(1).Control(11)=   "cmdEditar"
+      Tab(1).Control(12)=   "cmdApagar"
+      Tab(1).Control(13)=   "cmdDesativar"
+      Tab(1).Control(14)=   "Label25"
       Tab(1).ControlCount=   15
       TabCaption(2)   =   "QUANTIDADES"
       TabPicture(2)   =   "Produtos_Cadastro.frx":2B65
       Tab(2).ControlEnabled=   0   'False
-      Tab(2).Control(0)=   "Label28"
-      Tab(2).Control(1)=   "Label27"
-      Tab(2).Control(2)=   "lblQuantRemocao"
-      Tab(2).Control(3)=   "lblQuantAdicao"
+      Tab(2).Control(0)=   "Frame5(0)"
+      Tab(2).Control(1)=   "Grid_Quant"
+      Tab(2).Control(2)=   "Label40"
+      Tab(2).Control(3)=   "lblEstoqueHoje"
       Tab(2).Control(4)=   "lblNomeProduto1"
-      Tab(2).Control(5)=   "lblEstoqueHoje"
-      Tab(2).Control(6)=   "Label40"
-      Tab(2).Control(7)=   "Grid_Quant"
-      Tab(2).Control(8)=   "Frame5(0)"
+      Tab(2).Control(5)=   "lblQuantAdicao"
+      Tab(2).Control(6)=   "lblQuantRemocao"
+      Tab(2).Control(7)=   "Label27"
+      Tab(2).Control(8)=   "Label28"
       Tab(2).ControlCount=   9
       TabCaption(3)   =   "PREÇOS"
       TabPicture(3)   =   "Produtos_Cadastro.frx":2B81
       Tab(3).ControlEnabled=   0   'False
-      Tab(3).Control(0)=   "lblNomeProduto2"
+      Tab(3).Control(0)=   "Frame5(1)"
       Tab(3).Control(1)=   "GridPrecos"
-      Tab(3).Control(2)=   "Frame5(1)"
+      Tab(3).Control(2)=   "lblNomeProduto2"
       Tab(3).ControlCount=   3
       Begin TabDlg.SSTab SSTab2 
          Height          =   2775
@@ -263,38 +263,6 @@ Begin VB.Form Produtos_Cadastro
             TabIndex        =   239
             Top             =   420
             Width           =   11535
-            Begin VB.ComboBox cboAnexoSN 
-               Height          =   315
-               Left            =   6300
-               Style           =   2  'Dropdown List
-               TabIndex        =   900
-               Top             =   540
-               Width           =   3000
-            End
-            Begin VB.ComboBox cboCAtivSN 
-               Height          =   315
-               Left            =   6300
-               Style           =   2  'Dropdown List
-               TabIndex        =   901
-               Top             =   1140
-               Width           =   5100
-            End
-            Begin VB.Label lblAnexoSN 
-               BackStyle       =   0  'Transparent
-               Caption         =   "Anexo do Simples Nacional (NT 2026.005)"
-               Height          =   225
-               Left            =   6300
-               Top             =   300
-               Width           =   3600
-            End
-            Begin VB.Label lblCAtivSN 
-               BackStyle       =   0  'Transparent
-               Caption         =   "Atividade do Simples (cAtivSN)"
-               Height          =   225
-               Left            =   6300
-               Top             =   900
-               Width           =   3600
-            End
             Begin VB.TextBox txtISFatorConv 
                Height          =   315
                Left            =   2940
@@ -2441,6 +2409,40 @@ Begin VB.Form Produtos_Cadastro
          TabIndex        =   94
          Top             =   2400
          Width           =   12315
+         Begin VB.Frame Frame11 
+            Caption         =   "Caixa"
+            BeginProperty Font 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   915
+            Left            =   10920
+            TabIndex        =   258
+            Top             =   180
+            Width           =   1305
+            Begin VB.TextBox txtValorCX 
+               Alignment       =   1  'Right Justify
+               BeginProperty Font 
+                  Name            =   "MS Sans Serif"
+                  Size            =   8.25
+                  Charset         =   0
+                  Weight          =   700
+                  Underline       =   0   'False
+                  Italic          =   0   'False
+                  Strikethrough   =   0   'False
+               EndProperty
+               Height          =   315
+               Left            =   60
+               TabIndex        =   259
+               Top             =   480
+               Width           =   1155
+            End
+         End
          Begin VB.Frame Frame1 
             Caption         =   "Varejo - À vista"
             BeginProperty Font 
@@ -3989,6 +3991,10 @@ Attribute VB_Exposed = False
  'Option Explicit
 Private moCombo As cComboHelper
 Private printSQL As String
+Private cboAnexoSN As VB.ComboBox      'criados por codigo em PreencheSimplesProduto
+Private cboCAtivSN As VB.ComboBox
+Private lblAnexoSN As VB.Label
+Private lblCAtivSN As VB.Label
 Private mTemSNProd As Boolean     'colunas AnexoSN/cAtivSN existem (scripts 196/198)
 Private sCategoriaRef As String   'categoria usada na ultima aplicacao dos padroes PIS/COFINS/reforma
 Dim var_cod_Preco As Long
@@ -4048,6 +4054,18 @@ End Sub
 Private Sub PreencheSimplesProduto()
     Dim r As ADODB.Recordset, vAtiv As Variant
     On Error GoTo erro
+    Set cboAnexoSN = Controls.Add("VB.ComboBox", "cboAnexoSN", Frame7)
+    Set cboCAtivSN = Controls.Add("VB.ComboBox", "cboCAtivSN", Frame7)
+    Set lblAnexoSN = Controls.Add("VB.Label", "lblAnexoSN", Frame7)
+    Set lblCAtivSN = Controls.Add("VB.Label", "lblCAtivSN", Frame7)
+    lblAnexoSN.Caption = "Anexo do Simples Nacional (NT 2026.005)"
+    lblAnexoSN.Move 6300, 300, 3600, 225
+    cboAnexoSN.Move 6300, 540, 3000
+    lblCAtivSN.Caption = "Atividade do Simples (cAtivSN)"
+    lblCAtivSN.Move 6300, 900, 3600, 225
+    cboCAtivSN.Move 6300, 1140, 5100
+    lblAnexoSN.Visible = True: cboAnexoSN.Visible = True
+    lblCAtivSN.Visible = True: cboCAtivSN.Visible = True
     cboAnexoSN.Clear
     cboAnexoSN.AddItem "Padrao da empresa"
     cboAnexoSN.AddItem "I - Comercio"
@@ -4444,6 +4462,7 @@ Private Sub DesabilitarFrames()
 frmDados.Enabled = False
 frmPrecos.Enabled = False
 frmFiscal.Enabled = False
+Frame7.Enabled = False
 frmComp.Enabled = False
 End Sub
 
@@ -4462,6 +4481,7 @@ If Not r.EOF Then
     txtValorVP.Text = Format$(r("VALOR_VP"), ocMONEY)
     txtValorAV.Text = Format$(r("VALOR_AV"), ocMONEY)
     txtValorAP.Text = Format$(r("VALOR_AP"), ocMONEY)
+    If IsNull(r("VALOR_CX")) Then txtValorCX.Text = Format$(0, ocMONEY) Else txtValorCX.Text = Format$(r("VALOR_CX"), ocMONEY)
     txtMargemVV.Text = FormatNumber(r("MARGEM_VV"), 2) & "%"
     txtMargemVP.Text = FormatNumber(r("MARGEM_VP"), 2) & "%"
     txtMargemAV.Text = FormatNumber(r("MARGEM_AV"), 2) & "%"
@@ -4520,8 +4540,8 @@ If cmdSalvar.Enabled = True Then
     varMargemAV = Left$(txtMargemAV.Text, Len(txtMargemAV.Text) - 1)
     varMargemAP = Left$(txtMargemAP.Text, Len(txtMargemAP.Text) - 1)
    
-   sSQL = "INSERT INTO produtos_precos (Codigo, COD_PRODUTO, Data, COD_ENTRADA, FORMA, MARGEM_VV, VALOR_VV, MARGEM_VP, VALOR_VP, MARGEM_AV, VALOR_AV, MARGEM_AP, VALOR_AP, CUSTO) VALUES (" & _
-      AutoNumeracao & ", " & txtCodigo.Text & ", CONVERT(DATETIME, '" & Format(Date, ocDATA) & "', 103), " & txtCodigo.Text & ", 'CADASTRO', " & Replace(CDbl(varMargemVV), ",", ".") & ", " & Replace(CCur(txtValorVV.Text), ",", ".") & ", " & Replace(CDbl(varMargemVP), ",", ".") & ", " & Replace(CCur(txtValorVP.Text), ",", ".") & ", " & Replace(CDbl(varMargemAV), ",", ".") & ", " & Replace(CCur(txtValorAV.Text), ",", ".") & ", " & Replace(CDbl(varMargemAP), ",", ".") & ", " & Replace(CCur(txtValorAP.Text), ",", ".") & ", " & Replace(CCur(txtCusto.Text), ",", ".") & "  );"
+   sSQL = "INSERT INTO produtos_precos (Codigo, COD_PRODUTO, Data, COD_ENTRADA, FORMA, MARGEM_VV, VALOR_VV, MARGEM_VP, VALOR_VP, MARGEM_AV, VALOR_AV, MARGEM_AP, VALOR_AP, CUSTO, VALOR_CX) VALUES (" & _
+      AutoNumeracao & ", " & txtCodigo.Text & ", CONVERT(DATETIME, '" & Format(Date, ocDATA) & "', 103), " & txtCodigo.Text & ", 'CADASTRO', " & Replace(CDbl(varMargemVV), ",", ".") & ", " & Replace(CCur(txtValorVV.Text), ",", ".") & ", " & Replace(CDbl(varMargemVP), ",", ".") & ", " & Replace(CCur(txtValorVP.Text), ",", ".") & ", " & Replace(CDbl(varMargemAV), ",", ".") & ", " & Replace(CCur(txtValorAV.Text), ",", ".") & ", " & Replace(CDbl(varMargemAP), ",", ".") & ", " & Replace(CCur(txtValorAP.Text), ",", ".") & ", " & Replace(CCur(txtCusto.Text), ",", ".") & ", " & Replace(CCur(IIf(Trim$(txtValorCX.Text) = "", "0", txtValorCX.Text)), ",", ".") & "  );"
    dbData.Execute sSQL
 End If
 End Sub
@@ -5028,6 +5048,7 @@ Private Sub HabilitarFrames()
 frmDados.Enabled = True
 frmPrecos.Enabled = True
 frmFiscal.Enabled = True
+Frame7.Enabled = True
 frmComp.Enabled = True
 End Sub
 Private Sub LimparGrid_Ref()
@@ -5322,6 +5343,7 @@ txtValorVV.Text = Format(0, ocMONEY)
 txtValorVP.Text = Format(0, ocMONEY)
 txtValorAV.Text = Format(0, ocMONEY)
 txtValorAP.Text = Format(0, ocMONEY)
+txtValorCX.Text = Format(0, ocMONEY)
 txtCusto.Text = Format(0, ocMONEY)
 chkFracionado.Value = Unchecked
 txtCodProdFracionado.Text = ""
@@ -5766,6 +5788,89 @@ cboFabricante.Text = vTextoAntes
 
 moCombo.AttachTo cboFabricante
 End Sub
+
+Private Function ValidarEANCaixa() As Boolean
+    'Venda por caixa fechada no PDV: o EAN da caixa localiza o produto da unidade e vende "Fracionamento" unidades.
+    'Por isso precisa de Fracionamento > 1 e nao pode repetir o EAN (cod_barra ou EANCaixa) de outro produto.
+    Dim s As String, sCB As String, sQ As String, sOutro As String
+    Dim bSemValor As Boolean
+    Dim r As ADODB.Recordset
+    ValidarEANCaixa = True
+    s = Replace(Trim$(txtEANCaixa.Text), "'", "")
+    sCB = Replace(Trim$(txtCodBarra.Text), "'", "")
+    If UCase$(s) = "SEM GTIN" Or UCase$(s) = "SEMGTIN" Then s = ""
+    If vTipoEdicao = "Edicao" And txtCodigo.Text <> "" Then sOutro = " AND codigo <> " & Val(txtCodigo.Text)
+
+    If s <> "" Then
+        If Val(Replace(txtFracao.Text, ",", ".")) <= 1 Then
+            ShowMsg "Com EAN da caixa informado, o Fracionamento (unidades por caixa) precisa ser maior que 1.", vbInformation
+            txtFracao.SetFocus
+            ValidarEANCaixa = False
+            Exit Function
+        End If
+        If s = sCB Then
+            ShowMsg "O EAN da caixa não pode ser igual ao código de barras da unidade.", vbInformation
+            txtEANCaixa.SetFocus
+            ValidarEANCaixa = False
+            Exit Function
+        End If
+        sQ = "SELECT TOP 1 codigo, descricao FROM produtos WHERE (cod_barra = '" & s & "' OR EANCaixa = '" & s & "')" & sOutro
+        Set r = dbData.OpenRecordset(sQ)
+        If Not r.EOF Then
+            ShowMsg "O EAN da caixa " & s & " já está cadastrado no produto " & r("codigo") & " - " & r("descricao") & ".", vbInformation
+            If r.State <> 0 Then r.Close
+            Set r = Nothing
+            txtEANCaixa.SetFocus
+            ValidarEANCaixa = False
+            Exit Function
+        End If
+        If r.State <> 0 Then r.Close
+    End If
+
+    'EAN da caixa informado: o valor da caixa (Produtos_Precos.VALOR_CX) e obrigatorio
+    If s <> "" Then
+        If Val(Replace(Replace(txtValorCX.Text, ".", ""), ",", ".")) <= 0 Then
+            bSemValor = True
+            If vTipoEdicao = "Edicao" And txtCodigo.Text <> "" Then
+                'produto antigo que ja tinha esse EAN e ainda nao tem valor: nao trava o resto da edicao
+                Set r = dbData.OpenRecordset("SELECT ISNULL(EANCaixa, '') AS e FROM produtos WHERE (codigo = " & Val(txtCodigo.Text) & ")")
+                If Not r.EOF Then
+                    If r("e") = s Then bSemValor = False
+                End If
+                If r.State <> 0 Then r.Close
+            End If
+            If bSemValor Then
+                If vTipoEdicao = "Edicao" Then
+                    ShowMsg "Com EAN da caixa informado, o valor da caixa e obrigatorio. Informe-o em Ajuste de Preco.", vbInformation
+                Else
+                    ShowMsg "Com EAN da caixa informado, o valor da caixa e obrigatorio.", vbInformation
+                End If
+                On Error Resume Next
+                txtValorCX.SetFocus
+                On Error GoTo 0
+                Set r = Nothing
+                ValidarEANCaixa = False
+                Exit Function
+            End If
+        End If
+    End If
+
+    'o codigo de barras da unidade tambem nao pode ser o EAN de caixa de outro produto
+    If sCB <> "" Then
+        sQ = "SELECT TOP 1 codigo, descricao FROM produtos WHERE (EANCaixa = '" & sCB & "')" & sOutro
+        Set r = dbData.OpenRecordset(sQ)
+        If Not r.EOF Then
+            ShowMsg "O código de barras " & sCB & " já é o EAN da caixa do produto " & r("codigo") & " - " & r("descricao") & ".", vbInformation
+            If r.State <> 0 Then r.Close
+            Set r = Nothing
+            txtCodBarra.SetFocus
+            ValidarEANCaixa = False
+            Exit Function
+        End If
+        If r.State <> 0 Then r.Close
+    End If
+    Set r = Nothing
+End Function
 
 Private Sub txtEANCaixa_LostFocus()
     Dim s As String
@@ -7309,6 +7414,7 @@ Set r = Nothing
 
 If cboUnidMedida.Text = "" Then ShowMsg "Digite a Unidade de medida do produto", vbInformation: cboUnidMedida.SetFocus: Exit Sub
 If txtFracao.Text = "" Then ShowMsg "Digite a quantidade de produtos que vem na caixa do produto", vbInformation: txtFracao.SetFocus: Exit Sub
+If Not ValidarEANCaixa() Then Exit Sub
 If txtNCM.Text = "" Then ShowMsg "Digite o NCM do produto", vbInformation: txtNCM.SetFocus: Exit Sub
 If cboCFOP.Text = "" Then ShowMsg "Digite o CFOP do produto", vbInformation: cboCFOP.SetFocus: Exit Sub
 If cboCST.Text = "" Then ShowMsg "Digite o ICMS CST do produto", vbInformation: cboCST.SetFocus: Exit Sub
@@ -9158,6 +9264,21 @@ txtMargemAP.Text = FormatNumber(c, 2) & "%"
 txtValorAP.Text = Format(txtValorAP.Text, ocMONEY)
 End Sub
 
+
+Private Sub txtValorCX_Click()
+SelectControl txtValorCX
+End Sub
+
+Private Sub txtValorCX_GotFocus()
+SelectControl txtValorCX
+End Sub
+
+Private Sub txtValorCX_LostFocus()
+'valor da caixa fechada: so formata (nao tem margem)
+If Trim$(txtValorCX.Text) = "" Then Exit Sub
+If Not IsNumeric(txtValorCX.Text) Then txtValorCX.Text = Format(0, ocMONEY): Exit Sub
+txtValorCX.Text = Format(txtValorCX.Text, ocMONEY)
+End Sub
 
 Private Sub txtValorAV_Click()
 SelectControl txtValorAV
