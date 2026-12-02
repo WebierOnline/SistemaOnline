@@ -5873,12 +5873,14 @@ Private Function ValidarEANCaixa() As Boolean
                 End If
                 If r.State <> 0 Then r.Close
             End If
+            If bSemValor And vTipoEdicao = "Edicao" Then
+                'produto ja cadastrado: o valor da caixa so pode ser informado no Ajuste de Preco (frmPrecos fica desabilitado aqui),
+                'e o Ajuste de Preco exige o EAN ja gravado. Por isso NAO trava: avisa e deixa salvar; o Ajuste de Preco passa a exigir o valor.
+                ShowMsg "EAN da caixa informado, mas o valor da caixa ainda está zerado." & vbCrLf & "Informe-o em Ajuste de Preço depois de salvar. Enquanto isso o PDV usa o valor de atacado na venda da caixa.", vbInformation
+                bSemValor = False
+            End If
             If bSemValor Then
-                If vTipoEdicao = "Edicao" Then
-                    ShowMsg "Com EAN da caixa informado, o valor da caixa e obrigatorio. Informe-o em Ajuste de Preco.", vbInformation
-                Else
-                    ShowMsg "Com EAN da caixa informado, o valor da caixa e obrigatorio.", vbInformation
-                End If
+                ShowMsg "Com EAN da caixa informado, o valor da caixa e obrigatorio.", vbInformation
                 On Error Resume Next
                 txtValorCX.SetFocus
                 On Error GoTo 0
