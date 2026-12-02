@@ -101,7 +101,7 @@ Begin VB.Form Produtos_Cadastro
             Alignment       =   1
             Object.Width           =   2117
             MinWidth        =   2117
-            TextSave        =   "10:36"
+            TextSave        =   "21:54"
          EndProperty
          BeginProperty Panel3 {8E3867AB-8586-11D1-B16A-00C0F0283628} 
             Alignment       =   1
@@ -129,6 +129,7 @@ Begin VB.Form Produtos_Cadastro
       _ExtentY        =   16431
       _Version        =   393216
       Tabs            =   4
+      Tab             =   1
       TabsPerRow      =   4
       TabHeight       =   520
       TabMaxWidth     =   3175
@@ -143,7 +144,7 @@ Begin VB.Form Produtos_Cadastro
       EndProperty
       TabCaption(0)   =   "CADASTRO"
       TabPicture(0)   =   "Produtos_Cadastro.frx":2B2D
-      Tab(0).ControlEnabled=   -1  'True
+      Tab(0).ControlEnabled=   0   'False
       Tab(0).Control(0)=   "Line1"
       Tab(0).Control(0).Enabled=   0   'False
       Tab(0).Control(1)=   "Label15"
@@ -185,46 +186,61 @@ Begin VB.Form Produtos_Cadastro
       Tab(0).ControlCount=   19
       TabCaption(1)   =   "CONSULTA"
       TabPicture(1)   =   "Produtos_Cadastro.frx":2B49
-      Tab(1).ControlEnabled=   0   'False
-      Tab(1).Control(0)=   "Frame6"
-      Tab(1).Control(1)=   "frmFiltro"
-      Tab(1).Control(2)=   "frmSituacao"
-      Tab(1).Control(3)=   "frmFiltroComum"
-      Tab(1).Control(4)=   "frmVenda"
-      Tab(1).Control(5)=   "frmCriterios"
-      Tab(1).Control(6)=   "frmOrdemComum"
+      Tab(1).ControlEnabled=   -1  'True
+      Tab(1).Control(0)=   "Label25"
+      Tab(1).Control(0).Enabled=   0   'False
+      Tab(1).Control(1)=   "cmdDesativar"
+      Tab(1).Control(1).Enabled=   0   'False
+      Tab(1).Control(2)=   "cmdApagar"
+      Tab(1).Control(2).Enabled=   0   'False
+      Tab(1).Control(3)=   "cmdEditar"
+      Tab(1).Control(3).Enabled=   0   'False
+      Tab(1).Control(4)=   "ccmdDuplicar"
+      Tab(1).Control(4).Enabled=   0   'False
+      Tab(1).Control(5)=   "cmdExibir"
+      Tab(1).Control(5).Enabled=   0   'False
+      Tab(1).Control(6)=   "cmdImprimir"
+      Tab(1).Control(6).Enabled=   0   'False
       Tab(1).Control(7)=   "Grid"
-      Tab(1).Control(8)=   "cmdImprimir"
-      Tab(1).Control(9)=   "cmdExibir"
-      Tab(1).Control(10)=   "ccmdDuplicar"
-      Tab(1).Control(11)=   "cmdEditar"
-      Tab(1).Control(12)=   "cmdApagar"
-      Tab(1).Control(13)=   "cmdDesativar"
-      Tab(1).Control(14)=   "Label25"
+      Tab(1).Control(7).Enabled=   0   'False
+      Tab(1).Control(8)=   "frmOrdemComum"
+      Tab(1).Control(8).Enabled=   0   'False
+      Tab(1).Control(9)=   "frmCriterios"
+      Tab(1).Control(9).Enabled=   0   'False
+      Tab(1).Control(10)=   "frmVenda"
+      Tab(1).Control(10).Enabled=   0   'False
+      Tab(1).Control(11)=   "frmFiltroComum"
+      Tab(1).Control(11).Enabled=   0   'False
+      Tab(1).Control(12)=   "frmSituacao"
+      Tab(1).Control(12).Enabled=   0   'False
+      Tab(1).Control(13)=   "frmFiltro"
+      Tab(1).Control(13).Enabled=   0   'False
+      Tab(1).Control(14)=   "Frame6"
+      Tab(1).Control(14).Enabled=   0   'False
       Tab(1).ControlCount=   15
       TabCaption(2)   =   "QUANTIDADES"
       TabPicture(2)   =   "Produtos_Cadastro.frx":2B65
       Tab(2).ControlEnabled=   0   'False
-      Tab(2).Control(0)=   "Frame5(0)"
-      Tab(2).Control(1)=   "Grid_Quant"
-      Tab(2).Control(2)=   "Label40"
-      Tab(2).Control(3)=   "lblEstoqueHoje"
+      Tab(2).Control(0)=   "Label28"
+      Tab(2).Control(1)=   "Label27"
+      Tab(2).Control(2)=   "lblQuantRemocao"
+      Tab(2).Control(3)=   "lblQuantAdicao"
       Tab(2).Control(4)=   "lblNomeProduto1"
-      Tab(2).Control(5)=   "lblQuantAdicao"
-      Tab(2).Control(6)=   "lblQuantRemocao"
-      Tab(2).Control(7)=   "Label27"
-      Tab(2).Control(8)=   "Label28"
+      Tab(2).Control(5)=   "lblEstoqueHoje"
+      Tab(2).Control(6)=   "Label40"
+      Tab(2).Control(7)=   "Grid_Quant"
+      Tab(2).Control(8)=   "Frame5(0)"
       Tab(2).ControlCount=   9
       TabCaption(3)   =   "PREÇOS"
       TabPicture(3)   =   "Produtos_Cadastro.frx":2B81
       Tab(3).ControlEnabled=   0   'False
-      Tab(3).Control(0)=   "Frame5(1)"
+      Tab(3).Control(0)=   "lblNomeProduto2"
       Tab(3).Control(1)=   "GridPrecos"
-      Tab(3).Control(2)=   "lblNomeProduto2"
+      Tab(3).Control(2)=   "Frame5(1)"
       Tab(3).ControlCount=   3
       Begin TabDlg.SSTab SSTab2 
          Height          =   2775
-         Left            =   120
+         Left            =   -74880
          TabIndex        =   216
          Top             =   3840
          Width           =   11775
@@ -240,6 +256,7 @@ Begin VB.Form Produtos_Cadastro
          TabPicture(0)   =   "Produtos_Cadastro.frx":2B9D
          Tab(0).ControlEnabled=   0   'False
          Tab(0).Control(0)=   "frmFiscal"
+         Tab(0).Control(0).Enabled=   0   'False
          Tab(0).ControlCount=   1
          TabCaption(1)   =   "Reforma Tributária"
          TabPicture(1)   =   "Produtos_Cadastro.frx":2BB9
@@ -1030,7 +1047,7 @@ Begin VB.Form Produtos_Cadastro
             Strikethrough   =   0   'False
          EndProperty
          Height          =   1035
-         Left            =   2520
+         Left            =   -72480
          TabIndex        =   207
          Top             =   5160
          Visible         =   0   'False
@@ -1105,7 +1122,7 @@ Begin VB.Form Produtos_Cadastro
             Strikethrough   =   0   'False
          EndProperty
          Height          =   1035
-         Left            =   120
+         Left            =   -74880
          TabIndex        =   194
          Top             =   7020
          Visible         =   0   'False
@@ -1268,7 +1285,7 @@ Begin VB.Form Produtos_Cadastro
             Strikethrough   =   0   'False
          EndProperty
          Height          =   975
-         Left            =   -73140
+         Left            =   1860
          TabIndex        =   186
          Top             =   6900
          Width           =   1275
@@ -1310,7 +1327,7 @@ Begin VB.Form Produtos_Cadastro
             Strikethrough   =   0   'False
          EndProperty
          Height          =   2235
-         Left            =   7380
+         Left            =   -67620
          TabIndex        =   177
          Top             =   7020
          Width           =   4455
@@ -1484,7 +1501,7 @@ Begin VB.Form Produtos_Cadastro
       End
       Begin VB.TextBox txtTam 
          Height          =   315
-         Left            =   12600
+         Left            =   -62400
          MaxLength       =   20
          TabIndex        =   166
          Top             =   4320
@@ -1503,7 +1520,7 @@ Begin VB.Form Produtos_Cadastro
             Strikethrough   =   0   'False
          EndProperty
          Height          =   975
-         Left            =   -74880
+         Left            =   120
          TabIndex        =   157
          Top             =   6900
          Width           =   1695
@@ -1553,7 +1570,7 @@ Begin VB.Form Produtos_Cadastro
             Strikethrough   =   0   'False
          EndProperty
          Height          =   975
-         Left            =   -71820
+         Left            =   3180
          TabIndex        =   152
          Top             =   6900
          Width           =   1455
@@ -1596,7 +1613,7 @@ Begin VB.Form Produtos_Cadastro
          EndProperty
          ForeColor       =   &H000000C0&
          Height          =   915
-         Left            =   -69660
+         Left            =   5340
          TabIndex        =   138
          Top             =   7920
          Visible         =   0   'False
@@ -1665,7 +1682,7 @@ Begin VB.Form Produtos_Cadastro
          EndProperty
          ForeColor       =   &H000000C0&
          Height          =   975
-         Left            =   -70320
+         Left            =   4680
          TabIndex        =   130
          Top             =   6900
          Width           =   9315
@@ -1889,7 +1906,7 @@ Begin VB.Form Produtos_Cadastro
             Strikethrough   =   0   'False
          EndProperty
          Height          =   1875
-         Left            =   120
+         Left            =   -74880
          TabIndex        =   110
          Top             =   420
          Width           =   12315
@@ -1937,7 +1954,6 @@ Begin VB.Form Produtos_Cadastro
                AutoSize        =   -1  'True
                BackStyle       =   0  'Transparent
                Caption         =   "EAN (caixa)"
-               Enabled         =   0   'False
                Height          =   195
                Index           =   0
                Left            =   120
@@ -1949,7 +1965,6 @@ Begin VB.Form Produtos_Cadastro
                AutoSize        =   -1  'True
                BackStyle       =   0  'Transparent
                Caption         =   "Fração"
-               Enabled         =   0   'False
                Height          =   195
                Index           =   2
                Left            =   1500
@@ -2364,7 +2379,6 @@ Begin VB.Form Produtos_Cadastro
             AutoSize        =   -1  'True
             BackStyle       =   0  'Transparent
             Caption         =   "EAN (embalagem)"
-            Enabled         =   0   'False
             Height          =   195
             Index           =   1
             Left            =   1740
@@ -2405,7 +2419,7 @@ Begin VB.Form Produtos_Cadastro
             Strikethrough   =   0   'False
          EndProperty
          Height          =   1395
-         Left            =   120
+         Left            =   -74880
          TabIndex        =   94
          Top             =   2400
          Width           =   12315
@@ -2441,6 +2455,17 @@ Begin VB.Form Produtos_Cadastro
                TabIndex        =   259
                Top             =   480
                Width           =   1155
+            End
+            Begin VB.Label lblPreco 
+               AutoSize        =   -1  'True
+               BackStyle       =   0  'Transparent
+               Caption         =   "Valor"
+               Height          =   195
+               Index           =   9
+               Left            =   120
+               TabIndex        =   260
+               Top             =   240
+               Width           =   360
             End
          End
          Begin VB.Frame Frame1 
@@ -2523,21 +2548,23 @@ Begin VB.Form Produtos_Cadastro
                CHECK           =   0   'False
                VALUE           =   0   'False
             End
-            Begin VB.Label Label14 
+            Begin VB.Label lblPreco 
                AutoSize        =   -1  'True
                BackStyle       =   0  'Transparent
                Caption         =   "Margem %"
                Height          =   195
+               Index           =   0
                Left            =   180
                TabIndex        =   108
                Top             =   240
                Width           =   735
             End
-            Begin VB.Label Label17 
+            Begin VB.Label lblPreco 
                AutoSize        =   -1  'True
                BackStyle       =   0  'Transparent
                Caption         =   "Valor"
                Height          =   195
+               Index           =   1
                Left            =   1140
                TabIndex        =   107
                Top             =   240
@@ -2585,21 +2612,23 @@ Begin VB.Form Produtos_Cadastro
                Top             =   480
                Width           =   895
             End
-            Begin VB.Label Label19 
+            Begin VB.Label lblPreco 
                AutoSize        =   -1  'True
                BackStyle       =   0  'Transparent
                Caption         =   "Valor"
                Height          =   195
+               Index           =   3
                Left            =   1140
                TabIndex        =   105
                Top             =   240
                Width           =   360
             End
-            Begin VB.Label Label20 
+            Begin VB.Label lblPreco 
                AutoSize        =   -1  'True
                BackStyle       =   0  'Transparent
                Caption         =   "Margem %"
                Height          =   195
+               Index           =   2
                Left            =   180
                TabIndex        =   104
                Top             =   240
@@ -2647,21 +2676,23 @@ Begin VB.Form Produtos_Cadastro
                Top             =   480
                Width           =   975
             End
-            Begin VB.Label Label22 
+            Begin VB.Label lblPreco 
                AutoSize        =   -1  'True
                BackStyle       =   0  'Transparent
                Caption         =   "Margem %"
                Height          =   195
+               Index           =   4
                Left            =   180
                TabIndex        =   102
                Top             =   240
                Width           =   735
             End
-            Begin VB.Label Label23 
+            Begin VB.Label lblPreco 
                AutoSize        =   -1  'True
                BackStyle       =   0  'Transparent
                Caption         =   "Valor"
                Height          =   195
+               Index           =   5
                Left            =   1140
                TabIndex        =   101
                Top             =   240
@@ -2709,21 +2740,23 @@ Begin VB.Form Produtos_Cadastro
                Top             =   480
                Width           =   895
             End
-            Begin VB.Label Label24 
+            Begin VB.Label lblPreco 
                AutoSize        =   -1  'True
                BackStyle       =   0  'Transparent
                Caption         =   "Valor"
                Height          =   195
+               Index           =   7
                Left            =   1140
                TabIndex        =   99
                Top             =   240
                Width           =   360
             End
-            Begin VB.Label Label26 
+            Begin VB.Label lblPreco 
                AutoSize        =   -1  'True
                BackStyle       =   0  'Transparent
                Caption         =   "Margem %"
                Height          =   195
+               Index           =   6
                Left            =   180
                TabIndex        =   98
                Top             =   240
@@ -2754,11 +2787,12 @@ Begin VB.Form Produtos_Cadastro
                Top             =   480
                Width           =   1515
             End
-            Begin VB.Label Label13 
+            Begin VB.Label lblPreco 
                AutoSize        =   -1  'True
                BackStyle       =   0  'Transparent
                Caption         =   "Último Vlr Custo"
                Height          =   195
+               Index           =   8
                Left            =   120
                TabIndex        =   96
                Top             =   240
@@ -2955,7 +2989,7 @@ Begin VB.Form Produtos_Cadastro
       Begin VB.TextBox txtUltCompra 
          Enabled         =   0   'False
          Height          =   315
-         Left            =   12600
+         Left            =   -62400
          Locked          =   -1  'True
          TabIndex        =   83
          TabStop         =   0   'False
@@ -2976,7 +3010,7 @@ Begin VB.Form Produtos_Cadastro
          EndProperty
          ForeColor       =   &H000000C0&
          Height          =   915
-         Left            =   -74940
+         Left            =   60
          TabIndex        =   80
          Top             =   7920
          Width           =   2055
@@ -3011,7 +3045,7 @@ Begin VB.Form Produtos_Cadastro
          EndProperty
          ForeColor       =   &H000000C0&
          Height          =   915
-         Left            =   -72840
+         Left            =   2160
          TabIndex        =   77
          Top             =   7920
          Width           =   3135
@@ -3058,7 +3092,7 @@ Begin VB.Form Produtos_Cadastro
       End
       Begin MSFlexGridLib.MSFlexGrid Grid 
          Height          =   6015
-         Left            =   -74880
+         Left            =   120
          TabIndex        =   141
          Top             =   420
          Width           =   13875
@@ -3086,7 +3120,7 @@ Begin VB.Form Produtos_Cadastro
       End
       Begin ChamaleonBtn.chameleonButton cmdCancelar 
          Height          =   615
-         Left            =   12540
+         Left            =   -62460
          TabIndex        =   58
          Top             =   1860
          Width           =   1635
@@ -3125,7 +3159,7 @@ Begin VB.Form Produtos_Cadastro
       End
       Begin ChamaleonBtn.chameleonButton cmdAlterar 
          Height          =   615
-         Left            =   12540
+         Left            =   -62460
          TabIndex        =   70
          Top             =   2520
          Visible         =   0   'False
@@ -3165,7 +3199,7 @@ Begin VB.Form Produtos_Cadastro
       End
       Begin ChamaleonBtn.chameleonButton cmdExcluir 
          Height          =   615
-         Left            =   12540
+         Left            =   -62460
          TabIndex        =   71
          Top             =   3180
          Visible         =   0   'False
@@ -3205,7 +3239,7 @@ Begin VB.Form Produtos_Cadastro
       End
       Begin ChamaleonBtn.chameleonButton cmdSalvar 
          Height          =   615
-         Left            =   12540
+         Left            =   -62460
          TabIndex        =   57
          Top             =   1200
          Width           =   1635
@@ -3244,7 +3278,7 @@ Begin VB.Form Produtos_Cadastro
       End
       Begin ChamaleonBtn.chameleonButton cmdNovo 
          Height          =   615
-         Left            =   12540
+         Left            =   -62460
          TabIndex        =   0
          Top             =   540
          Width           =   1635
@@ -3283,7 +3317,7 @@ Begin VB.Form Produtos_Cadastro
       End
       Begin ChamaleonBtn.chameleonButton cmdSair 
          Height          =   615
-         Left            =   12000
+         Left            =   -63000
          TabIndex        =   143
          Top             =   8580
          Width           =   2175
@@ -3322,7 +3356,7 @@ Begin VB.Form Produtos_Cadastro
       End
       Begin ChamaleonBtn.chameleonButton cmdImprimir 
          Height          =   855
-         Left            =   -62460
+         Left            =   12540
          TabIndex        =   144
          Top             =   7980
          Width           =   1395
@@ -3361,7 +3395,7 @@ Begin VB.Form Produtos_Cadastro
       End
       Begin ChamaleonBtn.chameleonButton cmdExibir 
          Height          =   855
-         Left            =   -63900
+         Left            =   11100
          TabIndex        =   145
          Top             =   7980
          Width           =   1395
@@ -3400,7 +3434,7 @@ Begin VB.Form Produtos_Cadastro
       End
       Begin ChamaleonBtn.chameleonButton ccmdDuplicar 
          Height          =   315
-         Left            =   -70560
+         Left            =   4440
          TabIndex        =   211
          Top             =   6480
          Width           =   1395
@@ -3438,7 +3472,7 @@ Begin VB.Form Produtos_Cadastro
       End
       Begin ChamaleonBtn.chameleonButton cmdEditar 
          Height          =   315
-         Left            =   -74880
+         Left            =   120
          TabIndex        =   212
          Top             =   6480
          Width           =   1395
@@ -3476,7 +3510,7 @@ Begin VB.Form Produtos_Cadastro
       End
       Begin ChamaleonBtn.chameleonButton cmdApagar 
          Height          =   315
-         Left            =   -73440
+         Left            =   1560
          TabIndex        =   213
          Top             =   6480
          Width           =   1395
@@ -3514,7 +3548,7 @@ Begin VB.Form Produtos_Cadastro
       End
       Begin ChamaleonBtn.chameleonButton cmdDesativar 
          Height          =   315
-         Left            =   -72000
+         Left            =   3000
          TabIndex        =   214
          Top             =   6480
          Width           =   1395
@@ -3563,7 +3597,7 @@ Begin VB.Form Produtos_Cadastro
             Strikethrough   =   0   'False
          EndProperty
          Height          =   2235
-         Left            =   120
+         Left            =   -74880
          TabIndex        =   122
          Top             =   7020
          Width           =   5955
@@ -3792,7 +3826,7 @@ Begin VB.Form Produtos_Cadastro
          ForeColor       =   &H00004080&
          Height          =   225
          Index           =   1
-         Left            =   120
+         Left            =   -74880
          TabIndex        =   244
          Top             =   6780
          Width           =   8535
@@ -3812,7 +3846,7 @@ Begin VB.Form Produtos_Cadastro
          ForeColor       =   &H00004080&
          Height          =   225
          Index           =   0
-         Left            =   120
+         Left            =   -74880
          TabIndex        =   243
          Top             =   6600
          Width           =   8850
@@ -3849,7 +3883,7 @@ Begin VB.Form Produtos_Cadastro
          BackStyle       =   0  'Transparent
          Caption         =   "Tam."
          Height          =   195
-         Left            =   12840
+         Left            =   -62160
          TabIndex        =   167
          Top             =   4080
          Visible         =   0   'False
@@ -3869,15 +3903,15 @@ Begin VB.Form Produtos_Cadastro
          EndProperty
          ForeColor       =   &H00008000&
          Height          =   195
-         Left            =   -67320
+         Left            =   7680
          TabIndex        =   164
          Top             =   60
          Width           =   4035
          WordWrap        =   -1  'True
       End
       Begin VB.Line Line1 
-         X1              =   12480
-         X2              =   12480
+         X1              =   -62520
+         X2              =   -62520
          Y1              =   420
          Y2              =   8580
       End
@@ -4326,7 +4360,7 @@ End Sub
 
 Private Sub FormatarGrid_Historico(rTabela As ADODB.Recordset)
    Dim i As Integer, j As Integer
-   Dim x As Integer
+   Dim X As Integer
    
    With Grid_Quant
       .Clear
@@ -4349,8 +4383,8 @@ Private Sub FormatarGrid_Historico(rTabela As ADODB.Recordset)
       .TextMatrix(0, 6) = "COMPRA"
       
       'colocar os cabeçalho em negrito
-      For x = 0 To .Cols - 1
-         .Col = x
+      For X = 0 To .Cols - 1
+         .Col = X
          .Row = 0
          .CellFontBold = True
       Next
@@ -4547,7 +4581,7 @@ End If
 End Sub
 Private Sub FormatarGrid_Comp(rTabela As ADODB.Recordset)
 Dim i As Integer, j As Integer
-Dim x As Integer
+Dim X As Integer
 
 With Grid_Comp
    .Clear
@@ -4566,8 +4600,8 @@ With Grid_Comp
    .TextMatrix(0, 4) = "ANO"
    
    'colocar os cabeçalho em negrito
-   For x = 0 To .Cols - 1
-      .Col = x
+   For X = 0 To .Cols - 1
+      .Col = X
       .Row = 0
       .CellFontBold = True
    Next
@@ -4599,7 +4633,7 @@ With Grid_Comp
 End With
 End Sub
 Private Sub FormatarGrid_Quant(rTabela As ADODB.Recordset)
-Dim x As Integer
+Dim X As Integer
 
 With Grid_Quant
    .Clear
@@ -4632,8 +4666,8 @@ With Grid_Quant
    .TextMatrix(0, 9) = "QUANT"
 
    'colocar os cabeçalho em negrito
-   For x = 0 To .Cols - 1
-      .Col = x
+   For X = 0 To .Cols - 1
+      .Col = X
       .Row = 0
       .CellFontBold = True
    Next
@@ -4699,7 +4733,7 @@ End Sub
 
 Private Sub FormatarGrid_Precos(rTabela As ADODB.Recordset)
 Dim i As Integer, j As Integer
-Dim x As Integer
+Dim X As Integer
 
 With GridPrecos
    .Clear
@@ -4734,8 +4768,8 @@ With GridPrecos
    .TextMatrix(0, 12) = "VALOR AP"
    
    'colocar os cabeçalho em negrito
-   For x = 0 To .Cols - 1
-      .Col = x
+   For X = 0 To .Cols - 1
+      .Col = X
       .Row = 0
       .CellFontBold = True
    Next
@@ -4821,7 +4855,7 @@ Private Sub FormatarGrid_Produtos(rTabela As ADODB.Recordset)
 'Set cCfg = Nothing
 
 Dim i As Integer, j As Integer
-Dim x As Integer
+Dim X As Integer
 
  Dim VarTotalGrid As Currency
  VarTotalGrid = 0
@@ -4961,8 +4995,8 @@ Dim x As Integer
 
       
       'colocar os cabeçalho em negrito
-      For x = 0 To .Cols - 1
-         .Col = x
+      For X = 0 To .Cols - 1
+         .Col = X
          .Row = 0
          .CellFontBold = True
       Next
@@ -5871,6 +5905,10 @@ Private Function ValidarEANCaixa() As Boolean
     End If
     Set r = Nothing
 End Function
+
+Private Sub frmCriterios_DragDrop(Source As Control, X As Single, Y As Single)
+
+End Sub
 
 Private Sub txtEANCaixa_LostFocus()
     Dim s As String
@@ -7283,7 +7321,7 @@ End Sub
 
 Private Sub FormatarGrid_Referencia_Desc(rTabela As ADODB.Recordset)
 Dim i As Integer, j As Integer
-Dim x As Integer
+Dim X As Integer
 
 With Grid_Referencia_Desc
    .Clear
@@ -7298,8 +7336,8 @@ With Grid_Referencia_Desc
    .TextMatrix(0, 2) = "REFERÊNCIA"
    
    'colocar os cabeçalho em negrito
-   For x = 0 To .Cols - 1
-      .Col = x
+   For X = 0 To .Cols - 1
+      .Col = X
       .Row = 0
       .CellFontBold = True
    Next
@@ -7330,7 +7368,7 @@ End With
 End Sub
 Private Sub FormatarGrid_Referencia(rTabela As ADODB.Recordset)
 Dim i As Integer, j As Integer
-Dim x As Integer
+Dim X As Integer
 
 With Grid_Referencia
    .Clear
@@ -7345,8 +7383,8 @@ With Grid_Referencia
    .TextMatrix(0, 2) = "REFERÊNCIA"
    
    'colocar os cabeçalho em negrito
-   For x = 0 To .Cols - 1
-      .Col = x
+   For X = 0 To .Cols - 1
+      .Col = X
       .Row = 0
       .CellFontBold = True
    Next
@@ -7838,7 +7876,7 @@ End If
                 cboConsProduto.Text = cboConsProduto.Text
             End If
         End If
-      sSQL = sSQL & "(produtos.cod_barra = '" & sConsProd & "') AND (produtos.codigo <> 1) ORDER BY " & INDICE
+      sSQL = sSQL & "((produtos.cod_barra = '" & sConsProd & "') OR (produtos.EANCaixa = '" & sConsProd & "')) AND (produtos.codigo <> 1) ORDER BY " & INDICE
       Set r = dbData.OpenRecordset(sSQL)
       FormatarGrid_Produtos r
       If r.State <> 0 Then r.Close

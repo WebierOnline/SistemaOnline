@@ -199,3 +199,4 @@
 202|AlterTable_ProdutosPrecos_AddValorCX.sql|GERAL
 203|AlterTable_TbNFCe_Itens_ValorUnit6Casas.sql|GERAL
 204|AlterProcedure_NFCeIncluir_VendaCaixa.sql|GERAL
+205|Update_Cliente_Fornecedor_SemNumero.sql|GERAL

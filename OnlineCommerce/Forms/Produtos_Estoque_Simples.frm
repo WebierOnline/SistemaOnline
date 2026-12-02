@@ -1318,7 +1318,6 @@ For i = 1 To Grid.rows - 1
 
    'Atualiza a tabela de produtos
    sSQL = "UPDATE produtos SET " & _
-      "cod_barra = '" & Replace(Trim(Grid.TextMatrix(i, 3)), "'", "''") & "', " & _
       "descricao = '" & Replace(TirarEspaco(Grid.TextMatrix(i, 4)), "'", "''") & "', " & _
       "UNID_MEDIDA = '" & Replace(Grid.TextMatrix(i, 6), "'", "''") & "', " & _
       "categoria = '" & Replace(Grid.TextMatrix(i, 7), "'", "''") & "', " & _
@@ -2177,7 +2176,7 @@ If iCol = 0 Then
    AvaliarFrmEdicao
    Exit Sub
 End If
-If iCol < 3 Or iCol > ColLimite Then Exit Sub
+If iCol < 4 Or iCol > ColLimite Then Exit Sub   'col. 3 (CÓD.BARRA) nao e editavel aqui
 
 Select Case iCol
    Case 7
