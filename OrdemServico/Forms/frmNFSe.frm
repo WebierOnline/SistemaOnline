@@ -1384,10 +1384,13 @@ SelecionarId lId
 End Sub
 
 'Transmite e mostra o resultado (autorizada: oferece abrir a DANFSe)
-Private Sub TransmitirId(ByVal lId As Long)
+'bSemEndereco = segunda tentativa, já sem o endereço do cliente (não oferece de novo)
+Private Sub TransmitirId(ByVal lId As Long, Optional ByVal bSemEndereco As Boolean = False)
 Dim oRes As Object
-Dim sStatus As String
-If Not NFSe_ConfirmarSemTomador(lId) Then Exit Sub
+Dim sStatus As String, sMsg As String
+If Not bSemEndereco Then
+   If Not NFSe_ConfirmarSemTomador(lId) Then Exit Sub
+End If
 sStatus = NFSe_Executar("acao=transmitir" & vbCrLf & "id=" & lId, oRes)
 If Left$(sStatus, 2) <> "OK" Then
    MsgBox "Não foi possível transmitir:" & vbCrLf & vbCrLf & Mid$(sStatus, 7), vbExclamation, "NFS-e"
@@ -1400,7 +1403,25 @@ Select Case Val(NFSe_Valor(oRes, "situacao"))
          NFSe_AbrirArquivo NFSe_Valor(oRes, "pdf")
       End If
    Case NFSE_REJEITADA
-      MsgBox "A NFS-e foi REJEITADA pelo Sefin:" & vbCrLf & vbCrLf & NFSe_Valor(oRes, "mensagem") & vbCrLf & vbCrLf & _
+      sMsg = NFSe_Valor(oRes, "mensagem")
+      'E0238/E0240: cidade ou CEP do endereço do cliente recusados. Sem ISS retido o endereço não é obrigatório (E0237).
+      If Not bSemEndereco And (InStr(sMsg, "E0238") > 0 Or InStr(sMsg, "E0240") > 0) And Not IssRetidoNaNota(lId) Then
+         If MsgBox("A NFS-e foi REJEITADA pelo Sefin:" & vbCrLf & vbCrLf & sMsg & vbCrLf & vbCrLf & _
+                   "O CEP ou a cidade do endereço do cliente não foi aceito. Como o ISS não é retido, " & _
+                   "o endereço do cliente não é obrigatório na NFS-e." & vbCrLf & vbCrLf & _
+                   "SIM: transmitir agora SEM o endereço do cliente." & vbCrLf & _
+                   "NÃO: corrigir o CEP/cidade no cadastro do cliente e usar Editar (o cliente é atualizado ao abrir).", _
+                   vbExclamation + vbYesNo + vbDefaultButton1, "NFS-e") = vbYes Then
+            sStatus = NFSe_Executar("acao=semendereco" & vbCrLf & "id=" & lId, oRes)
+            If Left$(sStatus, 2) <> "OK" Then
+               MsgBox "Não foi possível tirar o endereço do cliente:" & vbCrLf & vbCrLf & Mid$(sStatus, 7), vbExclamation, "NFS-e"
+               Exit Sub
+            End If
+            TransmitirId lId, True
+         End If
+         Exit Sub
+      End If
+      MsgBox "A NFS-e foi REJEITADA pelo Sefin:" & vbCrLf & vbCrLf & sMsg & vbCrLf & vbCrLf & _
              "Corrija em Editar (ou na Configuração / cadastro do cliente) e transmita de novo.", vbExclamation, "NFS-e"
    Case NFSE_PENDENTE
       MsgBox "Sem resposta do Sefin: a NFS-e ficou PENDENTE." & vbCrLf & vbCrLf & NFSe_Valor(oRes, "mensagem") & vbCrLf & vbCrLf & _
@@ -1409,6 +1430,15 @@ Select Case Val(NFSe_Valor(oRes, "situacao"))
       MsgBox NFSe_Valor(oRes, "mensagem"), vbInformation, "NFS-e"
 End Select
 End Sub
+
+'ISS retido pelo tomador ou intermediário nesta nota (RetencaoISS 2 ou 3): aí o endereço do cliente é obrigatório
+Private Function IssRetidoNaNota(ByVal lId As Long) As Boolean
+Dim r As ADODB.Recordset
+Set r = dbData.OpenRecordset("SELECT RetencaoISS FROM NFSe WHERE IdNFSe = " & lId)
+If Not r.EOF Then IssRetidoNaNota = (Val(ValidateNull(r("RetencaoISS"))) >= 2)
+r.Close
+Set r = Nothing
+End Function
 
 Private Sub cmdConsultar_Click()
 Dim oRes As Object

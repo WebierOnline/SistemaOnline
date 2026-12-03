@@ -359,8 +359,12 @@ Private mMei As Boolean          'empresa MEI (CRT 4): ISS fixo no DAS, nunca re
 
 'Mostra a nota e devolve True quando o usuário escolheu "Salvar e Transmitir"
 Public Function Editar(ByVal lId As Long) As Boolean
+Dim oRes As Object
 mIdNFSe = lId
 mTransmitir = False
+'Em digitação ou rejeitada a nota copia de novo o cliente do cadastro (ex.: CEP corrigido depois da rejeição E0240).
+'Autorizada não muda. Se o emissor falhar, segue com a cópia que já está na nota.
+NFSe_Executar "acao=atualizartomador" & vbCrLf & "id=" & lId, oRes
 Load Me
 If Not Carregar() Then
    Unload Me
@@ -430,7 +434,7 @@ lblTomador.Caption = "Tomador: " & ValidateNull(r("TomadorNome")) & "  -  " & sD
 sEnd = Trim$(ValidateNull(r("TomadorLogradouro")))
 If sEnd <> "" Then sEnd = sEnd & ", " & ValidateNull(r("TomadorNumero")) & " - " & ValidateNull(r("TomadorBairro")) & " - IBGE " & ValidateNull(r("TomadorCodMunicipio")) & " - CEP " & ValidateNull(r("TomadorCEP"))
 If sEnd = "" Then sEnd = "Endereço do cliente incompleto (sem logradouro ou código IBGE): a nota vai sem o endereço do tomador."
-lblTomadorEnd.Caption = sEnd & "   (dados copiados do cadastro do cliente quando a nota foi gerada)"
+lblTomadorEnd.Caption = sEnd & "   (dados do cadastro do cliente, atualizados ao abrir esta tela)"
 mMunCliente = Val(ValidateNull(r("TomadorCodMunicipio")))
 
 'serviço -> NBS -> indicador -> cClassTrib: os da nota; sem eles (nota antiga / sem script 182), os do Configurar
