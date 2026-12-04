@@ -2634,7 +2634,7 @@ deuErro:
    Err.Clear
 End Function
 
-Private Function WhatsAppEnviar(CNPJ As String, RazaoSocial As String, Telefone As String, CodigoDesbloqueio As String) As Boolean
+Private Function WhatsAppEnviar(CNPJ As String, RazaoSocial As String, Telefone As String, ByVal CodigoDesbloqueio As String) As Boolean
 Dim iRetorno As Boolean, mensagemRetorno As String, mensagemErro As String, mensagemEnvio As String
 Dim idmsg As Integer, codTelefone As Long, nTelefone As String, ComandoSQL As String, vUltLetra As String, vMensagemCodigo As String
 Dim ekZap As zapzap.cZap
@@ -2672,6 +2672,7 @@ Dim ekZap As zapzap.cZap
     lblStatus.Caption = "Enviando mensagem para " & Trim(RazaoSocial) & ". Aguarde..."
     DoEvents
     If Len(CodigoDesbloqueio) > 0 Then
+       CodigoDesbloqueio = CodigoParaMensagem(CodigoDesbloqueio)   'só na mensagem: "O" final vai como "o" (não confunde com zero)
        vUltLetra = Right(CodigoDesbloqueio, 1)
        vMensagemCodigo = "[MENSAGEM AUTOMÁTICA]: Seu código de desbloqueio é: " & CodigoDesbloqueio & "   - Obs: O último caractere é a letra '" & vUltLetra & "'. "
     End If
@@ -2744,7 +2745,7 @@ deuErro:
     Err.Clear
     DoEvents
 End Function
-Private Function WhatsAppEnviarCodigo(CNPJ As String, RazaoSocial As String, Telefone As String, CodigoDesbloqueio As String) As Boolean
+Private Function WhatsAppEnviarCodigo(CNPJ As String, RazaoSocial As String, Telefone As String, ByVal CodigoDesbloqueio As String) As Boolean
 Dim iRetorno As Boolean, mensagemRetorno As String, mensagemErro As String, mensagemEnvio As String
 Dim idmsg As Integer, codTelefone As Long, nTelefone As String, ComandoSQL As String, vUltLetra As String, vMensagemCodigo As String
 Dim ekZap As zapzap.cZap
@@ -2783,6 +2784,7 @@ Dim ekZap As zapzap.cZap
     lblStatus.Caption = "Enviando mensagem para " & Trim(RazaoSocial) & ". Aguarde..."
     DoEvents
     If Len(CodigoDesbloqueio) > 0 Then
+       CodigoDesbloqueio = CodigoParaMensagem(CodigoDesbloqueio)   'só na mensagem: "O" final vai como "o" (não confunde com zero)
        vUltLetra = Right(CodigoDesbloqueio, 1)
        vMensagemCodigo = "Seu código de desbloqueio é: " & CodigoDesbloqueio & " referente ao mês: " & vMesRef & "/" & vAnoRef & vbNewLine & "Use-o quando seu sistema bloquear!" & vbNewLine & "Obs: O último caractere do código é a letra " & vUltLetra & ". "
        'vMensagemCodigo = "Seu código de desbloqueio é: " & CodigoDesbloqueio & " referente ao mês: " & Mes_Referente & "Junho/2023" & Ano_Referente & vbNewLine & "Use-o quando seu sistema bloquear!" & vbNewLine & "Obs: O último caractere é a letra " & vUltLetra & ". "
@@ -3459,6 +3461,16 @@ Public Function SomarDigitos(CNPJ As String) As Integer
     SomarDigitos = s
 End Function
 
+'Código de desbloqueio como vai na mensagem ao cliente: a letra final "O" sai minúscula ("o") para não ser
+'confundida com o número zero. O código gravado continua o mesmo (o sistema do cliente aceita a letra digitada).
+Private Function CodigoParaMensagem(ByVal sCodigo As String) As String
+If Right$(sCodigo, 1) = "O" Then
+   CodigoParaMensagem = Left$(sCodigo, Len(sCodigo) - 1) & "o"
+Else
+   CodigoParaMensagem = sCodigo
+End If
+End Function
+
 Private Sub cmdPrepara_Click()
 Dim vUltLetra As String
 Dim vMsgID As String
@@ -3467,9 +3479,9 @@ Dim vMsgOBS As String
 
     If txtCodDesbloqueio.TEXT = "" Then Exit Sub
     
-    vUltLetra = Right(txtCodDesbloqueio.TEXT, 1)
+    vUltLetra = Right(CodigoParaMensagem(txtCodDesbloqueio.TEXT), 1)
     vMsgID = "Olá " & Trim(txtFantasia) & ", Tudo bem?"
-    vMsgCode = "Seu código de desbloqueio é: " & txtCodDesbloqueio.TEXT & " referente ao mês: " & cboMes.TEXT & "/" & cboAno.TEXT & ". Use-o quando seu sistema bloquear!"
+    vMsgCode = "Seu código de desbloqueio é: " & CodigoParaMensagem(txtCodDesbloqueio.TEXT) & " referente ao mês: " & cboMes.TEXT & "/" & cboAno.TEXT & ". Use-o quando seu sistema bloquear!"
     vMsgOBS = "Obs: O último caractere do código é a letra " & vUltLetra & ". "
     
     Clipboard.Clear
