@@ -464,7 +464,24 @@ Dim i As Integer
 sCampo = UCase$(sCampo)
 If Not mCab.Exists(sCampo) Then Exit Function
 i = mCab(sCampo)
-If i <= UBound(vCel) Then ImpCel = Trim$(vCel(i))
+If i <= UBound(vCel) Then ImpCel = ImpZeros(sCampo, Trim$(vCel(i)))
+End Function
+
+'O Excel transforma em número o que o usuário digita (060 vira 60, 01 vira 1, 000001 vira 1):
+'códigos de tamanho fixo voltam com os zeros à esquerda.
+Private Function ImpZeros(ByVal sCampo As String, ByVal s As String) As String
+Dim nTam As Integer
+ImpZeros = s
+If s = "" Or s Like "*[!0-9]*" Then Exit Function
+Select Case sCampo
+   Case "ICMSCST", "IBSCBSCST": nTam = 3         'ICMS: origem + CST (060) ou CSOSN (102)
+   Case "PISCST", "COFINSCST", "IPICST", "ISCST", "CATIVSN": nTam = 2
+   Case "CCLASSTRIB", "CCLASSTRIB_IS": nTam = 6
+   Case "NCM": nTam = 8
+   Case "CEST": nTam = 7
+   Case Else: Exit Function
+End Select
+If Len(s) < nTam Then ImpZeros = String$(nTam - Len(s), "0") & s
 End Function
 
 Private Sub ImpLerColunasProdutos()

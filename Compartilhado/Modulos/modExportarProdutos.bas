@@ -12,6 +12,9 @@ Private Const CAMPOS As String = "CODIGO,COD_BARRA,EAN,DESCRICAO,UNID_MEDIDA,QUA
 'Códigos que o Excel estragaria (tira zero à esquerda ou mostra 7,89E+12): saem como ="valor" (texto no Excel)
 Private Const CAMPOS_TEXTO As String = ",COD_BARRA,EAN,NCM,CEST,ICMSCST,PISCST,COFINSCST,IPICST,IBSCBSCST,cClassTrib,ISCST,cClassTrib_IS,cAtivSN,"
 
+'Alíquotas: sempre com 2 casas decimais na planilha
+Private Const CAMPOS_ALIQ As String = ",ICMSAliq,PISAliq,COFINSAliq,IPIAliq,"
+
 Public Sub ExportarProdutos()
 Dim nEscolha As Integer
 Dim sArquivo As String, sPasta As String, sDestino As String, sMsg As String
@@ -151,9 +154,14 @@ v = f.Value
 If IsNull(v) Then Exit Function
 Select Case f.Type
    Case adDecimal, adNumeric, adDouble, adSingle, adCurrency
-      s = Format$(v, "0.00####")
-      s = Replace(s, ".", ",")   'garante vírgula mesmo em Windows com ponto decimal
-      ExpValor = s
+      If InStr(1, CAMPOS_ALIQ, "," & f.Name & ",", vbTextCompare) > 0 Then
+         'alíquota: sempre 2 casas e como texto, para o Excel mostrar 0,00 / 18,00 (e não 0 / 18)
+         ExpValor = "=""" & Replace(Format$(v, "0.00"), ".", ",") & """"
+      Else
+         s = Format$(v, "0.00####")
+         s = Replace(s, ".", ",")   'garante vírgula mesmo em Windows com ponto decimal
+         ExpValor = s
+      End If
    Case adInteger, adSmallInt, adTinyInt, adBigInt, adUnsignedTinyInt
       ExpValor = CStr(v)
    Case Else
