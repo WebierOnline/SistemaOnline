@@ -101,7 +101,7 @@ Begin VB.Form Produtos_Cadastro
             Alignment       =   1
             Object.Width           =   2117
             MinWidth        =   2117
-            TextSave        =   "21:54"
+            TextSave        =   "15:53"
          EndProperty
          BeginProperty Panel3 {8E3867AB-8586-11D1-B16A-00C0F0283628} 
             Alignment       =   1
@@ -145,43 +145,43 @@ Begin VB.Form Produtos_Cadastro
       TabCaption(0)   =   "CADASTRO"
       TabPicture(0)   =   "Produtos_Cadastro.frx":2B2D
       Tab(0).ControlEnabled=   0   'False
-      Tab(0).Control(0)=   "Line1"
+      Tab(0).Control(0)=   "SSTab2"
       Tab(0).Control(0).Enabled=   0   'False
-      Tab(0).Control(1)=   "Label15"
+      Tab(0).Control(1)=   "frmFracionado"
       Tab(0).Control(1).Enabled=   0   'False
-      Tab(0).Control(2)=   "Label58(0)"
+      Tab(0).Control(2)=   "frmGas"
       Tab(0).Control(2).Enabled=   0   'False
-      Tab(0).Control(3)=   "Label58(1)"
+      Tab(0).Control(3)=   "frmReferencia"
       Tab(0).Control(3).Enabled=   0   'False
-      Tab(0).Control(4)=   "frmComp"
+      Tab(0).Control(4)=   "txtTam"
       Tab(0).Control(4).Enabled=   0   'False
-      Tab(0).Control(5)=   "cmdSair"
+      Tab(0).Control(5)=   "frmDados"
       Tab(0).Control(5).Enabled=   0   'False
-      Tab(0).Control(6)=   "cmdNovo"
+      Tab(0).Control(6)=   "frmPrecos"
       Tab(0).Control(6).Enabled=   0   'False
-      Tab(0).Control(7)=   "cmdSalvar"
+      Tab(0).Control(7)=   "txtUltCompra"
       Tab(0).Control(7).Enabled=   0   'False
-      Tab(0).Control(8)=   "cmdExcluir"
+      Tab(0).Control(8)=   "cmdCancelar"
       Tab(0).Control(8).Enabled=   0   'False
       Tab(0).Control(9)=   "cmdAlterar"
       Tab(0).Control(9).Enabled=   0   'False
-      Tab(0).Control(10)=   "cmdCancelar"
+      Tab(0).Control(10)=   "cmdExcluir"
       Tab(0).Control(10).Enabled=   0   'False
-      Tab(0).Control(11)=   "txtUltCompra"
+      Tab(0).Control(11)=   "cmdSalvar"
       Tab(0).Control(11).Enabled=   0   'False
-      Tab(0).Control(12)=   "frmPrecos"
+      Tab(0).Control(12)=   "cmdNovo"
       Tab(0).Control(12).Enabled=   0   'False
-      Tab(0).Control(13)=   "frmDados"
+      Tab(0).Control(13)=   "cmdSair"
       Tab(0).Control(13).Enabled=   0   'False
-      Tab(0).Control(14)=   "txtTam"
+      Tab(0).Control(14)=   "frmComp"
       Tab(0).Control(14).Enabled=   0   'False
-      Tab(0).Control(15)=   "frmReferencia"
+      Tab(0).Control(15)=   "Label58(1)"
       Tab(0).Control(15).Enabled=   0   'False
-      Tab(0).Control(16)=   "frmGas"
+      Tab(0).Control(16)=   "Label58(0)"
       Tab(0).Control(16).Enabled=   0   'False
-      Tab(0).Control(17)=   "frmFracionado"
+      Tab(0).Control(17)=   "Label15"
       Tab(0).Control(17).Enabled=   0   'False
-      Tab(0).Control(18)=   "SSTab2"
+      Tab(0).Control(18)=   "Line1"
       Tab(0).Control(18).Enabled=   0   'False
       Tab(0).ControlCount=   19
       TabCaption(1)   =   "CONSULTA"
@@ -221,22 +221,22 @@ Begin VB.Form Produtos_Cadastro
       TabCaption(2)   =   "QUANTIDADES"
       TabPicture(2)   =   "Produtos_Cadastro.frx":2B65
       Tab(2).ControlEnabled=   0   'False
-      Tab(2).Control(0)=   "Label28"
-      Tab(2).Control(1)=   "Label27"
-      Tab(2).Control(2)=   "lblQuantRemocao"
-      Tab(2).Control(3)=   "lblQuantAdicao"
+      Tab(2).Control(0)=   "Frame5(0)"
+      Tab(2).Control(1)=   "Grid_Quant"
+      Tab(2).Control(2)=   "Label40"
+      Tab(2).Control(3)=   "lblEstoqueHoje"
       Tab(2).Control(4)=   "lblNomeProduto1"
-      Tab(2).Control(5)=   "lblEstoqueHoje"
-      Tab(2).Control(6)=   "Label40"
-      Tab(2).Control(7)=   "Grid_Quant"
-      Tab(2).Control(8)=   "Frame5(0)"
+      Tab(2).Control(5)=   "lblQuantAdicao"
+      Tab(2).Control(6)=   "lblQuantRemocao"
+      Tab(2).Control(7)=   "Label27"
+      Tab(2).Control(8)=   "Label28"
       Tab(2).ControlCount=   9
       TabCaption(3)   =   "PREÇOS"
       TabPicture(3)   =   "Produtos_Cadastro.frx":2B81
       Tab(3).ControlEnabled=   0   'False
-      Tab(3).Control(0)=   "lblNomeProduto2"
+      Tab(3).Control(0)=   "Frame5(1)"
       Tab(3).Control(1)=   "GridPrecos"
-      Tab(3).Control(2)=   "Frame5(1)"
+      Tab(3).Control(2)=   "lblNomeProduto2"
       Tab(3).ControlCount=   3
       Begin TabDlg.SSTab SSTab2 
          Height          =   2775
@@ -1686,17 +1686,17 @@ Begin VB.Form Produtos_Cadastro
          TabIndex        =   130
          Top             =   6900
          Width           =   9315
-         Begin ChamaleonBtn.chameleonButton cmd 
-            Height          =   675
-            Left            =   7800
+         Begin ChamaleonBtn.chameleonButton cmdExportar 
+            Height          =   315
+            Left            =   7980
             TabIndex        =   206
-            Top             =   180
-            Width           =   1395
-            _ExtentX        =   2461
-            _ExtentY        =   1191
+            Top             =   360
+            Width           =   1215
+            _ExtentX        =   2143
+            _ExtentY        =   556
             BTYPE           =   3
-            TX              =   "Gerar Arquivo"
-            ENAB            =   0   'False
+            TX              =   "Exportar"
+            ENAB            =   -1  'True
             BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
                Name            =   "MS Sans Serif"
                Size            =   8.25
@@ -1715,7 +1715,44 @@ Begin VB.Form Produtos_Cadastro
             MCOL            =   12632256
             MPTR            =   1
             MICON           =   "Produtos_Cadastro.frx":31CF
-            PICN            =   "Produtos_Cadastro.frx":31EB
+            UMCOL           =   -1  'True
+            SOFT            =   0   'False
+            PICPOS          =   0
+            NGREY           =   0   'False
+            FX              =   0
+            HAND            =   0   'False
+            CHECK           =   0   'False
+            VALUE           =   0   'False
+         End
+         Begin ChamaleonBtn.chameleonButton cmdImportar 
+            Height          =   315
+            Left            =   6780
+            TabIndex        =   261
+            Top             =   360
+            Width           =   1155
+            _ExtentX        =   2037
+            _ExtentY        =   556
+            BTYPE           =   3
+            TX              =   "Importar"
+            ENAB            =   -1  'True
+            BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            COLTYPE         =   1
+            FOCUSR          =   -1  'True
+            BCOL            =   12632256
+            BCOLO           =   12632256
+            FCOL            =   0
+            FCOLO           =   0
+            MCOL            =   12632256
+            MPTR            =   1
+            MICON           =   "Produtos_Cadastro.frx":31EB
             UMCOL           =   -1  'True
             SOFT            =   0   'False
             PICPOS          =   0
@@ -2236,7 +2273,7 @@ Begin VB.Form Produtos_Cadastro
             FCOLO           =   0
             MCOL            =   12632256
             MPTR            =   1
-            MICON           =   "Produtos_Cadastro.frx":4F7D
+            MICON           =   "Produtos_Cadastro.frx":3207
             UMCOL           =   -1  'True
             SOFT            =   0   'False
             PICPOS          =   0
@@ -2275,7 +2312,7 @@ Begin VB.Form Produtos_Cadastro
             FCOLO           =   0
             MCOL            =   12632256
             MPTR            =   1
-            MICON           =   "Produtos_Cadastro.frx":4F99
+            MICON           =   "Produtos_Cadastro.frx":3223
             UMCOL           =   -1  'True
             SOFT            =   0   'False
             PICPOS          =   0
@@ -2538,7 +2575,7 @@ Begin VB.Form Produtos_Cadastro
                FCOLO           =   0
                MCOL            =   12632256
                MPTR            =   1
-               MICON           =   "Produtos_Cadastro.frx":4FB5
+               MICON           =   "Produtos_Cadastro.frx":323F
                UMCOL           =   -1  'True
                SOFT            =   0   'False
                PICPOS          =   0
@@ -2882,8 +2919,8 @@ Begin VB.Form Produtos_Cadastro
             FCOLO           =   0
             MCOL            =   12632256
             MPTR            =   1
-            MICON           =   "Produtos_Cadastro.frx":4FD1
-            PICN            =   "Produtos_Cadastro.frx":4FED
+            MICON           =   "Produtos_Cadastro.frx":325B
+            PICN            =   "Produtos_Cadastro.frx":3277
             UMCOL           =   -1  'True
             SOFT            =   0   'False
             PICPOS          =   0
@@ -2964,8 +3001,8 @@ Begin VB.Form Produtos_Cadastro
             FCOLO           =   0
             MCOL            =   12632256
             MPTR            =   1
-            MICON           =   "Produtos_Cadastro.frx":6D7F
-            PICN            =   "Produtos_Cadastro.frx":6D9B
+            MICON           =   "Produtos_Cadastro.frx":5009
+            PICN            =   "Produtos_Cadastro.frx":5025
             UMCOL           =   -1  'True
             SOFT            =   0   'False
             PICPOS          =   0
@@ -3146,8 +3183,8 @@ Begin VB.Form Produtos_Cadastro
          FCOLO           =   0
          MCOL            =   12632256
          MPTR            =   1
-         MICON           =   "Produtos_Cadastro.frx":8B2D
-         PICN            =   "Produtos_Cadastro.frx":8B49
+         MICON           =   "Produtos_Cadastro.frx":6DB7
+         PICN            =   "Produtos_Cadastro.frx":6DD3
          UMCOL           =   -1  'True
          SOFT            =   0   'False
          PICPOS          =   0
@@ -3186,8 +3223,8 @@ Begin VB.Form Produtos_Cadastro
          FCOLO           =   0
          MCOL            =   12632256
          MPTR            =   1
-         MICON           =   "Produtos_Cadastro.frx":A8DB
-         PICN            =   "Produtos_Cadastro.frx":A8F7
+         MICON           =   "Produtos_Cadastro.frx":8B65
+         PICN            =   "Produtos_Cadastro.frx":8B81
          UMCOL           =   -1  'True
          SOFT            =   0   'False
          PICPOS          =   0
@@ -3226,8 +3263,8 @@ Begin VB.Form Produtos_Cadastro
          FCOLO           =   0
          MCOL            =   12632256
          MPTR            =   1
-         MICON           =   "Produtos_Cadastro.frx":C689
-         PICN            =   "Produtos_Cadastro.frx":C6A5
+         MICON           =   "Produtos_Cadastro.frx":A913
+         PICN            =   "Produtos_Cadastro.frx":A92F
          UMCOL           =   -1  'True
          SOFT            =   0   'False
          PICPOS          =   0
@@ -3265,8 +3302,8 @@ Begin VB.Form Produtos_Cadastro
          FCOLO           =   0
          MCOL            =   12632256
          MPTR            =   1
-         MICON           =   "Produtos_Cadastro.frx":E437
-         PICN            =   "Produtos_Cadastro.frx":E453
+         MICON           =   "Produtos_Cadastro.frx":C6C1
+         PICN            =   "Produtos_Cadastro.frx":C6DD
          UMCOL           =   -1  'True
          SOFT            =   0   'False
          PICPOS          =   0
@@ -3304,8 +3341,8 @@ Begin VB.Form Produtos_Cadastro
          FCOLO           =   0
          MCOL            =   12632256
          MPTR            =   1
-         MICON           =   "Produtos_Cadastro.frx":101E5
-         PICN            =   "Produtos_Cadastro.frx":10201
+         MICON           =   "Produtos_Cadastro.frx":E46F
+         PICN            =   "Produtos_Cadastro.frx":E48B
          UMCOL           =   -1  'True
          SOFT            =   0   'False
          PICPOS          =   0
@@ -3343,8 +3380,8 @@ Begin VB.Form Produtos_Cadastro
          FCOLO           =   0
          MCOL            =   12632256
          MPTR            =   1
-         MICON           =   "Produtos_Cadastro.frx":11F93
-         PICN            =   "Produtos_Cadastro.frx":11FAF
+         MICON           =   "Produtos_Cadastro.frx":1021D
+         PICN            =   "Produtos_Cadastro.frx":10239
          UMCOL           =   -1  'True
          SOFT            =   0   'False
          PICPOS          =   0
@@ -3382,8 +3419,8 @@ Begin VB.Form Produtos_Cadastro
          FCOLO           =   0
          MCOL            =   12632256
          MPTR            =   1
-         MICON           =   "Produtos_Cadastro.frx":13D41
-         PICN            =   "Produtos_Cadastro.frx":13D5D
+         MICON           =   "Produtos_Cadastro.frx":11FCB
+         PICN            =   "Produtos_Cadastro.frx":11FE7
          UMCOL           =   -1  'True
          SOFT            =   0   'False
          PICPOS          =   0
@@ -3421,8 +3458,8 @@ Begin VB.Form Produtos_Cadastro
          FCOLO           =   0
          MCOL            =   12632256
          MPTR            =   1
-         MICON           =   "Produtos_Cadastro.frx":15AEF
-         PICN            =   "Produtos_Cadastro.frx":15B0B
+         MICON           =   "Produtos_Cadastro.frx":13D79
+         PICN            =   "Produtos_Cadastro.frx":13D95
          UMCOL           =   -1  'True
          SOFT            =   0   'False
          PICPOS          =   0
@@ -3460,7 +3497,7 @@ Begin VB.Form Produtos_Cadastro
          FCOLO           =   0
          MCOL            =   12632256
          MPTR            =   1
-         MICON           =   "Produtos_Cadastro.frx":1789D
+         MICON           =   "Produtos_Cadastro.frx":15B27
          UMCOL           =   -1  'True
          SOFT            =   0   'False
          PICPOS          =   0
@@ -3498,7 +3535,7 @@ Begin VB.Form Produtos_Cadastro
          FCOLO           =   0
          MCOL            =   12632256
          MPTR            =   1
-         MICON           =   "Produtos_Cadastro.frx":178B9
+         MICON           =   "Produtos_Cadastro.frx":15B43
          UMCOL           =   -1  'True
          SOFT            =   0   'False
          PICPOS          =   0
@@ -3536,7 +3573,7 @@ Begin VB.Form Produtos_Cadastro
          FCOLO           =   0
          MCOL            =   12632256
          MPTR            =   1
-         MICON           =   "Produtos_Cadastro.frx":178D5
+         MICON           =   "Produtos_Cadastro.frx":15B5F
          UMCOL           =   -1  'True
          SOFT            =   0   'False
          PICPOS          =   0
@@ -3574,7 +3611,7 @@ Begin VB.Form Produtos_Cadastro
          FCOLO           =   0
          MCOL            =   12632256
          MPTR            =   1
-         MICON           =   "Produtos_Cadastro.frx":178F1
+         MICON           =   "Produtos_Cadastro.frx":15B7B
          UMCOL           =   -1  'True
          SOFT            =   0   'False
          PICPOS          =   0
@@ -3680,7 +3717,7 @@ Begin VB.Form Produtos_Cadastro
                FCOLO           =   0
                MCOL            =   12632256
                MPTR            =   1
-               MICON           =   "Produtos_Cadastro.frx":1790D
+               MICON           =   "Produtos_Cadastro.frx":15B97
                UMCOL           =   -1  'True
                SOFT            =   0   'False
                PICPOS          =   0
@@ -3762,7 +3799,7 @@ Begin VB.Form Produtos_Cadastro
             FCOLO           =   0
             MCOL            =   12632256
             MPTR            =   1
-            MICON           =   "Produtos_Cadastro.frx":17929
+            MICON           =   "Produtos_Cadastro.frx":15BB3
             UMCOL           =   -1  'True
             SOFT            =   0   'False
             PICPOS          =   0
@@ -3800,7 +3837,7 @@ Begin VB.Form Produtos_Cadastro
             FCOLO           =   0
             MCOL            =   12632256
             MPTR            =   1
-            MICON           =   "Produtos_Cadastro.frx":17945
+            MICON           =   "Produtos_Cadastro.frx":15BCF
             UMCOL           =   -1  'True
             SOFT            =   0   'False
             PICPOS          =   0
@@ -4360,7 +4397,7 @@ End Sub
 
 Private Sub FormatarGrid_Historico(rTabela As ADODB.Recordset)
    Dim i As Integer, j As Integer
-   Dim X As Integer
+   Dim x As Integer
    
    With Grid_Quant
       .Clear
@@ -4383,8 +4420,8 @@ Private Sub FormatarGrid_Historico(rTabela As ADODB.Recordset)
       .TextMatrix(0, 6) = "COMPRA"
       
       'colocar os cabeçalho em negrito
-      For X = 0 To .Cols - 1
-         .Col = X
+      For x = 0 To .Cols - 1
+         .Col = x
          .Row = 0
          .CellFontBold = True
       Next
@@ -4581,7 +4618,7 @@ End If
 End Sub
 Private Sub FormatarGrid_Comp(rTabela As ADODB.Recordset)
 Dim i As Integer, j As Integer
-Dim X As Integer
+Dim x As Integer
 
 With Grid_Comp
    .Clear
@@ -4600,8 +4637,8 @@ With Grid_Comp
    .TextMatrix(0, 4) = "ANO"
    
    'colocar os cabeçalho em negrito
-   For X = 0 To .Cols - 1
-      .Col = X
+   For x = 0 To .Cols - 1
+      .Col = x
       .Row = 0
       .CellFontBold = True
    Next
@@ -4633,7 +4670,7 @@ With Grid_Comp
 End With
 End Sub
 Private Sub FormatarGrid_Quant(rTabela As ADODB.Recordset)
-Dim X As Integer
+Dim x As Integer
 
 With Grid_Quant
    .Clear
@@ -4666,8 +4703,8 @@ With Grid_Quant
    .TextMatrix(0, 9) = "QUANT"
 
    'colocar os cabeçalho em negrito
-   For X = 0 To .Cols - 1
-      .Col = X
+   For x = 0 To .Cols - 1
+      .Col = x
       .Row = 0
       .CellFontBold = True
    Next
@@ -4733,7 +4770,7 @@ End Sub
 
 Private Sub FormatarGrid_Precos(rTabela As ADODB.Recordset)
 Dim i As Integer, j As Integer
-Dim X As Integer
+Dim x As Integer
 
 With GridPrecos
    .Clear
@@ -4768,8 +4805,8 @@ With GridPrecos
    .TextMatrix(0, 12) = "VALOR AP"
    
    'colocar os cabeçalho em negrito
-   For X = 0 To .Cols - 1
-      .Col = X
+   For x = 0 To .Cols - 1
+      .Col = x
       .Row = 0
       .CellFontBold = True
    Next
@@ -4855,7 +4892,7 @@ Private Sub FormatarGrid_Produtos(rTabela As ADODB.Recordset)
 'Set cCfg = Nothing
 
 Dim i As Integer, j As Integer
-Dim X As Integer
+Dim x As Integer
 
  Dim VarTotalGrid As Currency
  VarTotalGrid = 0
@@ -4995,8 +5032,8 @@ Dim X As Integer
 
       
       'colocar os cabeçalho em negrito
-      For X = 0 To .Cols - 1
-         .Col = X
+      For x = 0 To .Cols - 1
+         .Col = x
          .Row = 0
          .CellFontBold = True
       Next
@@ -5907,10 +5944,6 @@ Private Function ValidarEANCaixa() As Boolean
     End If
     Set r = Nothing
 End Function
-
-Private Sub frmCriterios_DragDrop(Source As Control, X As Single, Y As Single)
-
-End Sub
 
 Private Sub txtEANCaixa_LostFocus()
     Dim s As String
@@ -7323,7 +7356,7 @@ End Sub
 
 Private Sub FormatarGrid_Referencia_Desc(rTabela As ADODB.Recordset)
 Dim i As Integer, j As Integer
-Dim X As Integer
+Dim x As Integer
 
 With Grid_Referencia_Desc
    .Clear
@@ -7338,8 +7371,8 @@ With Grid_Referencia_Desc
    .TextMatrix(0, 2) = "REFERÊNCIA"
    
    'colocar os cabeçalho em negrito
-   For X = 0 To .Cols - 1
-      .Col = X
+   For x = 0 To .Cols - 1
+      .Col = x
       .Row = 0
       .CellFontBold = True
    Next
@@ -7370,7 +7403,7 @@ End With
 End Sub
 Private Sub FormatarGrid_Referencia(rTabela As ADODB.Recordset)
 Dim i As Integer, j As Integer
-Dim X As Integer
+Dim x As Integer
 
 With Grid_Referencia
    .Clear
@@ -7385,8 +7418,8 @@ With Grid_Referencia
    .TextMatrix(0, 2) = "REFERÊNCIA"
    
    'colocar os cabeçalho em negrito
-   For X = 0 To .Cols - 1
-      .Col = X
+   For x = 0 To .Cols - 1
+      .Col = x
       .Row = 0
       .CellFontBold = True
    Next
