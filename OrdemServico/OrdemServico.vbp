@@ -20,6 +20,7 @@ Reference=*\G{115C6BC9-3536-4A28-B38B-7F01DA118C74}#4.1#0#..\OnlineCommerce\NFE\
 Module=General; ..\Compartilhado\Modulos\General.bas
 Module=NFe_DLL; ..\Compartilhado\Modulos\modNFe.bas
 Module=modExportarProdutos; ..\Compartilhado\Modulos\modExportarProdutos.bas
+Module=modImportarProdutos; ..\Compartilhado\Modulos\modImportarProdutos.bas
 Class=Database; ..\Compartilhado\Classes\Database.cls
 Class=cComboHelper; ..\Compartilhado\Classes\Combohel.cls
 Class=ConfigItem; ..\Compartilhado\Classes\ConfigItem.cls

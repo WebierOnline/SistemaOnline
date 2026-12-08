@@ -168,3 +168,16 @@ If Not optWhatsapp.Enabled Then optWhatsapp.Caption = "Enviar por WhatsApp (fora
 Me.Show vbModal
 Perguntar = Escolha
 End Function
+
+'Mesma tela para a importação (Importar do Produtos_Cadastro). Devolve 1 = atualizar lista, 2 = outro sistema, 0 = cancelou
+Public Function PerguntarImportacao() As Integer
+Escolha = 0
+Me.Caption = "Importar produtos"
+Frame1.Caption = " Importar planilha (.csv) "
+optSalvar.Caption = "Atualizar lista de produtos (tributos e cadastro)"
+optEmail.Caption = "Importar de outro sistema (produtos novos)"
+optWhatsapp.Visible = False
+optSalvar.Value = True
+Me.Show vbModal
+PerguntarImportacao = Escolha
+End Function

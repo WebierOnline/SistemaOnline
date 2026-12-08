@@ -7980,6 +7980,8 @@ End Sub
 
 
 Private Sub Form_Load()
+'Importar planilha de produtos: só o usuário 1 (programador)
+cmdImportar.Enabled = (vCodFunc = 1)
 SSTab1.Tab = 0
 SSTab2.Tab = 0
 LimparGrid_Produtos
@@ -9456,4 +9458,9 @@ End Sub
 Private Sub cmdExportar_Click()
 'Planilha com todos os produtos (último custo e preço de venda): salvar .csv, e-mail ou WhatsApp
 ExportarProdutos
+End Sub
+
+Private Sub cmdImportar_Click()
+'Atualizar a lista pela planilha (ex.: tributos corrigidos pelo contador) ou importar produtos de outro sistema
+ImportarProdutos
 End Sub
