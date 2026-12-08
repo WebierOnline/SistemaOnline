@@ -31,8 +31,8 @@ Select Case nEscolha
       If sDestino = "" Then Exit Sub
       sPasta = Environ$("TEMP")
    Case 3   'WhatsApp
-      If ZapOnlineForaDoPlano() Then
-         MsgBox "O envio pelo WhatsApp não faz parte do seu plano.", vbInformation, "Exportar produtos"
+      If Not LicTemWhatsApp() Then   'recurso WHATSAPP marcado no painel de licenças
+         MsgBox LicMsgForaDoPlano("O envio pelo WhatsApp"), vbInformation, LIC_TITULO_RECURSO
          Exit Sub
       End If
       sDestino = ExpPedirCelular()

@@ -162,6 +162,9 @@ End Sub
 Public Function Perguntar() As Integer
 Escolha = 0
 optSalvar.Value = True
+'WhatsApp só para quem tem o recurso WHATSAPP no plano (painel de licenças)
+optWhatsapp.Enabled = LicTemWhatsApp()
+If Not optWhatsapp.Enabled Then optWhatsapp.Caption = "Enviar por WhatsApp (fora do plano)"
 Me.Show vbModal
 Perguntar = Escolha
 End Function
