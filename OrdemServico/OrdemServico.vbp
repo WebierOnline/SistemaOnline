@@ -21,6 +21,7 @@ Module=General; ..\Compartilhado\Modulos\General.bas
 Module=NFe_DLL; ..\Compartilhado\Modulos\modNFe.bas
 Module=modExportarProdutos; ..\Compartilhado\Modulos\modExportarProdutos.bas
 Module=modImportarProdutos; ..\Compartilhado\Modulos\modImportarProdutos.bas
+Module=modPlanilhaClientes; ..\Compartilhado\Modulos\modPlanilhaClientes.bas
 Module=modSimplesNacional; ..\Compartilhado\Modulos\modSimplesNacional.bas
 Class=Database; ..\Compartilhado\Classes\Database.cls
 Class=cComboHelper; ..\Compartilhado\Classes\Combohel.cls

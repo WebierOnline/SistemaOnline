@@ -3432,6 +3432,8 @@ Err.Clear
 End Sub
 
 Private Sub Form_Load()
+'Importar planilha de clientes: só o usuário 1 (programador)
+cmdImportar.Enabled = (vCodFunc = 1)
 SSTab1.Tab = 0
 chkNaoCobrarZap.Visible = TemNaoCobrar() And LicTemWhatsApp()
 chkNaoPromoZap.Visible = TemNaoPromo() And LicTemWhatsApp()
@@ -3854,4 +3856,14 @@ End Sub
 
 Private Sub txtReferencia_KeyPress(KeyAscii As Integer)
    KeyAscii = Asc(UCase(Chr(KeyAscii)))
+End Sub
+
+Private Sub cmdExportar_Click()
+'Planilha de clientes (identificação, endereço e contato): salvar .csv, e-mail ou WhatsApp
+ExportarClientes
+End Sub
+
+Private Sub cmdImportar_Click()
+'Atualizar a lista pela planilha ou importar clientes de outro sistema (só usuário 1)
+ImportarClientes
 End Sub

@@ -170,8 +170,10 @@ End If
 End Sub
 
 'Mostra a tela e devolve a escolha (0 = cancelou)
-Public Function Perguntar() As Integer
+Public Function Perguntar(Optional ByVal sQuadro As String = "", Optional ByVal sTitulo As String = "") As Integer
 Escolha = 0
+If sQuadro <> "" Then Frame1.Caption = sQuadro      'ex.: planilha de clientes
+If sTitulo <> "" Then Me.Caption = sTitulo
 optSalvar.Value = True
 'WhatsApp só para quem tem o recurso WHATSAPP no plano (painel de licenças)
 optWhatsapp.Enabled = LicTemWhatsApp()
@@ -181,12 +183,16 @@ Perguntar = Escolha
 End Function
 
 'Mesma tela para a importação (Importar do Produtos_Cadastro). Devolve 1 = atualizar lista, 2 = outro sistema, 0 = cancelou
-Public Function PerguntarImportacao() As Integer
+Public Function PerguntarImportacao(Optional ByVal sNome As String = "produtos") As Integer
 Escolha = 0
-Me.Caption = "Importar produtos"
+Me.Caption = "Importar " & sNome
 Frame1.Caption = " Importar planilha (.csv) "
-optSalvar.Caption = "Atualizar lista de produtos (tributos e cadastro)"
-optEmail.Caption = "Importar de outro sistema (produtos novos)"
+If sNome = "produtos" Then
+   optSalvar.Caption = "Atualizar lista de produtos (tributos e cadastro)"
+Else
+   optSalvar.Caption = "Atualizar lista de " & sNome & " (pelo código)"
+End If
+optEmail.Caption = "Importar de outro sistema (" & sNome & " novos)"
 optWhatsapp.Visible = False
 optSalvar.Value = True
 Me.Show vbModal
