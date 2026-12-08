@@ -1468,11 +1468,14 @@ Dim vCriterioCompra As String
 Dim vCriterioTermino As String
 Dim vCriterioExecucao As String
 Dim vCriterioServicos As String
+Dim vCriterioPagamentoHaver As String
 
 'Sempre MENSAL (cboCriterioSec removido -- todas as consultas sao mensais)
 If cboMes.Text = "" Or cboAno.Text = "" Then Limpar_Grid: Exit Sub
 
 vCriterioPagamento = " AND (Month(parcelas.PAGAMENTO) = " & cboMes.ListIndex + 1 & ") And (Year(parcelas.PAGAMENTO) = " & cboAno & ")"
+'Haver = pagamento parcial de parcela: entra na comissao de RECEBIDOS no mes em que foi recebido (parcelas_haver.HAVER)
+vCriterioPagamentoHaver = " AND (Month(parcelas_haver.HAVER) = " & cboMes.ListIndex + 1 & ") And (Year(parcelas_haver.HAVER) = " & cboAno & ")"
 vCriterioCompra = " AND (Month(pedidos.DATA_COMPRA) = " & cboMes.ListIndex + 1 & ") And (Year(pedidos.DATA_COMPRA) = " & cboAno & ")"
 vCriterioTermino = " AND (Month(OS.DATA_TERMINO) = " & cboMes.ListIndex + 1 & ") And (Year(OS.DATA_TERMINO) = " & cboAno & ")"
 vCriterioExecucao = " AND (Month(sv.data) = " & cboMes.ListIndex + 1 & ") And (Year(sv.data) = " & cboAno & ")"
@@ -1506,6 +1509,17 @@ sSQLVenda = "SELECT parcelas.COD_PEDIDO as var_codped, NULL AS var_CodOS, 'PDV' 
     "FROM parcelas INNER JOIN pedidos ON parcelas.COD_PEDIDO = pedidos.COD_PEDIDO INNER JOIN cliente ON pedidos.COD_CLIENTE = cliente.CODIGO " & _
     "WHERE (pedidos.TIPO_PEDIDO = 'VENDA') AND (pedidos.cancelado = 0) AND (pedidos.COD_FUNCIONARIO = " & txtCodFunc.Text & ") " & TipoPgto & " " & vPago & " " & " " & vTipoCriterio & " "
 
+'HAVERES (pagamentos parciais de parcela, tabela parcelas_haver) - so no modo RECEBIDOS; mesmas 13 colunas dos SELECTs acima
+Dim sSQLOficinaHaver As String
+Dim sSQLVendaHaver As String
+sSQLOficinaHaver = "SELECT OS.COD_PEDIDO AS var_codped, OS.COD_OS AS var_CodOS, 'OS' AS var_Origem, 'HAVER' AS TIPO_PAGAMENTO, pedidos.DATA_COMPRA, parcelas.NUMERO, parcelas_haver.VALOR_HAVER AS VALOR_FINAL, parcelas_haver.FORMA_PGTO as var_FormaPgto, 'Pago' AS var_StatusPgto, pedidos.COD_FUNCIONARIO, cliente.Nome, OS.COD_CLIENTE, parcelas_haver.HAVER AS PAGAMENTO " & _
+    "FROM OS INNER JOIN pedidos ON OS.COD_PEDIDO = pedidos.COD_PEDIDO INNER JOIN parcelas ON parcelas.COD_PEDIDO = pedidos.COD_PEDIDO INNER JOIN parcelas_haver ON parcelas_haver.COD_PARCELA = parcelas.CODIGO LEFT JOIN cliente ON OS.COD_CLIENTE = cliente.CODIGO " & _
+    "WHERE (pedidos.TIPO_PEDIDO = 'OFICINA') AND (pedidos.cancelado = 0) AND (pedidos.COD_FUNCIONARIO = " & txtCodFunc.Text & ") " & TipoPgto & " AND (OS.STATUS_OS = 1) " & vCriterioPagamentoHaver & " "
+
+sSQLVendaHaver = "SELECT parcelas.COD_PEDIDO as var_codped, NULL AS var_CodOS, 'PDV' AS var_Origem, 'HAVER' AS TIPO_PAGAMENTO, pedidos.DATA_COMPRA, parcelas.NUMERO, parcelas_haver.VALOR_HAVER AS VALOR_FINAL, parcelas_haver.FORMA_PGTO as var_FormaPgto, 'Pago' AS var_StatusPgto, pedidos.COD_FUNCIONARIO, cliente.Nome, pedidos.COD_CLIENTE, parcelas_haver.HAVER AS PAGAMENTO " & _
+    "FROM parcelas_haver INNER JOIN parcelas ON parcelas_haver.COD_PARCELA = parcelas.CODIGO INNER JOIN pedidos ON parcelas.COD_PEDIDO = pedidos.COD_PEDIDO INNER JOIN cliente ON pedidos.COD_CLIENTE = cliente.CODIGO " & _
+    "WHERE (pedidos.TIPO_PEDIDO = 'VENDA') AND (pedidos.cancelado = 0) AND (pedidos.COD_FUNCIONARIO = " & txtCodFunc.Text & ") " & TipoPgto & " " & vCriterioPagamentoHaver & " "
+
 'SERVIÇOS: sempre trata como OFICINA, atribuindo por sv.cod_mecanico (quem executou o servico), ignorando cboTipo
 Dim sSQLServicos As String
 sSQLServicos = "SELECT OS.COD_PEDIDO AS var_codped, OS.COD_OS AS var_CodOS, 'OS' AS var_Origem, pedidos.TIPO_PAGAMENTO, OS.DATA_TERMINO AS DATA_COMPRA, '' AS NUMERO, sv.TOTAL AS VALOR_FINAL, '' AS var_FormaPgto, 'Feito' AS var_StatusPgto, sv.cod_mecanico AS COD_FUNCIONARIO, cliente.Nome, OS.COD_CLIENTE, sv.data AS PAGAMENTO " & _
@@ -1523,6 +1537,18 @@ Else
     sSQL = sSQLOficina & " UNION ALL " & sSQLVenda
 End If
 If Not TemTabelasOS() Then sSQL = sSQLVenda   'cliente sem modulo OS: so ha vendas de balcao
+If cboFormaPgto.Text = "RECEBIDOS" Then
+    'haveres recebidos no mes entram no grid junto com as parcelas pagas
+    If Not TemTabelasOS() Then
+        sSQL = sSQL & " UNION ALL " & sSQLVendaHaver
+    ElseIf cboTipo.Text = "OFICINA" Then
+        sSQL = sSQL & " UNION ALL " & sSQLOficinaHaver
+    ElseIf cboTipo.Text = "VENDA" Then
+        sSQL = sSQL & " UNION ALL " & sSQLVendaHaver
+    Else
+        sSQL = sSQL & " UNION ALL " & sSQLOficinaHaver & " UNION ALL " & sSQLVendaHaver
+    End If
+End If
 Set r = dbData.OpenRecordset(sSQL, totalRegistros)
 printSQL = sSQL '" & TipoPgto & "
 '(pedidos.TIPO_PAGAMENTO = 'À Vista')
@@ -1617,6 +1643,12 @@ If Not r.EOF Then
 Else
     vValorTotalRecebido = FormatNumber(0, 2)
 End If
+'HAVERES recebidos no mes (pagamento parcial de parcela a prazo) somam no total recebido
+sSQL = "SELECT SUM(parcelas_haver.VALOR_HAVER) AS varTotalHaver " & _
+        "FROM parcelas_haver INNER JOIN parcelas ON parcelas_haver.COD_PARCELA = parcelas.CODIGO INNER JOIN pedidos ON parcelas.COD_PEDIDO = pedidos.COD_PEDIDO INNER JOIN cliente ON pedidos.COD_CLIENTE = cliente.CODIGO " & _
+        "WHERE (pedidos.TIPO_PEDIDO IN ('VENDA', 'OFICINA')) AND (pedidos.cancelado = 0) AND (pedidos.COD_FUNCIONARIO = " & txtCodFunc.Text & ") AND (pedidos.TIPO_PAGAMENTO = 'À Prazo') " & vCriterioPagamentoHaver & ""
+Set r = dbData.OpenRecordset(sSQL, totalRegistros)
+If Not r.EOF Then vValorTotalRecebido = vValorTotalRecebido + CCur(ValidateNull(r("varTotalHaver")))
 vRelValorRecebido = vValorTotalRecebido
 
 'CONSULTAS COMISSÕES
@@ -1659,13 +1691,27 @@ Else
     Set r = dbData.OpenRecordset(sSQL, totalRegistros)
 
     'Debug.Print sSQL
+    Dim vComRecebidoTot As Currency
+    Dim vQtdRecebidoTot As Long
+    vComRecebidoTot = 0
+    vQtdRecebidoTot = 0
     If Not r.EOF Then
-        lblComRecebidoQtde.Caption = Format(r("var_ContParcelas"), "000")
-        lblComRecebido.Caption = FormatNumber(r("var_ComRecebido"), 2)
-    Else
-        lblComRecebidoQtde.Caption = Format(0, "000")
-        lblComRecebido.Caption = FormatNumber(0, 2)
+        vComRecebidoTot = CCur(ValidateNull(r("var_ComRecebido")))
+        vQtdRecebidoTot = CLng(ValidateNull(r("var_ContParcelas")))
     End If
+
+    'HAVERES recebidos no mes: mesma % de comissao, cada haver conta como 1 recebimento
+    sSQL = "SELECT ISNULL(SUM(parcelas_haver.VALOR_HAVER * " & Replace(CDbl(vComissaoRecebido), ",", ".") & " / 100), 0) AS var_ComHaver, COUNT(parcelas_haver.CODIGO) AS var_ContHaver " & _
+            "FROM parcelas_haver INNER JOIN parcelas ON parcelas_haver.COD_PARCELA = parcelas.CODIGO INNER JOIN pedidos ON parcelas.COD_PEDIDO = pedidos.COD_PEDIDO INNER JOIN cliente ON pedidos.COD_CLIENTE = cliente.CODIGO " & _
+            "WHERE (pedidos.TIPO_PEDIDO IN ('VENDA', 'OFICINA')) AND (pedidos.cancelado = 0) AND (pedidos.COD_FUNCIONARIO = " & txtCodFunc.Text & ") AND (pedidos.TIPO_PAGAMENTO = 'À Prazo') " & vCriterioPagamentoHaver & ""
+    Set r = dbData.OpenRecordset(sSQL, totalRegistros)
+    If Not r.EOF Then
+        vComRecebidoTot = vComRecebidoTot + CCur(ValidateNull(r("var_ComHaver")))
+        vQtdRecebidoTot = vQtdRecebidoTot + CLng(ValidateNull(r("var_ContHaver")))
+    End If
+
+    lblComRecebidoQtde.Caption = Format(vQtdRecebidoTot, "000")
+    lblComRecebido.Caption = FormatNumber(vComRecebidoTot, 2)
 
     If lblComRecebido.Caption = "0,00" Then
         lblComRecebidoQtde.Caption = Format(0, "000")
