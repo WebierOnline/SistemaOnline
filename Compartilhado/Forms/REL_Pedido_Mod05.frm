@@ -80,8 +80,8 @@ Begin VB.Form REL_Pedido_Mod05
          Left            =   4620
          TabIndex        =   71
          Top             =   1140
-         Width           =   1815
-         _ExtentX        =   3201
+         Width           =   2055
+         _ExtentX        =   3625
          _ExtentY        =   450
          Caption         =   "FINANCEIRO"
          Alignment       =   2
@@ -99,7 +99,7 @@ Begin VB.Form REL_Pedido_Mod05
       End
       Begin ReportX.ReportField frNome 
          Height          =   6600
-         Left            =   9360
+         Left            =   9600
          TabIndex        =   54
          Top             =   120
          Width           =   315
@@ -123,7 +123,7 @@ Begin VB.Form REL_Pedido_Mod05
       End
       Begin ReportX.ReportField txtVendedor 
          Height          =   240
-         Left            =   7080
+         Left            =   7320
          TabIndex        =   53
          Top             =   1920
          Width           =   1470
@@ -144,7 +144,7 @@ Begin VB.Form REL_Pedido_Mod05
       End
       Begin ReportX.ReportField txtNumero 
          Height          =   285
-         Left            =   6540
+         Left            =   6780
          TabIndex        =   4
          Top             =   1380
          Width           =   2010
@@ -167,7 +167,7 @@ Begin VB.Form REL_Pedido_Mod05
       End
       Begin ReportX.ReportField txtData 
          Height          =   240
-         Left            =   7020
+         Left            =   7260
          TabIndex        =   51
          Top             =   1680
          Width           =   1530
@@ -189,7 +189,7 @@ Begin VB.Form REL_Pedido_Mod05
       End
       Begin ReportX.ReportField txtVenda 
          Height          =   300
-         Left            =   6540
+         Left            =   6780
          TabIndex        =   52
          Top             =   2160
          Width           =   2010
@@ -236,8 +236,8 @@ Begin VB.Form REL_Pedido_Mod05
          Left            =   7440
          TabIndex        =   48
          Top             =   6960
-         Width           =   1095
-         _ExtentX        =   1931
+         Width           =   1335
+         _ExtentX        =   2355
          _ExtentY        =   476
          Caption         =   ""
          Alignment       =   1
@@ -280,8 +280,8 @@ Begin VB.Form REL_Pedido_Mod05
          Left            =   7440
          TabIndex        =   50
          Top             =   7260
-         Width           =   1095
-         _ExtentX        =   1931
+         Width           =   1335
+         _ExtentX        =   2355
          _ExtentY        =   476
          Caption         =   ""
          Alignment       =   1
@@ -1300,8 +1300,8 @@ Begin VB.Form REL_Pedido_Mod05
          Left            =   2880
          TabIndex        =   55
          Top             =   420
-         Width           =   5625
-         _ExtentX        =   9922
+         Width           =   5865
+         _ExtentX        =   10345
          _ExtentY        =   476
          Caption         =   ""
          Alignment       =   2
@@ -1321,8 +1321,8 @@ Begin VB.Form REL_Pedido_Mod05
          Left            =   2880
          TabIndex        =   56
          Top             =   60
-         Width           =   5640
-         _ExtentX        =   9948
+         Width           =   5820
+         _ExtentX        =   10266
          _ExtentY        =   688
          Caption         =   ""
          Alignment       =   2
@@ -1343,8 +1343,8 @@ Begin VB.Form REL_Pedido_Mod05
          Left            =   2880
          TabIndex        =   57
          Top             =   630
-         Width           =   5625
-         _ExtentX        =   9922
+         Width           =   5865
+         _ExtentX        =   10345
          _ExtentY        =   476
          Caption         =   ""
          Alignment       =   2
@@ -1364,8 +1364,8 @@ Begin VB.Form REL_Pedido_Mod05
          Left            =   2640
          TabIndex        =   58
          Top             =   840
-         Width           =   5925
-         _ExtentX        =   10451
+         Width           =   6105
+         _ExtentX        =   10769
          _ExtentY        =   476
          Caption         =   ""
          Alignment       =   2
@@ -1622,7 +1622,7 @@ Begin VB.Form REL_Pedido_Mod05
       End
       Begin ReportX.ReportField ReportField6 
          Height          =   255
-         Left            =   6540
+         Left            =   6780
          TabIndex        =   72
          Top             =   1140
          Width           =   1995
@@ -1668,8 +1668,8 @@ Begin VB.Form REL_Pedido_Mod05
          Left            =   7440
          TabIndex        =   74
          Top             =   7560
-         Width           =   1095
-         _ExtentX        =   1931
+         Width           =   1335
+         _ExtentX        =   2355
          _ExtentY        =   476
          Caption         =   ""
          Alignment       =   1
@@ -2029,7 +2029,7 @@ Begin VB.Form REL_Pedido_Mod05
       End
       Begin ReportX.ReportField rfValorNum 
          Height          =   1500
-         Left            =   8820
+         Left            =   9060
          TabIndex        =   90
          Top             =   240
          Width           =   435
@@ -2054,7 +2054,7 @@ Begin VB.Form REL_Pedido_Mod05
       End
       Begin ReportX.ReportField ReportField8 
          Height          =   3960
-         Left            =   8760
+         Left            =   9000
          TabIndex        =   91
          Top             =   2880
          Width           =   435
@@ -2077,7 +2077,7 @@ Begin VB.Form REL_Pedido_Mod05
       End
       Begin ReportX.ReportField ReportField10 
          Height          =   2100
-         Left            =   11220
+         Left            =   11460
          TabIndex        =   92
          Top             =   3060
          Width           =   255
@@ -2101,7 +2101,7 @@ Begin VB.Form REL_Pedido_Mod05
       End
       Begin ReportX.ReportField ReportField12 
          Height          =   390
-         Left            =   9360
+         Left            =   9600
          TabIndex        =   93
          Top             =   6720
          Width           =   315
@@ -2124,7 +2124,7 @@ Begin VB.Form REL_Pedido_Mod05
       End
       Begin ReportX.ReportField ReportField14 
          Height          =   405
-         Left            =   8820
+         Left            =   9060
          TabIndex        =   94
          Top             =   1800
          Width           =   435
@@ -2147,7 +2147,7 @@ Begin VB.Form REL_Pedido_Mod05
       End
       Begin ReportX.ReportField ReportField17 
          Height          =   6915
-         Left            =   9660
+         Left            =   9900
          TabIndex        =   95
          Top             =   180
          Width           =   375
@@ -2171,7 +2171,7 @@ Begin VB.Form REL_Pedido_Mod05
       End
       Begin ReportX.ReportField frValorEst 
          Height          =   6765
-         Left            =   10020
+         Left            =   10260
          TabIndex        =   96
          Top             =   300
          Width           =   315
@@ -2195,7 +2195,7 @@ Begin VB.Form REL_Pedido_Mod05
       End
       Begin ReportX.ReportField ReportField19 
          Height          =   3210
-         Left            =   10320
+         Left            =   10560
          TabIndex        =   97
          Top             =   3840
          Width           =   375
@@ -2219,7 +2219,7 @@ Begin VB.Form REL_Pedido_Mod05
       End
       Begin ReportX.ReportField rfData 
          Height          =   3435
-         Left            =   10560
+         Left            =   10800
          TabIndex        =   98
          Top             =   300
          Width           =   435
@@ -2541,8 +2541,8 @@ Begin VB.Form REL_Pedido_Mod05
          Left            =   4620
          TabIndex        =   119
          Top             =   1380
-         Width           =   1815
-         _ExtentX        =   3201
+         Width           =   2055
+         _ExtentX        =   3625
          _ExtentY        =   344
          Caption         =   "....ENTRADA:...."
          Alignment       =   2
@@ -2585,8 +2585,8 @@ Begin VB.Form REL_Pedido_Mod05
          Left            =   4620
          TabIndex        =   121
          Top             =   1785
-         Width           =   1815
-         _ExtentX        =   3201
+         Width           =   2055
+         _ExtentX        =   3625
          _ExtentY        =   344
          Caption         =   "....PARCELAS:...."
          Alignment       =   2
@@ -2644,7 +2644,7 @@ Begin VB.Form REL_Pedido_Mod05
       End
       Begin ReportX.ReportField ReportField15 
          Height          =   240
-         Left            =   6540
+         Left            =   6780
          TabIndex        =   124
          Top             =   1680
          Width           =   450
@@ -2666,7 +2666,7 @@ Begin VB.Form REL_Pedido_Mod05
       End
       Begin ReportX.ReportField ReportField20 
          Height          =   240
-         Left            =   6540
+         Left            =   6780
          TabIndex        =   125
          Top             =   1920
          Width           =   570
@@ -2688,11 +2688,11 @@ Begin VB.Form REL_Pedido_Mod05
       End
       Begin ReportX.ReportField rfValorEnt 
          Height          =   195
-         Left            =   5820
+         Left            =   5880
          TabIndex        =   127
          Top             =   1560
-         Width           =   615
-         _ExtentX        =   1085
+         Width           =   795
+         _ExtentX        =   1402
          _ExtentY        =   344
          Caption         =   ""
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
@@ -2711,8 +2711,8 @@ Begin VB.Form REL_Pedido_Mod05
          Left            =   4620
          TabIndex        =   128
          Top             =   1965
-         Width           =   1815
-         _ExtentX        =   3201
+         Width           =   2055
+         _ExtentX        =   3625
          _ExtentY        =   344
          Caption         =   ""
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
@@ -2728,7 +2728,7 @@ Begin VB.Form REL_Pedido_Mod05
       End
       Begin ReportX.ReportField rfDataPrim 
          Height          =   195
-         Left            =   5340
+         Left            =   5380
          TabIndex        =   129
          Top             =   2145
          Width           =   615
@@ -2749,7 +2749,7 @@ Begin VB.Form REL_Pedido_Mod05
       End
       Begin ReportX.ReportField rfDataUlt 
          Height          =   195
-         Left            =   5340
+         Left            =   5380
          TabIndex        =   130
          Top             =   2325
          Width           =   615
@@ -2770,11 +2770,11 @@ Begin VB.Form REL_Pedido_Mod05
       End
       Begin ReportX.ReportField rfValorPrim 
          Height          =   195
-         Left            =   5940
+         Left            =   6000
          TabIndex        =   131
          Top             =   2145
-         Width           =   495
-         _ExtentX        =   873
+         Width           =   675
+         _ExtentX        =   1191
          _ExtentY        =   344
          Caption         =   ""
          Alignment       =   1
@@ -2791,11 +2791,11 @@ Begin VB.Form REL_Pedido_Mod05
       End
       Begin ReportX.ReportField rfValorUlt 
          Height          =   195
-         Left            =   5940
+         Left            =   6000
          TabIndex        =   132
          Top             =   2325
-         Width           =   495
-         _ExtentX        =   873
+         Width           =   675
+         _ExtentX        =   1191
          _ExtentY        =   344
          Caption         =   ""
          Alignment       =   1
@@ -2812,9 +2812,10 @@ Begin VB.Form REL_Pedido_Mod05
       End
       Begin ReportX.ReportField rfNumPrim 
          Height          =   195
-         Left            =   5040
+         Left            =   5030
          TabIndex        =   133
          Top             =   2145
+         Visible         =   0   'False
          Width           =   315
          _ExtentX        =   556
          _ExtentY        =   344
@@ -2833,9 +2834,10 @@ Begin VB.Form REL_Pedido_Mod05
       End
       Begin ReportX.ReportField rfNumUlt 
          Height          =   195
-         Left            =   5040
+         Left            =   5030
          TabIndex        =   134
          Top             =   2325
+         Visible         =   0   'False
          Width           =   315
          _ExtentX        =   556
          _ExtentY        =   344
@@ -3269,9 +3271,9 @@ Begin VB.Form REL_Pedido_Mod05
          Height          =   300
          Left            =   7665
          TabIndex        =   153
-         Top             =   2530
-         Width           =   855
-         _ExtentX        =   1508
+         Top             =   2535
+         Width           =   1095
+         _ExtentX        =   1931
          _ExtentY        =   529
          Caption         =   "TOTAL"
          Alignment       =   2
@@ -3293,8 +3295,8 @@ Begin VB.Form REL_Pedido_Mod05
          Left            =   7665
          TabIndex        =   154
          Top             =   2880
-         Width           =   855
-         _ExtentX        =   1508
+         Width           =   1095
+         _ExtentX        =   1931
          _ExtentY        =   397
          Caption         =   ""
          Alignment       =   1
@@ -3316,8 +3318,8 @@ Begin VB.Form REL_Pedido_Mod05
          Left            =   7665
          TabIndex        =   155
          Top             =   3105
-         Width           =   855
-         _ExtentX        =   1508
+         Width           =   1095
+         _ExtentX        =   1931
          _ExtentY        =   397
          Caption         =   ""
          Alignment       =   1
@@ -3339,8 +3341,8 @@ Begin VB.Form REL_Pedido_Mod05
          Left            =   7665
          TabIndex        =   156
          Top             =   3330
-         Width           =   855
-         _ExtentX        =   1508
+         Width           =   1095
+         _ExtentX        =   1931
          _ExtentY        =   397
          Caption         =   ""
          Alignment       =   1
@@ -3362,8 +3364,8 @@ Begin VB.Form REL_Pedido_Mod05
          Left            =   7665
          TabIndex        =   157
          Top             =   3555
-         Width           =   855
-         _ExtentX        =   1508
+         Width           =   1095
+         _ExtentX        =   1931
          _ExtentY        =   397
          Caption         =   ""
          Alignment       =   1
@@ -3385,8 +3387,8 @@ Begin VB.Form REL_Pedido_Mod05
          Left            =   7665
          TabIndex        =   158
          Top             =   3780
-         Width           =   855
-         _ExtentX        =   1508
+         Width           =   1095
+         _ExtentX        =   1931
          _ExtentY        =   397
          Caption         =   ""
          Alignment       =   1
@@ -3408,8 +3410,8 @@ Begin VB.Form REL_Pedido_Mod05
          Left            =   7665
          TabIndex        =   159
          Top             =   4005
-         Width           =   855
-         _ExtentX        =   1508
+         Width           =   1095
+         _ExtentX        =   1931
          _ExtentY        =   397
          Caption         =   ""
          Alignment       =   1
@@ -3431,8 +3433,8 @@ Begin VB.Form REL_Pedido_Mod05
          Left            =   7665
          TabIndex        =   160
          Top             =   4230
-         Width           =   855
-         _ExtentX        =   1508
+         Width           =   1095
+         _ExtentX        =   1931
          _ExtentY        =   397
          Caption         =   ""
          Alignment       =   1
@@ -3454,8 +3456,8 @@ Begin VB.Form REL_Pedido_Mod05
          Left            =   7665
          TabIndex        =   161
          Top             =   4455
-         Width           =   855
-         _ExtentX        =   1508
+         Width           =   1095
+         _ExtentX        =   1931
          _ExtentY        =   397
          Caption         =   ""
          Alignment       =   1
@@ -3477,8 +3479,8 @@ Begin VB.Form REL_Pedido_Mod05
          Left            =   7665
          TabIndex        =   162
          Top             =   4680
-         Width           =   855
-         _ExtentX        =   1508
+         Width           =   1095
+         _ExtentX        =   1931
          _ExtentY        =   397
          Caption         =   ""
          Alignment       =   1
@@ -3500,8 +3502,8 @@ Begin VB.Form REL_Pedido_Mod05
          Left            =   7665
          TabIndex        =   163
          Top             =   4905
-         Width           =   855
-         _ExtentX        =   1508
+         Width           =   1095
+         _ExtentX        =   1931
          _ExtentY        =   397
          Caption         =   ""
          Alignment       =   1
@@ -3523,8 +3525,8 @@ Begin VB.Form REL_Pedido_Mod05
          Left            =   7665
          TabIndex        =   164
          Top             =   5130
-         Width           =   855
-         _ExtentX        =   1508
+         Width           =   1095
+         _ExtentX        =   1931
          _ExtentY        =   397
          Caption         =   ""
          Alignment       =   1
@@ -3546,8 +3548,8 @@ Begin VB.Form REL_Pedido_Mod05
          Left            =   7665
          TabIndex        =   165
          Top             =   5350
-         Width           =   855
-         _ExtentX        =   1508
+         Width           =   1095
+         _ExtentX        =   1931
          _ExtentY        =   397
          Caption         =   ""
          Alignment       =   1
@@ -3569,8 +3571,8 @@ Begin VB.Form REL_Pedido_Mod05
          Left            =   7665
          TabIndex        =   166
          Top             =   5580
-         Width           =   855
-         _ExtentX        =   1508
+         Width           =   1095
+         _ExtentX        =   1931
          _ExtentY        =   397
          Caption         =   ""
          Alignment       =   1
@@ -3592,8 +3594,8 @@ Begin VB.Form REL_Pedido_Mod05
          Left            =   7665
          TabIndex        =   167
          Top             =   5800
-         Width           =   855
-         _ExtentX        =   1508
+         Width           =   1095
+         _ExtentX        =   1931
          _ExtentY        =   397
          Caption         =   ""
          Alignment       =   1
@@ -3615,8 +3617,8 @@ Begin VB.Form REL_Pedido_Mod05
          Left            =   7665
          TabIndex        =   168
          Top             =   6030
-         Width           =   855
-         _ExtentX        =   1508
+         Width           =   1095
+         _ExtentX        =   1931
          _ExtentY        =   397
          Caption         =   ""
          Alignment       =   1
@@ -3638,8 +3640,8 @@ Begin VB.Form REL_Pedido_Mod05
          Left            =   7665
          TabIndex        =   169
          Top             =   6255
-         Width           =   855
-         _ExtentX        =   1508
+         Width           =   1095
+         _ExtentX        =   1931
          _ExtentY        =   397
          Caption         =   ""
          Alignment       =   1
@@ -3661,8 +3663,8 @@ Begin VB.Form REL_Pedido_Mod05
          Left            =   7665
          TabIndex        =   170
          Top             =   6480
-         Width           =   855
-         _ExtentX        =   1508
+         Width           =   1095
+         _ExtentX        =   1931
          _ExtentY        =   397
          Caption         =   ""
          Alignment       =   1
@@ -3813,21 +3815,21 @@ Begin VB.Form REL_Pedido_Mod05
       End
       Begin VB.Image Image1 
          Height          =   630
-         Left            =   8760
+         Left            =   9000
          Stretch         =   -1  'True
          Top             =   7200
          Width           =   2655
       End
       Begin VB.Line Line6 
-         X1              =   11220
-         X2              =   11220
+         X1              =   11460
+         X2              =   11460
          Y1              =   2220
          Y2              =   5760
       End
       Begin VB.Shape Shape7 
          BorderWidth     =   2
          Height          =   7875
-         Left            =   8640
+         Left            =   8880
          Shape           =   4  'Rounded Rectangle
          Top             =   60
          Width           =   2835
@@ -3858,28 +3860,28 @@ Begin VB.Form REL_Pedido_Mod05
       End
       Begin VB.Line Line1 
          X1              =   120
-         X2              =   8580
-         Y1              =   2830
-         Y2              =   2830
+         X2              =   8820
+         Y1              =   2835
+         Y2              =   2835
       End
       Begin VB.Shape Shape6 
          BorderWidth     =   2
          Height          =   1095
          Left            =   6480
          Top             =   6840
-         Width           =   2115
+         Width           =   2355
       End
       Begin VB.Shape Shape5 
          BorderWidth     =   2
          Height          =   4335
          Left            =   120
          Top             =   2520
-         Width           =   8475
+         Width           =   8715
       End
       Begin VB.Shape Shape4 
          BorderWidth     =   2
          Height          =   1395
-         Left            =   6480
+         Left            =   6720
          Top             =   1140
          Width           =   2115
       End
@@ -3888,7 +3890,7 @@ Begin VB.Form REL_Pedido_Mod05
          Height          =   1395
          Left            =   4560
          Top             =   1140
-         Width           =   1935
+         Width           =   2175
       End
       Begin VB.Shape Shape2 
          BorderWidth     =   2
@@ -3902,7 +3904,7 @@ Begin VB.Form REL_Pedido_Mod05
          Height          =   1095
          Left            =   120
          Top             =   60
-         Width           =   8475
+         Width           =   8715
       End
       Begin VB.Image imgLogo 
          Height          =   1035
@@ -3954,7 +3956,7 @@ Dim rFu As ADODB.Recordset
 
 'arquivo .ini
 Public cCfg As ConfigItem
-Public oIni As Ini
+Public oIni As ini
 
 Dim sSQL As String
 Dim r As ADODB.Recordset
@@ -3965,8 +3967,8 @@ Dim Cont As Long
 Dim wValorFormatado As String
 
 'abrindo arquivo .ini
-Set oIni = New Ini
-oIni.Arquivo = appPathApp & "config.ini"
+Set oIni = New ini
+oIni.arquivo = appPathApp & "config.ini"
 
 'nome da maquina
 If varImpPDF = True Then

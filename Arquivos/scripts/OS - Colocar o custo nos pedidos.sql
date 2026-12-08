@@ -23,7 +23,7 @@ SET @n = 1
 WHILE @n > 0
 BEGIN
     UPDATE TOP (20000) PI
-    SET PI.Custo = CONVERT(decimal(12,2), PP.v)
+    SET PI.Custo = CONVERT(decimal(12,2), CASE WHEN PP.v >= 0 AND PP.v < 1000000 THEN PP.v ELSE 0 END)
     FROM pedidos_itens PI
     CROSS APPLY (
         SELECT TOP 1 CONVERT(float, CUSTO) AS v
@@ -57,7 +57,7 @@ SET @n = 1
 WHILE @n > 0
 BEGIN
     UPDATE TOP (20000) PI
-    SET PI.SUBTOTAL_CUSTO = CONVERT(decimal(16,2), CALC.v)
+    SET PI.SUBTOTAL_CUSTO = CONVERT(decimal(16,2), CASE WHEN CALC.v >= 0 AND CALC.v < 10000000000000 THEN CALC.v ELSE 0 END)
     FROM pedidos_itens PI
     CROSS APPLY (
         SELECT CONVERT(float, ISNULL(PI.Custo,0)) * CONVERT(float, ISNULL(PI.QUANTIDADE,0)) AS v

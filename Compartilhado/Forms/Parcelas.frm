@@ -1,8 +1,8 @@
 VERSION 5.00
-Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "msmask32.ocx"
-Object = "{5E9E78A0-531B-11CF-91F6-C2863C385E30}#1.0#0"; "msflxgrd.ocx"
 Object = "{61159A24-3E03-4E76-9CA9-2396C6822B8F}#1.0#0"; "chamaleonbtn.ocx"
+Object = "{5E9E78A0-531B-11CF-91F6-C2863C385E30}#1.0#0"; "msflxgrd.ocx"
 Object = "{BDC217C8-ED16-11CD-956C-0000C04E4C0A}#1.1#0"; "tabctl32.ocx"
+Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "msmask32.ocx"
 Object = "{831FDD16-0C5C-11D2-A9FC-0000F8754DA1}#2.2#0"; "mscomctl.ocx"
 Begin VB.Form Parcelas 
    BorderStyle     =   4  'Fixed ToolWindow
@@ -569,7 +569,7 @@ Begin VB.Form Parcelas
       Begin VB.TextBox txtCodParc 
          Appearance      =   0  'Flat
          Height          =   315
-         Left            =   4860
+         Left            =   4380
          TabIndex        =   46
          Top             =   6720
          Visible         =   0   'False
@@ -587,11 +587,11 @@ Begin VB.Form Parcelas
             Strikethrough   =   0   'False
          EndProperty
          Height          =   2775
-         Left            =   6300
+         Left            =   6060
          TabIndex        =   30
          Top             =   5280
          Visible         =   0   'False
-         Width           =   3135
+         Width           =   3435
          Begin VB.TextBox txtValorAutomatico 
             Alignment       =   1  'Right Justify
             Height          =   315
@@ -599,7 +599,7 @@ Begin VB.Form Parcelas
             TabIndex        =   5
             Top             =   600
             Visible         =   0   'False
-            Width           =   1695
+            Width           =   1935
          End
          Begin VB.TextBox txtDesconto 
             Alignment       =   1  'Right Justify
@@ -619,7 +619,7 @@ Begin VB.Form Parcelas
             Left            =   1380
             TabIndex        =   15
             Top             =   1980
-            Width           =   1695
+            Width           =   1935
          End
          Begin ChamaleonBtn.chameleonButton cmdCal1 
             Height          =   315
@@ -668,7 +668,7 @@ Begin VB.Form Parcelas
             Left            =   1380
             TabIndex        =   4
             Top             =   240
-            Width           =   1695
+            Width           =   1935
          End
          Begin VB.TextBox txtTotalHaver 
             Alignment       =   1  'Right Justify
@@ -690,7 +690,7 @@ Begin VB.Form Parcelas
             TabIndex        =   14
             TabStop         =   0   'False
             Top             =   1650
-            Width           =   1695
+            Width           =   1935
          End
          Begin VB.TextBox txtTotal 
             Alignment       =   1  'Right Justify
@@ -712,7 +712,7 @@ Begin VB.Form Parcelas
             TabIndex        =   16
             TabStop         =   0   'False
             Top             =   2340
-            Width           =   1695
+            Width           =   1935
          End
          Begin VB.TextBox txtDias 
             Alignment       =   1  'Right Justify
@@ -738,7 +738,7 @@ Begin VB.Form Parcelas
             TabStop         =   0   'False
             ToolTipText     =   "Juros por dia"
             Top             =   960
-            Width           =   435
+            Width           =   675
          End
          Begin VB.TextBox txtMulta 
             Alignment       =   1  'Right Justify
@@ -749,7 +749,7 @@ Begin VB.Form Parcelas
             Left            =   1380
             TabIndex        =   13
             Top             =   1305
-            Width           =   1695
+            Width           =   1935
          End
          Begin VB.TextBox txtTJuros 
             Alignment       =   1  'Right Justify
@@ -757,7 +757,7 @@ Begin VB.Form Parcelas
             BackColor       =   &H00E0E0E0&
             Enabled         =   0   'False
             Height          =   315
-            Left            =   2340
+            Left            =   2580
             Locked          =   -1  'True
             TabIndex        =   11
             TabStop         =   0   'False
@@ -770,8 +770,8 @@ Begin VB.Form Parcelas
             Left            =   1380
             TabIndex        =   6
             Top             =   600
-            Width           =   1695
-            _ExtentX        =   2990
+            Width           =   1935
+            _ExtentX        =   3413
             _ExtentY        =   556
             _Version        =   393216
             Appearance      =   0
@@ -1836,7 +1836,7 @@ Begin VB.Form Parcelas
          Begin VB.TextBox txtItem 
             Appearance      =   0  'Flat
             Height          =   315
-            Left            =   4740
+            Left            =   4260
             TabIndex        =   80
             Top             =   1920
             Visible         =   0   'False
@@ -1889,7 +1889,7 @@ Begin VB.Form Parcelas
          End
          Begin ChamaleonBtn.chameleonButton cmdExcluir 
             Height          =   555
-            Left            =   4740
+            Left            =   4200
             TabIndex        =   92
             Top             =   2280
             Visible         =   0   'False
@@ -2646,7 +2646,7 @@ Begin VB.Form Parcelas
             Alignment       =   1
             Object.Width           =   1764
             MinWidth        =   1764
-            TextSave        =   "19:34"
+            TextSave        =   "20:10"
          EndProperty
          BeginProperty Panel4 {8E3867AB-8586-11D1-B16A-00C0F0283628} 
             Alignment       =   1
@@ -2685,7 +2685,7 @@ Dim var_Contador As Integer
 Enum TipoOP
    MarcarTodos = 1
    DesmarcarTodos = 2
-   contar = 3
+   Contar = 3
 End Enum                   'termina aqui
 
 Private moCombo As cComboHelper
@@ -2703,7 +2703,7 @@ Dim varTipoRecPgto As String
 Dim varTipoRecHaver As String
 Dim oCfg As ConfigItem
 
-Dim OP As TipoOP           'usado para o check das parcelas
+Dim op As TipoOP           'usado para o check das parcelas
 Dim varPgtoAutomatico As Boolean
 Dim i As Integer
 Dim f As Integer
@@ -2781,7 +2781,7 @@ With REL_Recibo
       .txtProveniente.Caption = "Haver da " & rPedidos("vnumparc") & "ª parcela do PEDIDO Nº " & Format(rPedidos("vCodPedido"), "000000")
    'End If
 
-   .txtData.Caption = "" & vCidadeUF & ", " & Day(rPedidos("vDataHaver")) & " de " & monthName(Month(rPedidos("vDataHaver"))) & " de " & Year(rPedidos("vDataHaver"))
+   .txtData.Caption = "" & vCidadeUF & ", " & Day(rPedidos("vDataHaver")) & " de " & MonthName(Month(rPedidos("vDataHaver"))) & " de " & Year(rPedidos("vDataHaver"))
    .Relatorio.NumeroRegistros = 1
    .Relatorio.NomeImpressora = var_ImpNormal
    .Relatorio.Ativar
@@ -2818,7 +2818,7 @@ With REL_Recibo
       .txtProveniente.Caption = "Haver da " & txtNumParcela.Text & "ª parcela do PEDIDO Nº " & Format(txtCodPedido.Text, "000000")
    'End If
 
-   .txtData.Caption = "" & vCidadeUF & ", " & Day(mskDataHaver) & " de " & monthName(Month(mskDataHaver)) & " de " & Year(mskDataHaver)
+   .txtData.Caption = "" & vCidadeUF & ", " & Day(mskDataHaver) & " de " & MonthName(Month(mskDataHaver)) & " de " & Year(mskDataHaver)
    .Relatorio.NumeroRegistros = 1
    .Relatorio.NomeImpressora = var_ImpNormal
    .Relatorio.Ativar
@@ -2859,7 +2859,7 @@ With REL_Recibo
       .txtValor.Caption = UCase(NumeroExtenso(txtTotal.Text, True))
       .txthead.Caption = "R$ " & Format(txtTotal.Text, "##,##0.00")
       .txtProveniente.Caption = "Pagamento da " & txtNumParcela.Text & "ª parcela do PEDIDO Nº " & Format(txtCodPedido.Text, "000000")
-      .txtData.Caption = "" & vCidadeUF & ", " & Day(mskPagamento) & " de " & monthName(Month(mskPagamento)) & " de " & Year(mskPagamento)
+      .txtData.Caption = "" & vCidadeUF & ", " & Day(mskPagamento) & " de " & MonthName(Month(mskPagamento)) & " de " & Year(mskPagamento)
    Else
       Dim var_Parc As String
       Dim f As Integer
@@ -2867,7 +2867,7 @@ With REL_Recibo
       var_Parc = ""
       
       With grid_Parcelas
-         For f = 1 To .Rows - 1
+         For f = 1 To .rows - 1
             .Col = 0
             .Row = f
 
@@ -2878,7 +2878,7 @@ With REL_Recibo
                   MsgBox "Tratar Repetido"
                Else
                   var_Parc = var_Parc & ", " & Format(.TextMatrix(.Row, 3), "00000") & "/" & Format(.TextMatrix(.Row, 4), "00")
-                  If f = .Rows - 1 Then Exit For
+                  If f = .rows - 1 Then Exit For
                End If
             End If
          Next f
@@ -2887,7 +2887,7 @@ With REL_Recibo
       .txtValor.Caption = UCase(NumeroExtenso(lblTotalSel.Caption, True))
       .txthead.Caption = "R$ " & Format(lblTotalSel.Caption, "##,##0.00")
       .txtProveniente.Caption = "PEDIDO(S): " & var_Parc
-      .txtData.Caption = "" & vCidadeUF & ", " & Day(Date) & " de " & monthName(Month(Date)) & " de " & Year(Date)
+      .txtData.Caption = "" & vCidadeUF & ", " & Day(Date) & " de " & MonthName(Month(Date)) & " de " & Year(Date)
    End If
 
    .Relatorio.NumeroRegistros = 1
@@ -2906,7 +2906,7 @@ Public Sub LerConfiguracao()
    
    Dim vValue As Variant
    Dim lDC As Long
-   Dim cIni As Ini
+   Dim cIni As ini
    
    'Lê as configurações do banco de dados
    'Essas configurações são globais
@@ -2937,10 +2937,10 @@ Public Sub LerConfiguracao()
    Set maqConfig = New Collection
    
    'Inicializa o objeto de controle de arquivos INI
-   Set cIni = New Ini
+   Set cIni = New ini
    
    'Seta o nome do arquivo
-   cIni.Arquivo = appPathIni
+   cIni.arquivo = appPathIni
    
    'Recupera a configuração de atualização
    'vValue = cIni.LerTexto("GERAL", "URLAtualizacao", "\\HI-TECH02\PUBLICA\SOFTWARE\")
@@ -2956,7 +2956,7 @@ Private Sub FormatarGrid_HaverPagas(rTabela As ADODB.Recordset)
    With GridHaverPagas
       .Clear
       .Cols = 7
-      .Rows = 2
+      .rows = 2
       
       .ColWidth(0) = 0
       .ColWidth(1) = 0
@@ -2991,25 +2991,25 @@ Private Sub FormatarGrid_HaverPagas(rTabela As ADODB.Recordset)
       If Not rTabela Is Nothing Then
          Do While Not rTabela.EOF
             'mudar a cor da coluna
-            For i = 1 To .Rows - 1
+            For i = 1 To .rows - 1
                .Row = i
                .Col = 3
                .CellBackColor = &HC0C0FF
             Next
             
-            .TextMatrix(.Rows - 1, 1) = rTabela("codigo")
-            .TextMatrix(.Rows - 1, 2) = Format(rTabela("haver"), "dd/mm/yy")
-            .TextMatrix(.Rows - 1, 3) = Format(rTabela("valor_haver"), ocMONEY)
-            .TextMatrix(.Rows - 1, 4) = ValidateNull(rTabela("forma_pgto"))
-            .TextMatrix(.Rows - 1, 5) = Format(rTabela("CODCAIXA"), "000000")
-            .TextMatrix(.Rows - 1, 6) = ValidateNull(rTabela("CAIXA"))
+            .TextMatrix(.rows - 1, 1) = rTabela("codigo")
+            .TextMatrix(.rows - 1, 2) = Format(rTabela("haver"), "dd/mm/yy")
+            .TextMatrix(.rows - 1, 3) = Format(rTabela("valor_haver"), ocMONEY)
+            .TextMatrix(.rows - 1, 4) = ValidateNull(rTabela("forma_pgto"))
+            .TextMatrix(.rows - 1, 5) = Format(rTabela("CODCAIXA"), "000000")
+            .TextMatrix(.rows - 1, 6) = ValidateNull(rTabela("CAIXA"))
             
             rTabela.MoveNext
-            .Rows = .Rows + 1
+            .rows = .rows + 1
          Loop
       End If
       
-      .Rows = .Rows - 1
+      .rows = .rows - 1
       .Redraw = True
    End With
    
@@ -3023,7 +3023,7 @@ Private Sub FormatarGrid_Haver(rTabela As ADODB.Recordset)
    With Grid_Haver
       .Clear
       .Cols = 8
-      .Rows = 2
+      .rows = 2
       
       .ColWidth(0) = 0
       .ColWidth(1) = 0
@@ -3062,25 +3062,25 @@ Private Sub FormatarGrid_Haver(rTabela As ADODB.Recordset)
       If Not rTabela Is Nothing Then
          Do While Not rTabela.EOF
             'mudar a cor da coluna
-            For i = 1 To .Rows - 1
+            For i = 1 To .rows - 1
                .Row = i
                .Col = 4
                .CellBackColor = &HC0C0FF
             Next
             
-            .TextMatrix(.Rows - 1, 1) = rTabela("codigo")
-            .TextMatrix(.Rows - 1, 2) = Format(rTabela("CODCAIXA"), "000000")
-            .TextMatrix(.Rows - 1, 3) = ValidateNull(rTabela("CAIXA"))
-            .TextMatrix(.Rows - 1, 4) = Format(rTabela("haver"), "dd/mm/yy")
-            .TextMatrix(.Rows - 1, 5) = Format(rTabela("valor_haver"), ocMONEY)
-            .TextMatrix(.Rows - 1, 6) = ValidateNull(rTabela("forma_pgto"))
-            .TextMatrix(.Rows - 1, 7) = ValidateNull(rTabela("COD_PARCELA"))
+            .TextMatrix(.rows - 1, 1) = rTabela("codigo")
+            .TextMatrix(.rows - 1, 2) = Format(rTabela("CODCAIXA"), "000000")
+            .TextMatrix(.rows - 1, 3) = ValidateNull(rTabela("CAIXA"))
+            .TextMatrix(.rows - 1, 4) = Format(rTabela("haver"), "dd/mm/yy")
+            .TextMatrix(.rows - 1, 5) = Format(rTabela("valor_haver"), ocMONEY)
+            .TextMatrix(.rows - 1, 6) = ValidateNull(rTabela("forma_pgto"))
+            .TextMatrix(.rows - 1, 7) = ValidateNull(rTabela("COD_PARCELA"))
             rTabela.MoveNext
-            .Rows = .Rows + 1
+            .rows = .rows + 1
          Loop
       End If
       
-      .Rows = .Rows - 1
+      .rows = .rows - 1
       .Redraw = True
    End With
    
@@ -3096,7 +3096,7 @@ Private Sub LimparGrid_Historico()
       
       .Clear
       .Cols = 9
-      .Rows = 2
+      .rows = 2
       
       .ColWidth(0) = 300
       .ColWidth(1) = 500
@@ -3134,9 +3134,9 @@ Private Sub LimparGrid_Historico()
          .CellAlignment = flexAlignCenterCenter
       Next
       
-      .Rows = .Rows + 1
+      .rows = .rows + 1
       .Redraw = True
-      .Rows = .Rows - 1
+      .rows = .rows - 1
       .Visible = True
    End With
 End Sub
@@ -3150,7 +3150,7 @@ With Grid_Historico
    
    .Clear
    .Cols = 17
-   .Rows = 2
+   .rows = 2
    
    .ColWidth(0) = 300
    .ColWidth(1) = 0 '0
@@ -3206,45 +3206,45 @@ With Grid_Historico
    If Not rTabela Is Nothing Then
       Do While Not rTabela.EOF
          'mudar a cor da coluna
-         For i = 1 To .Rows - 1
+         For i = 1 To .rows - 1
             .Row = i
             .Col = 12
             .CellBackColor = &HC0FFFF
          Next
          
-         .TextMatrix(.Rows - 1, 1) = rTabela("cod")
-         .TextMatrix(.Rows - 1, 2) = ValidateNull(rTabela("campo00"))
-         .TextMatrix(.Rows - 1, 3) = Format(rTabela("campo01"), "000000")
-         .TextMatrix(.Rows - 1, 4) = rTabela("varTipoLinha")
-         .TextMatrix(.Rows - 1, 5) = rTabela("campo02")
-         .TextMatrix(.Rows - 1, 6) = Format(rTabela("campo03"), "dd/mm/yy")
-         .TextMatrix(.Rows - 1, 7) = FormatNumber(rTabela("campo04"), 2)
-         .TextMatrix(.Rows - 1, 8) = FormatNumber(rTabela("var_juros"), 2)
-         .TextMatrix(.Rows - 1, 9) = FormatNumber(rTabela("subtotal"), 2)
-         .TextMatrix(.Rows - 1, 10) = FormatNumber(rTabela("vardesc"), 2)
-         .TextMatrix(.Rows - 1, 11) = FormatNumber(rTabela("varSomaHaveres"), 2)
-         .TextMatrix(.Rows - 1, 12) = FormatNumber(rTabela("vValorFinal"), 2)
-         .TextMatrix(.Rows - 1, 13) = Format(rTabela("campo06"), "dd/mm/yy")
-         .TextMatrix(.Rows - 1, 14) = IIf(IsNull(rTabela("campoHora")) Or rTabela("campoHora") = "", "", Format(rTabela("campoHora"), "hh:nn"))
-         .TextMatrix(.Rows - 1, 15) = Format(rTabela("VARCODCAIXAPARC"), "000000")
-         .TextMatrix(.Rows - 1, 16) = ValidateNull(rTabela("varCaixaParc"))
+         .TextMatrix(.rows - 1, 1) = rTabela("cod")
+         .TextMatrix(.rows - 1, 2) = ValidateNull(rTabela("campo00"))
+         .TextMatrix(.rows - 1, 3) = Format(rTabela("campo01"), "000000")
+         .TextMatrix(.rows - 1, 4) = rTabela("varTipoLinha")
+         .TextMatrix(.rows - 1, 5) = rTabela("campo02")
+         .TextMatrix(.rows - 1, 6) = Format(rTabela("campo03"), "dd/mm/yy")
+         .TextMatrix(.rows - 1, 7) = FormatNumber(rTabela("campo04"), 2)
+         .TextMatrix(.rows - 1, 8) = FormatNumber(rTabela("var_juros"), 2)
+         .TextMatrix(.rows - 1, 9) = FormatNumber(rTabela("subtotal"), 2)
+         .TextMatrix(.rows - 1, 10) = FormatNumber(rTabela("vardesc"), 2)
+         .TextMatrix(.rows - 1, 11) = FormatNumber(rTabela("varSomaHaveres"), 2)
+         .TextMatrix(.rows - 1, 12) = FormatNumber(rTabela("vValorFinal"), 2)
+         .TextMatrix(.rows - 1, 13) = Format(rTabela("campo06"), "dd/mm/yy")
+         .TextMatrix(.rows - 1, 14) = IIf(IsNull(rTabela("campoHora")) Or rTabela("campoHora") = "", "", Format(rTabela("campoHora"), "hh:nn"))
+         .TextMatrix(.rows - 1, 15) = Format(rTabela("VARCODCAIXAPARC"), "000000")
+         .TextMatrix(.rows - 1, 16) = ValidateNull(rTabela("varCaixaParc"))
          rTabela.MoveNext
-         .Rows = .Rows + 1
+         .rows = .rows + 1
       Loop
    End If
    
    .Redraw = True
-   .Rows = .Rows - 1
+   .rows = .rows - 1
    
    'MUDAR COR DE FONTE DA COLUNA
-   For i = 1 To .Rows - 1
+   For i = 1 To .rows - 1
       .Row = i
       .Col = 2
       .CellForeColor = &HC0&
       .CellFontBold = True
    Next
    
-   For i = 1 To .Rows - 1
+   For i = 1 To .rows - 1
       .Row = i
       .Col = 11
       .CellForeColor = &HC0&
@@ -3252,14 +3252,14 @@ With Grid_Historico
    Next
    
    .Col = 0
-   For i = 1 To .Rows - 1
+   For i = 1 To .rows - 1
       .Row = i
       Set .CellPicture = imgDesmarcadaPAGAS
       .CellPictureAlignment = 4
    Next
    
    'linhas de HAVER em vermelho escuro
-   For i = 1 To .Rows - 1
+   For i = 1 To .rows - 1
       If .TextMatrix(i, 4) = "HAVER" Then
          For j = 0 To .Cols - 1
             .Row = i
@@ -3275,7 +3275,7 @@ End With
 
 Dim vTotalHist As Currency
 vTotalHist = 0
-For i = 1 To Grid_Historico.Rows - 1
+For i = 1 To Grid_Historico.rows - 1
    vTotalHist = vTotalHist + Grid_Historico.TextMatrix(i, 12)
 Next
 lblTotalHistorico.Caption = Format(vTotalHist, ocMONEY)
@@ -3289,7 +3289,7 @@ Private Sub FormatarGrid_Parcelas2(rTabela As ADODB.Recordset)
    With grid_Parcelas
       .Clear
       .Cols = 11
-      .Rows = 2
+      .rows = 2
       
       .ColWidth(0) = 0
       .ColWidth(1) = 0
@@ -3333,39 +3333,39 @@ Private Sub FormatarGrid_Parcelas2(rTabela As ADODB.Recordset)
       If Not rTabela Is Nothing Then
          Do While Not rTabela.EOF
             'mudar a cor da coluna
-            For i = 1 To .Rows - 1
+            For i = 1 To .rows - 1
                .Row = i
                .Col = 7:   .CellBackColor = &HC0FFFF
                .Col = 9:   .CellBackColor = &HC0C0FF
             Next
             
-            .TextMatrix(.Rows - 1, 1) = rTabela("cod")
-            .TextMatrix(.Rows - 1, 2) = rTabela("campo05")
-            .TextMatrix(.Rows - 1, 3) = rTabela("campo00")
-            .TextMatrix(.Rows - 1, 4) = Format(rTabela("campo01"), "000000")
-            .TextMatrix(.Rows - 1, 5) = rTabela("campo02")
-            .TextMatrix(.Rows - 1, 6) = Format(rTabela("campo03"), "dd/mm/yy")
-            .TextMatrix(.Rows - 1, 7) = Format(rTabela("campo04"), ocMONEY)
+            .TextMatrix(.rows - 1, 1) = rTabela("cod")
+            .TextMatrix(.rows - 1, 2) = rTabela("campo05")
+            .TextMatrix(.rows - 1, 3) = rTabela("campo00")
+            .TextMatrix(.rows - 1, 4) = Format(rTabela("campo01"), "000000")
+            .TextMatrix(.rows - 1, 5) = rTabela("campo02")
+            .TextMatrix(.rows - 1, 6) = Format(rTabela("campo03"), "dd/mm/yy")
+            .TextMatrix(.rows - 1, 7) = Format(rTabela("campo04"), ocMONEY)
             varValorLinha = rTabela("campo04")
             
             If Not IsNull(rTabela("campo06")) Then
-               .TextMatrix(.Rows - 1, 8) = Format(rTabela("campo06"), ocMONEY)
+               .TextMatrix(.rows - 1, 8) = Format(rTabela("campo06"), ocMONEY)
                varHaverLinha = rTabela("campo06")
             Else
-               .TextMatrix(.Rows - 1, 8) = Format(0, ocMONEY)
+               .TextMatrix(.rows - 1, 8) = Format(0, ocMONEY)
                varHaverLinha = 0
             End If
             
-            .TextMatrix(.Rows - 1, 9) = Format(varValorLinha - varHaverLinha, ocMONEY)
-            .TextMatrix(.Rows - 1, 10) = rTabela("var_atrazo")
+            .TextMatrix(.rows - 1, 9) = Format(varValorLinha - varHaverLinha, ocMONEY)
+            .TextMatrix(.rows - 1, 10) = rTabela("var_atrazo")
             
             rTabela.MoveNext
-            .Rows = .Rows + 1
+            .rows = .rows + 1
          Loop
       End If
       
       .Redraw = True
-      .Rows = .Rows - 1
+      .rows = .rows - 1
    End With
    
    lblSubtotal.Caption = Format(SomaGrid(grid_Parcelas, 7), ocMONEY)
@@ -3382,7 +3382,7 @@ Private Sub FormatarGrid_Parcelas(rTabela As ADODB.Recordset)
       
       .Clear
       .Cols = 13
-      .Rows = 2
+      .rows = 2
       
       .ColWidth(0) = 300
       .ColWidth(1) = 0
@@ -3436,45 +3436,45 @@ Private Sub FormatarGrid_Parcelas(rTabela As ADODB.Recordset)
       
       If Not rTabela Is Nothing Then
          Do While Not rTabela.EOF
-            .TextMatrix(.Rows - 1, 1) = ValidateNull(rTabela("codparcela"))
-            .TextMatrix(.Rows - 1, 2) = ValidateNull(rTabela("campo00"))
-            .TextMatrix(.Rows - 1, 3) = Format(rTabela("campo01"), "000000")
-            .TextMatrix(.Rows - 1, 4) = rTabela("campo02")
-            .TextMatrix(.Rows - 1, 5) = Format(rTabela("data"), "dd/mm/yy")
-            .TextMatrix(.Rows - 1, 6) = Format(rTabela("valor"), ocMONEY)
+            .TextMatrix(.rows - 1, 1) = ValidateNull(rTabela("codparcela"))
+            .TextMatrix(.rows - 1, 2) = ValidateNull(rTabela("campo00"))
+            .TextMatrix(.rows - 1, 3) = Format(rTabela("campo01"), "000000")
+            .TextMatrix(.rows - 1, 4) = rTabela("campo02")
+            .TextMatrix(.rows - 1, 5) = Format(rTabela("data"), "dd/mm/yy")
+            .TextMatrix(.rows - 1, 6) = Format(rTabela("valor"), ocMONEY)
             
             If optJurosSim = True Then
-               .TextMatrix(.Rows - 1, 7) = ValidateNull(rTabela("var_atrazo"))
-               .TextMatrix(.Rows - 1, 8) = Format(rTabela("var_juros"), ocMONEY)
-               .TextMatrix(.Rows - 1, 9) = Format(rTabela("varTotalComJuros"), ocMONEY)
-               .TextMatrix(.Rows - 1, 10) = Format(rTabela("varsomahaveres"), ocMONEY)
-               .TextMatrix(.Rows - 1, 11) = Format(rTabela("varTotalDevedor"), ocMONEY)
+               .TextMatrix(.rows - 1, 7) = ValidateNull(rTabela("var_atrazo"))
+               .TextMatrix(.rows - 1, 8) = Format(rTabela("var_juros"), ocMONEY)
+               .TextMatrix(.rows - 1, 9) = Format(rTabela("varTotalComJuros"), ocMONEY)
+               .TextMatrix(.rows - 1, 10) = Format(rTabela("varsomahaveres"), ocMONEY)
+               .TextMatrix(.rows - 1, 11) = Format(rTabela("varTotalDevedor"), ocMONEY)
             Else
-               .TextMatrix(.Rows - 1, 7) = Format(0, "0")
-               .TextMatrix(.Rows - 1, 8) = Format(0, ocMONEY)
-               .TextMatrix(.Rows - 1, 9) = Format(rTabela("valor"), ocMONEY)
-               .TextMatrix(.Rows - 1, 10) = Format(rTabela("varsomahaveres"), ocMONEY)
-               .TextMatrix(.Rows - 1, 11) = Format(rTabela("valor") - rTabela("varsomahaveres"), ocMONEY)
+               .TextMatrix(.rows - 1, 7) = Format(0, "0")
+               .TextMatrix(.rows - 1, 8) = Format(0, ocMONEY)
+               .TextMatrix(.rows - 1, 9) = Format(rTabela("valor"), ocMONEY)
+               .TextMatrix(.rows - 1, 10) = Format(rTabela("varsomahaveres"), ocMONEY)
+               .TextMatrix(.rows - 1, 11) = Format(rTabela("valor") - rTabela("varsomahaveres"), ocMONEY)
             End If
-            .TextMatrix(.Rows - 1, 12) = rTabela("vItem")
+            .TextMatrix(.rows - 1, 12) = rTabela("vItem")
 
             rTabela.MoveNext
-            .Rows = .Rows + 1
+            .rows = .rows + 1
             i = i + 1
          Loop
       End If
       
-      .Rows = .Rows - 1
+      .rows = .rows - 1
       
       'MUDAR COR DE FONTE DA COLUNA
-      For i = 1 To .Rows - 1
+      For i = 1 To .rows - 1
          .Row = i
          .Col = 5
          .CellFontBold = True
       Next
       
       'MUDAR COR DE FONTE DA COLUNA
-      For i = 1 To .Rows - 1
+      For i = 1 To .rows - 1
          .Row = i
          .Col = 6
          .CellForeColor = &HC0&
@@ -3482,7 +3482,7 @@ Private Sub FormatarGrid_Parcelas(rTabela As ADODB.Recordset)
       Next
       
       'MUDAR COR DE FONTE DA COLUNA
-      For i = 1 To .Rows - 1
+      For i = 1 To .rows - 1
          .Row = i
          .Col = 9
          .CellForeColor = &HC00000
@@ -3490,7 +3490,7 @@ Private Sub FormatarGrid_Parcelas(rTabela As ADODB.Recordset)
       Next
       
       'MUDAR COR DE FONTE DA COLUNA
-      For i = 1 To .Rows - 1
+      For i = 1 To .rows - 1
          .Row = i
          .Col = 10
          .CellForeColor = &H8000&
@@ -3498,7 +3498,7 @@ Private Sub FormatarGrid_Parcelas(rTabela As ADODB.Recordset)
       Next
       
       'MUDAR COR DE FONTE DA COLUNA
-      For i = 1 To .Rows - 1
+      For i = 1 To .rows - 1
          .Row = i
          .Col = 11
          .CellForeColor = &H80&
@@ -3506,7 +3506,7 @@ Private Sub FormatarGrid_Parcelas(rTabela As ADODB.Recordset)
       Next
       
       'Deixar negrito quando vencido
-      For i = 1 To .Rows - 1
+      For i = 1 To .rows - 1
          For j = 0 To .Cols - 1
             .Col = j
             .Row = i
@@ -3523,7 +3523,7 @@ Private Sub FormatarGrid_Parcelas(rTabela As ADODB.Recordset)
       'Grid_Parcelas.Rows = 11
       grid_Parcelas.Col = 0
       
-      For i = 1 To .Rows - 1
+      For i = 1 To .rows - 1
          grid_Parcelas.Row = i
          Set grid_Parcelas.CellPicture = imgDesmarcada
          grid_Parcelas.CellPictureAlignment = 4
@@ -3610,7 +3610,7 @@ Private Sub LimparGrid_Haver()
    With Grid_Haver
       .Clear
       .Cols = 4
-      .Rows = 2
+      .rows = 2
       
       .ColWidth(0) = 0
       .ColWidth(1) = 1050
@@ -3639,9 +3639,9 @@ Private Sub LimparGrid_Haver()
       Next
       
       .Redraw = False
-      .Rows = .Rows + 1
+      .rows = .rows + 1
       
-      .Rows = .Rows - 1
+      .rows = .rows - 1
     .Redraw = True
    End With
    
@@ -3657,7 +3657,7 @@ Private Sub LimparGrid_Parcelas()
       
       .Clear
       .Cols = 12
-      .Rows = 2
+      .rows = 2
       
       .ColWidth(0) = 300
       .ColWidth(1) = 0
@@ -3704,13 +3704,13 @@ Private Sub LimparGrid_Parcelas()
       .ColAlignment(2) = 3
       .ColAlignment(3) = 3
       .ColAlignment(5) = 3
-      .Rows = .Rows + 1
+      .rows = .rows + 1
       
       i = i + 1
-      .Rows = .Rows - 1
+      .rows = .rows - 1
       
       'MUDAR COR DE FONTE DA COLUNA
-      For i = 1 To .Rows - 1
+      For i = 1 To .rows - 1
          .Row = i
          .Col = 2
          .CellForeColor = &HC0&
@@ -3718,7 +3718,7 @@ Private Sub LimparGrid_Parcelas()
       Next
       
       'MUDAR COR DE FONTE DA COLUNA
-      For i = 1 To .Rows - 1
+      For i = 1 To .rows - 1
          .Row = i
          .Col = 3
          .CellForeColor = &HC0&
@@ -3726,7 +3726,7 @@ Private Sub LimparGrid_Parcelas()
       Next
       
       'MUDAR COR DE FONTE DA COLUNA
-      For i = 1 To .Rows - 1
+      For i = 1 To .rows - 1
          .Row = i
          .Col = 9
          .CellForeColor = &HC00000
@@ -3734,7 +3734,7 @@ Private Sub LimparGrid_Parcelas()
       Next
       
       'MUDAR COR DE FONTE DA COLUNA
-      For i = 1 To .Rows - 1
+      For i = 1 To .rows - 1
          .Row = i
          .Col = 10
          .CellForeColor = &H8000&
@@ -3742,7 +3742,7 @@ Private Sub LimparGrid_Parcelas()
       Next
       
       'MUDAR COR DE FONTE DA COLUNA
-      For i = 1 To .Rows - 1
+      For i = 1 To .rows - 1
          .Row = i
          .Col = 11
          .CellForeColor = &H80&
@@ -3753,7 +3753,7 @@ Private Sub LimparGrid_Parcelas()
       'Grid_Parcelas.Rows = 11
       grid_Parcelas.Col = 0
       
-      For i = 1 To .Rows - 1
+      For i = 1 To .rows - 1
          grid_Parcelas.Row = i
          Set grid_Parcelas.CellPicture = imgDesmarcada
          grid_Parcelas.CellPictureAlignment = 4
@@ -3836,7 +3836,7 @@ mskPagamento.Text = ""
 End Sub
 
 Private Sub MostraHaveresPagas()
-If Grid_Historico.Rows >= 2 Then
+If Grid_Historico.rows >= 2 Then
     i = Grid_Historico.Row
         
     sSQL = "SELECT * FROM parcelas_haver WHERE (cod_parcela = " & Grid_Historico.TextMatrix(i, 1) & ") ORDER BY haver, codigo;"
@@ -3933,7 +3933,7 @@ If r.State <> 0 Then r.Close
 Set r = Nothing
 
 lblQuantHistorico.Caption = Format(totalRegistros, "00") & " registro(s)"
-cmdMarcarTodasREATIVAR.Enabled = Grid_Historico.Rows > 1
+cmdMarcarTodasREATIVAR.Enabled = Grid_Historico.rows > 1
 End Sub
 
 Private Sub MostrarGrid_Parcelas()
@@ -4020,9 +4020,9 @@ Set r = Nothing
 
 lblQuantParc.Caption = Format(totalRegistros, "00")
 
-cmdMarcarCheck.Enabled = grid_Parcelas.Rows > 1
+cmdMarcarCheck.Enabled = grid_Parcelas.rows > 1
 
-If grid_Parcelas.Rows > 1 Then
+If grid_Parcelas.rows > 1 Then
     cmdQuitarAutomatico.Visible = True
 Else
     cmdQuitarAutomatico.Visible = False
@@ -4041,7 +4041,7 @@ vValorTotal = 0
 vQtdMarcadas = 0
 var_Parc = ""
 
-For f = 1 To Grid_Historico.Rows - 1
+For f = 1 To Grid_Historico.rows - 1
    Grid_Historico.Row = f
    Grid_Historico.Col = 0
    
@@ -4088,13 +4088,13 @@ With REL_Recibo
     .txthead.Caption = "R$ " & Format(vValorTotal, "##,##0.00")
     If vQtdMarcadas > 1 Then
         .txtProveniente.Caption = "PEDIDO(S): " & var_Parc
-        .txtData.Caption = "" & vCidadeUF & ", " & Day(Date) & " de " & monthName(Month(Date)) & " de " & Year(Date)
+        .txtData.Caption = "" & vCidadeUF & ", " & Day(Date) & " de " & MonthName(Month(Date)) & " de " & Year(Date)
     ElseIf vTipoImp = "HAVER" Then
         .txtProveniente.Caption = "Haver da " & vNumParc & "ª parcela do PEDIDO Nº " & Format(vCodPed, "000000")
-        .txtData.Caption = "" & vCidadeUF & ", " & Day(vDataPgto) & " de " & monthName(Month(vDataPgto)) & " de " & Year(vDataPgto)
+        .txtData.Caption = "" & vCidadeUF & ", " & Day(vDataPgto) & " de " & MonthName(Month(vDataPgto)) & " de " & Year(vDataPgto)
     Else
         .txtProveniente.Caption = "Pagamento da " & vNumParc & "ª parcela do PEDIDO Nº " & Format(vCodPed, "000000")
-        .txtData.Caption = "" & vCidadeUF & ", " & Day(vDataPgto) & " de " & monthName(Month(vDataPgto)) & " de " & Year(vDataPgto)
+        .txtData.Caption = "" & vCidadeUF & ", " & Day(vDataPgto) & " de " & MonthName(Month(vDataPgto)) & " de " & Year(vDataPgto)
     End If
 
    .Relatorio.NumeroRegistros = 1
@@ -4109,7 +4109,7 @@ Public Function SomaGrid(Grid As MSFlexGrid, Col As Integer) As Currency
 Dim i As Integer, Valor As Currency
 
 Valor = 0
-For i = 0 To Grid.Rows - 1
+For i = 0 To Grid.rows - 1
    If IsNumeric(Grid.TextMatrix(i, Col)) Then
       Valor = Valor + CCur(Grid.TextMatrix(i, Col))
    End If
@@ -4128,7 +4128,7 @@ varContarSelecionadas = 0
 
 With Grid_Historico
     If .TextMatrix(.Row, 12) = "" Then Exit Sub
-   For i = 1 To .Rows - 1
+   For i = 1 To .rows - 1
       .Col = 0
       .Row = i
       
@@ -4156,7 +4156,7 @@ varContarSelecionadas = 0
 
 With grid_Parcelas
     If .TextMatrix(.Row, 9) = "" Then Exit Sub
-   For i = 1 To .Rows - 1
+   For i = 1 To .rows - 1
       .Col = 0
       .Row = i
       
@@ -4404,7 +4404,7 @@ Dim varValorHaver As Currency
 
 Dim f As Integer
 
-For f = 0 To grid_Parcelas.Rows - 1
+For f = 0 To grid_Parcelas.rows - 1
    grid_Parcelas.Row = f
    grid_Parcelas.Col = 0
    
@@ -4572,7 +4572,7 @@ lblPGTO.Caption = "Vencimento"
 frmPagamento.Caption = "Vencimento"
 cboCliente.Locked = True
 
-For f = 0 To grid_Parcelas.Rows - 1
+For f = 0 To grid_Parcelas.rows - 1
    grid_Parcelas.Row = f
    grid_Parcelas.Col = 0
    
@@ -4612,7 +4612,7 @@ If cmdQuitarTodas.Visible = True Then
 
     grid_Parcelas.Col = 0
    
-    For i = 1 To grid_Parcelas.Rows - 1
+    For i = 1 To grid_Parcelas.rows - 1
       grid_Parcelas.Row = i
         Set grid_Parcelas.CellPicture = imgDesmarcada
     Next
@@ -4630,7 +4630,7 @@ End If
 
 grid_Parcelas.Col = 0
 
-For i = 1 To grid_Parcelas.Rows - 1
+For i = 1 To grid_Parcelas.rows - 1
   grid_Parcelas.Row = i
     Set grid_Parcelas.CellPicture = imgDesmarcada
 Next
@@ -4650,7 +4650,7 @@ Private Sub cmdHabilitarHaver_Click()
 frmHaver.Enabled = True
 mskDataHaver.Text = Format(Date, "dd/mm/yy")
 
-For f = 0 To grid_Parcelas.Rows - 1
+For f = 0 To grid_Parcelas.rows - 1
    grid_Parcelas.Row = f
    grid_Parcelas.Col = 0
    
@@ -4704,7 +4704,7 @@ End Sub
 
 
 Private Sub cmdMostrarHaveres_Click()
-For f = 0 To grid_Parcelas.Rows - 1
+For f = 0 To grid_Parcelas.rows - 1
    grid_Parcelas.Row = f
    grid_Parcelas.Col = 0
    
@@ -4754,7 +4754,7 @@ cboForma.SetFocus
 End Sub
 
 Private Sub cmdQuitaruma_Click()
-For f = 0 To grid_Parcelas.Rows - 1
+For f = 0 To grid_Parcelas.rows - 1
    grid_Parcelas.Row = f
    grid_Parcelas.Col = 0
    
@@ -4805,7 +4805,7 @@ vTipoRea = ""
 vCodPedidoRea = ""
 vNumParcelaRea = ""
 
-For f = 0 To Grid_Historico.Rows - 1
+For f = 0 To Grid_Historico.rows - 1
    Grid_Historico.Row = f
    Grid_Historico.Col = 0
    
@@ -4862,7 +4862,7 @@ Calcular_Valores
 MostrarGrid_Historico
 LimparObjetos_Historico
 
-OP = contar
+op = Contar
 AcaoGridREATIVAR
 Exit Sub
 
@@ -4907,11 +4907,11 @@ Private Sub Reimprimir_HaverCupom()
    f = FreeFile()
       
    'pegar o nome da impressora no ini
-   Dim oIni As Ini
+   Dim oIni As ini
    ''Dim var_ImpTermica As String
    
-   Set oIni = New Ini
-   oIni.Arquivo = appPathApp & "config.ini"
+   Set oIni = New ini
+   oIni.arquivo = appPathApp & "config.ini"
    var_ImpTermica = oIni.LerTexto("IMPRESSORA_TERMICA", "impressora")
    Set oIni = Nothing
    
@@ -4974,10 +4974,10 @@ Private Sub Reimprimir_HaverCupom()
       Dim Line1 As String
       Dim Line2 As String
       
-      Dim Texto As String
-      Texto = UCase(NumeroExtenso(rPedidos("vvalorhaver"), True))
-      Line1 = Mid(Texto, 1, 40)
-      Line2 = Mid(Texto, 41, 80)
+      Dim texto As String
+      texto = UCase(NumeroExtenso(rPedidos("vvalorhaver"), True))
+      Line1 = Mid(texto, 1, 40)
+      Line2 = Mid(texto, 41, 80)
      
       Fonte 8, False, False
       Printer.Print Tab(2); "Recebi(emos) de: "
@@ -5019,7 +5019,7 @@ Private Sub Reimprimir_HaverCupom()
       Next
      
       Fonte 8, False, False
-      Printer.Print Tab(10); "" & vCidadeUF & ", " & Day(rPedidos("vDataHaver")) & " de " & monthName(Month(rPedidos("vDataHaver"))) & " de " & Year(rPedidos("vDataHaver"))
+      Printer.Print Tab(10); "" & vCidadeUF & ", " & Day(rPedidos("vDataHaver")) & " de " & MonthName(Month(rPedidos("vDataHaver"))) & " de " & Year(rPedidos("vDataHaver"))
       
       For i = 1 To 3
             Printer.Print " "
@@ -5076,11 +5076,11 @@ Private Sub Imprimir_HaverCupom()
    f = FreeFile()
       
    'pegar o nome da impressora no ini
-   Dim oIni As Ini
+   Dim oIni As ini
    ''Dim var_ImpTermica As String
    
-   Set oIni = New Ini
-   oIni.Arquivo = appPathApp & "config.ini"
+   Set oIni = New ini
+   oIni.arquivo = appPathApp & "config.ini"
    var_ImpTermica = oIni.LerTexto("IMPRESSORA_TERMICA", "impressora")
    Set oIni = Nothing
    
@@ -5143,10 +5143,10 @@ Private Sub Imprimir_HaverCupom()
       Dim Line1 As String
       Dim Line2 As String
       
-      Dim Texto As String
-      Texto = UCase(NumeroExtenso(txtValorHaver.Text, True))
-      Line1 = Mid(Texto, 1, 40)
-      Line2 = Mid(Texto, 41, 80)
+      Dim texto As String
+      texto = UCase(NumeroExtenso(txtValorHaver.Text, True))
+      Line1 = Mid(texto, 1, 40)
+      Line2 = Mid(texto, 41, 80)
      
       Fonte 8, False, False
       Printer.Print Tab(2); "Recebi(emos) de: "
@@ -5188,7 +5188,7 @@ Private Sub Imprimir_HaverCupom()
       Next
      
       Fonte 8, False, False
-      Printer.Print Tab(10); "" & vCidadeUF & ", " & Day(mskDataHaver) & " de " & monthName(Month(mskDataHaver)) & " de " & Year(mskDataHaver)
+      Printer.Print Tab(10); "" & vCidadeUF & ", " & Day(mskDataHaver) & " de " & MonthName(Month(mskDataHaver)) & " de " & Year(mskDataHaver)
       
       For i = 1 To 3
             Printer.Print " "
@@ -5225,7 +5225,7 @@ vValorTotal = 0
 vQtdMarcadas = 0
 var_Parc = ""
 
-For f = 1 To Grid_Historico.Rows - 1
+For f = 1 To Grid_Historico.rows - 1
    Grid_Historico.Row = f
    Grid_Historico.Col = 0
    
@@ -5261,10 +5261,10 @@ Set rUsuario = dbData.OpenRecordset("SELECT Usuario.Codigo, Usuario.Login FROM p
 f = FreeFile()
 
 'pegar o nome da impressora no ini
-Dim oIni As Ini
+Dim oIni As ini
 
-Set oIni = New Ini
-oIni.Arquivo = appPathApp & "config.ini"
+Set oIni = New ini
+oIni.arquivo = appPathApp & "config.ini"
 var_ImpTermica = oIni.LerTexto("IMPRESSORA_TERMICA", "impressora")
 Set oIni = Nothing
 
@@ -5326,10 +5326,10 @@ Next
       Dim Line1 As String
       Dim Line2 As String
       
-      Dim Texto As String
-      Texto = UCase(NumeroExtenso(vValorTotal, True))
-      Line1 = Mid(Texto, 1, 40)
-      Line2 = Mid(Texto, 41, 80)
+      Dim texto As String
+      texto = UCase(NumeroExtenso(vValorTotal, True))
+      Line1 = Mid(texto, 1, 40)
+      Line2 = Mid(texto, 41, 80)
      
       Fonte 8, False, False
       Printer.Print Tab(2); "Recebi(emos) de: "
@@ -5379,9 +5379,9 @@ Next
      
       Fonte 8, False, False
       If vQtdMarcadas > 1 Then
-         Printer.Print Tab(10); "" & vCidadeUF & ", " & Day(Date) & " de " & monthName(Month(Date)) & " de " & Year(Date)
+         Printer.Print Tab(10); "" & vCidadeUF & ", " & Day(Date) & " de " & MonthName(Month(Date)) & " de " & Year(Date)
       Else
-         Printer.Print Tab(10); "" & vCidadeUF & ", " & Day(vDataPgto) & " de " & monthName(Month(vDataPgto)) & " de " & Year(vDataPgto)
+         Printer.Print Tab(10); "" & vCidadeUF & ", " & Day(vDataPgto) & " de " & MonthName(Month(vDataPgto)) & " de " & Year(vDataPgto)
       End If
       
       For i = 1 To 3
@@ -5442,10 +5442,10 @@ Private Sub Imprimir_ReciboCupom()
   ' Next
   
   'pegar o nome da impressora no ini
-   Dim oIni As Ini
+   Dim oIni As ini
    
-   Set oIni = New Ini
-   oIni.Arquivo = appPathApp & "config.ini"
+   Set oIni = New ini
+   oIni.arquivo = appPathApp & "config.ini"
    var_ImpTermica = oIni.LerTexto("IMPRESSORA_TERMICA", "impressora")
    Set oIni = Nothing
    
@@ -5514,14 +5514,14 @@ Private Sub Imprimir_ReciboCupom()
          Dim Line1 As String
          Dim Line2 As String
          
-         Dim Texto As String
+         Dim texto As String
          If vQuitarUma = True Then
-            Texto = UCase(NumeroExtenso(txtTotal.Text, True))
+            texto = UCase(NumeroExtenso(txtTotal.Text, True))
          Else
-            Texto = UCase(NumeroExtenso(lblTotalSel.Caption, True))
+            texto = UCase(NumeroExtenso(lblTotalSel.Caption, True))
          End If
-         Line1 = Mid(Texto, 1, 40)
-         Line2 = Mid(Texto, 41, 80)
+         Line1 = Mid(texto, 1, 40)
+         Line2 = Mid(texto, 41, 80)
         
          Fonte 8, False, False
          Printer.Print Tab(2); "Recebi(emos) de: "
@@ -5564,7 +5564,7 @@ Private Sub Imprimir_ReciboCupom()
              var_Parc = ""
              
              With grid_Parcelas
-                For y = 1 To .Rows - 1
+                For y = 1 To .rows - 1
                    .Col = 0
                    .Row = y
     
@@ -5575,7 +5575,7 @@ Private Sub Imprimir_ReciboCupom()
                          MsgBox "Tratar Repetido"
                       Else
                          var_Parc = var_Parc & ", " & Format(.TextMatrix(.Row, 3), "00000") & "/" & Format(.TextMatrix(.Row, 4), "00")
-                         If y = .Rows - 1 Then Exit For
+                         If y = .rows - 1 Then Exit For
                       End If
                    End If
                 Next y
@@ -5616,9 +5616,9 @@ Private Sub Imprimir_ReciboCupom()
         
          Fonte 8, False, False
          If vQuitarUma = True Then
-            Printer.Print Tab(10); "" & vCidadeUF & ", " & Day(mskPagamento) & " de " & monthName(Month(mskPagamento)) & " de " & Year(mskPagamento)
+            Printer.Print Tab(10); "" & vCidadeUF & ", " & Day(mskPagamento) & " de " & MonthName(Month(mskPagamento)) & " de " & Year(mskPagamento)
         Else
-            Printer.Print Tab(10); "" & vCidadeUF & ", " & Day(Date) & " de " & monthName(Month(Date)) & " de " & Year(Date)
+            Printer.Print Tab(10); "" & vCidadeUF & ", " & Day(Date) & " de " & MonthName(Month(Date)) & " de " & Year(Date)
         End If
          
          For i = 1 To 3
@@ -5659,44 +5659,44 @@ Tratar_Erro:
 End Sub
 
 
-Private Sub Fonte(Tamanho As Byte, Negrito As Boolean, Italico As Boolean) 'Altera a fonte
-   Printer.FontSize = Tamanho
+Private Sub Fonte(tamanho As Byte, Negrito As Boolean, Italico As Boolean) 'Altera a fonte
+   Printer.FontSize = tamanho
    Printer.FontBold = Negrito
    Printer.FontItalic = Italico
 End Sub
 
 Private Sub cmdMarcarCheck_Click()
 If cmdMarcarCheck.Caption = "MARCAR TODAS" Then
-   OP = MarcarTodos
+   op = MarcarTodos
    AcaoGrid
    cmdQuitarTodas.Visible = True
    cmdCancelar.Visible = True
    cmdMarcarCheck.Caption = "DESMARCAR TODAS"
 Else
-   OP = DesmarcarTodos
+   op = DesmarcarTodos
    AcaoGrid
    cmdMarcarCheck.Caption = "MARCAR TODAS"
    cmdQuitarTodas.Visible = False
    cmdCancelar.Visible = False
 End If
 
-OP = contar
+op = Contar
 AcaoGrid
 Somar_Parcelas_Selecionadas
 End Sub
 
 Private Sub cmdMarcarTodasREATIVAR_Click()
    If cmdMarcarTodasREATIVAR.Caption = "MARCAR TODAS" Then
-      OP = MarcarTodos
+      op = MarcarTodos
       AcaoGridREATIVAR
       cmdMarcarTodasREATIVAR.Caption = "DESMARCAR TODAS"
    Else
-      OP = DesmarcarTodos
+      op = DesmarcarTodos
       AcaoGridREATIVAR
       cmdMarcarTodasREATIVAR.Caption = "MARCAR TODAS"
    End If
    
-   OP = contar
+   op = Contar
    AcaoGridREATIVAR
    Somar_Parcelas_SelecionadasQuitadas
 End Sub
@@ -5704,7 +5704,7 @@ End Sub
 Private Sub cmdMostrarProdutos_Click()
 Dim f As Integer
 
-For f = 0 To grid_Parcelas.Rows - 1
+For f = 0 To grid_Parcelas.rows - 1
    grid_Parcelas.Row = f
    grid_Parcelas.Col = 0
    
@@ -5718,7 +5718,7 @@ End Sub
 Private Sub cmdMostrarProdutosREATIVAR_Click()
 'Dim f As Integer
    
-For f = 0 To Grid_Historico.Rows - 1
+For f = 0 To Grid_Historico.rows - 1
    Grid_Historico.Row = f
    Grid_Historico.Col = 0
    
@@ -5789,7 +5789,7 @@ dbData.Execute "BEGIN TRANSACTION"
 bTrans = True
 
 With grid_Parcelas
-   For f = 1 To .Rows - 1
+   For f = 1 To .rows - 1
       .Col = 0
       .Row = f
       If .CellPicture = ImgMarcada Then
@@ -5829,7 +5829,7 @@ If varPgtoAutomatico = False Then
     MostrarGrid_Haver
     MostrarGrid_Parcelas
     MostrarGrid_Historico
-    OP = contar
+    op = Contar
     AcaoGrid
     Somar_Parcelas_Selecionadas
     cboForma.Text = ""
@@ -6093,7 +6093,7 @@ Private Sub cmdSalvarAutomatico_Click()
 If cboForma.Text = "" Then MsgBox "Selecione uma forma de pagamento!", vbInformation, "Aviso do Sistema": cboForma.SetFocus: Exit Sub
 If txtValorAutomatico.Text = "" Or txtValorAutomatico.Text = "0,00" Then MsgBox "Valor incorreto!", vbInformation, "Aviso do Sistema": txtValorAutomatico.SetFocus: Exit Sub
 
-If grid_Parcelas.Rows <= 1 Then MsgBox "Nenhuma parcela disponível para quitar!", vbInformation, "Aviso do Sistema": Exit Sub
+If grid_Parcelas.rows <= 1 Then MsgBox "Nenhuma parcela disponível para quitar!", vbInformation, "Aviso do Sistema": Exit Sub
 
 frmPagamento.Visible = True
 varPgtoAutomatico = True
@@ -6124,7 +6124,7 @@ If varValorParaAbater < vValorPrimeiraLinha Then
     varSobra = varValorParaAbater
 Else
     With grid_Parcelas
-        For i = 1 To .Rows - 1
+        For i = 1 To .rows - 1
             .Col = 0
             .Row = i
             
@@ -6154,7 +6154,7 @@ varLinhaMarcada = False
 
 If varSobra > 0 Then
 With grid_Parcelas
-    For i = 1 To .Rows - 1
+    For i = 1 To .rows - 1
         .Col = 0
         .Row = i
         
@@ -6233,9 +6233,9 @@ Dim var_Caixa As String
 'Dim var_Maquina As String
 
 'abre o ini
-Dim oIni As Ini
-Set oIni = New Ini
-oIni.Arquivo = appPathApp & "config.ini"
+Dim oIni As ini
+Set oIni = New ini
+oIni.arquivo = appPathApp & "config.ini"
 
 'var_Caixa = oIni.LerTexto("DADOS_CAIXA", "caixa")
 'StatusBar1.Panels(2).Text = var_Caixa
@@ -6284,7 +6284,7 @@ Dim sLogo As String
 Set oCfg = sysConfig("LOGO_CUPOM")
 sLogo = oCfg.Value
 Set oCfg = Nothing
-If Not Existe(sLogo) Then
+If Not existe(sLogo) Then
     'MsgBox "nao existe"
 Else
     If Dir$(sLogo) <> "" Then Set imLogoCupom.Picture = LoadPicture(sLogo)
@@ -6345,11 +6345,11 @@ Grid_Historico.Col = 0
 Dim vTipoMarcado As String
 var_Contador = 0
 vTipoMarcado = ""
-For i = 1 To Grid_Historico.Rows - 1
+For i = 1 To Grid_Historico.rows - 1
    Grid_Historico.Row = i
-   If OP = MarcarTodos Then Set Grid_Historico.CellPicture = ImgMarcadaPAGAS
-   If OP = DesmarcarTodos Then Set Grid_Historico.CellPicture = imgDesmarcadaPAGAS
-   If OP = contar Then
+   If op = MarcarTodos Then Set Grid_Historico.CellPicture = ImgMarcadaPAGAS
+   If op = DesmarcarTodos Then Set Grid_Historico.CellPicture = imgDesmarcadaPAGAS
+   If op = Contar Then
       If Grid_Historico.CellPicture = ImgMarcadaPAGAS Then
          var_Contador = var_Contador + 1
          vTipoMarcado = Grid_Historico.TextMatrix(i, 4)
@@ -6408,11 +6408,11 @@ Dim var_Contador As Integer
 
 grid_Parcelas.Col = 0
 
-For i = 1 To grid_Parcelas.Rows - 1
+For i = 1 To grid_Parcelas.rows - 1
    grid_Parcelas.Row = i
-   If OP = MarcarTodos Then Set grid_Parcelas.CellPicture = ImgMarcada
-   If OP = DesmarcarTodos Then Set grid_Parcelas.CellPicture = imgDesmarcada
-   If OP = contar Then
+   If op = MarcarTodos Then Set grid_Parcelas.CellPicture = ImgMarcada
+   If op = DesmarcarTodos Then Set grid_Parcelas.CellPicture = imgDesmarcada
+   If op = Contar Then
       If grid_Parcelas.CellPicture = ImgMarcada Then var_Contador = var_Contador + 1
    End If
 Next
@@ -6657,7 +6657,7 @@ If Grid_Haver.TextMatrix(i, 2) = varCodCaixa Then cmdRemoverHaver.Enabled = True
 End Sub
 
 Private Sub Grid_Historico_Click()
-If Grid_Historico.Rows <= 1 Then Exit Sub
+If Grid_Historico.rows <= 1 Then Exit Sub
 'Dim i As Long
 Dim vCodParc As Long
 vCodParc = 0
@@ -6675,13 +6675,13 @@ Else
    Set Grid_Historico.CellPicture = imgDesmarcadaPAGAS
 End If
 
-OP = contar
+op = Contar
 AcaoGridREATIVAR
 
 If var_Contador = 1 Then
     'If Grid_Historico.Rows >= 2 Then
     'i = Grid_Historico.Row
-    For f = 0 To Grid_Historico.Rows - 1
+    For f = 0 To Grid_Historico.rows - 1
        Grid_Historico.Row = f
        Grid_Historico.Col = 0
        
@@ -6724,7 +6724,7 @@ Else
    Set grid_Parcelas.CellPicture = imgDesmarcada
 End If
 
-OP = contar
+op = Contar
 AcaoGrid
 Somar_Parcelas_Selecionadas
 End Sub

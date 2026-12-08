@@ -5,12 +5,12 @@ Begin VB.Form Empresa_RBT12Simples
    ClientHeight    =   7500
    ClientLeft      =   45
    ClientTop       =   330
-   ClientWidth     =   7800
+   ClientWidth     =   10000
    LinkTopic       =   "Form1"
    MaxButton       =   0   'False
    MinButton       =   0   'False
    ScaleHeight     =   7500
-   ScaleWidth      =   7800
+   ScaleWidth      =   10000
    ShowInTaskbar   =   0   'False
    StartUpPosition =   1  'CenterOwner
    Begin VB.Label lblInfo 
@@ -21,7 +21,7 @@ Begin VB.Form Empresa_RBT12Simples
       Left            =   240
       TabIndex        =   0
       Top             =   120
-      Width           =   7320
+      Width           =   9520
    End
    Begin VB.Frame fraRBT 
       Caption         =   "RBT12 da competencia"
@@ -29,7 +29,7 @@ Begin VB.Form Empresa_RBT12Simples
       Left            =   240
       TabIndex        =   1
       Top             =   780
-      Width           =   7320
+      Width           =   9520
       Begin VB.Label lblComp 
          BackStyle       =   0  'Transparent
          Caption         =   "Competencia (MM/AAAA):"
@@ -79,7 +79,7 @@ Begin VB.Form Empresa_RBT12Simples
          Left            =   240
          TabIndex        =   7
          Top             =   1260
-         Width           =   6840
+         Width           =   9040
       End
       Begin VB.Label lblPrev 
          BackStyle       =   0  'Transparent
@@ -89,7 +89,7 @@ Begin VB.Form Empresa_RBT12Simples
          Left            =   240
          TabIndex        =   8
          Top             =   1800
-         Width           =   6840
+         Width           =   9040
       End
    End
    Begin VB.Frame fraAnexo 
@@ -98,14 +98,14 @@ Begin VB.Form Empresa_RBT12Simples
       Left            =   240
       TabIndex        =   9
       Top             =   3360
-      Width           =   7320
+      Width           =   9520
       Begin VB.ComboBox cboAnexo 
          Height          =   315
          Left            =   240
          Style           =   2  'Dropdown List
          TabIndex        =   10
          Top             =   300
-         Width           =   6840
+         Width           =   9040
       End
    End
    Begin VB.Frame fraOver 
@@ -114,7 +114,7 @@ Begin VB.Form Empresa_RBT12Simples
       Left            =   240
       TabIndex        =   11
       Top             =   4200
-      Width           =   7320
+      Width           =   9520
       Begin VB.Label lblH1 
          BackStyle       =   0  'Transparent
          Caption         =   "IBS (pIBSSN %)"
@@ -273,12 +273,76 @@ Begin VB.Form Empresa_RBT12Simples
          Top             =   2100
          Width           =   1500
       End
+      Begin VB.Label lblH3 
+         BackStyle       =   0  'Transparent
+         Caption         =   "Calculado pelo sistema (IBS / CBS %)"
+         Height          =   255
+         Left            =   7200
+         TabIndex        =   40
+         Top             =   300
+         Width           =   2200
+      End
+      Begin VB.Label lblCalc 
+         BackStyle       =   0  'Transparent
+         Caption         =   ""
+         ForeColor       =   &H00804000&
+         Height          =   255
+         Index           =   0
+         Left            =   7200
+         TabIndex        =   41
+         Top             =   665
+         Width           =   2200
+      End
+      Begin VB.Label lblCalc 
+         BackStyle       =   0  'Transparent
+         Caption         =   ""
+         ForeColor       =   &H00804000&
+         Height          =   255
+         Index           =   1
+         Left            =   7200
+         TabIndex        =   42
+         Top             =   1035
+         Width           =   2200
+      End
+      Begin VB.Label lblCalc 
+         BackStyle       =   0  'Transparent
+         Caption         =   ""
+         ForeColor       =   &H00804000&
+         Height          =   255
+         Index           =   2
+         Left            =   7200
+         TabIndex        =   43
+         Top             =   1405
+         Width           =   2200
+      End
+      Begin VB.Label lblCalc 
+         BackStyle       =   0  'Transparent
+         Caption         =   ""
+         ForeColor       =   &H00804000&
+         Height          =   255
+         Index           =   3
+         Left            =   7200
+         TabIndex        =   44
+         Top             =   1775
+         Width           =   2200
+      End
+      Begin VB.Label lblCalc 
+         BackStyle       =   0  'Transparent
+         Caption         =   ""
+         ForeColor       =   &H00804000&
+         Height          =   255
+         Index           =   4
+         Left            =   7200
+         TabIndex        =   45
+         Top             =   2145
+         Width           =   2200
+      End
    End
    Begin VB.CommandButton cmdSalvar 
       Caption         =   "Salvar"
       Default         =   -1  'True
       Height          =   435
-      Left            =   4200
+      Left            =   6400
       TabIndex        =   29
       Top             =   6900
       Width           =   1575
@@ -287,7 +351,7 @@ Begin VB.Form Empresa_RBT12Simples
       Cancel          =   -1  'True
       Caption         =   "Fechar"
       Height          =   435
-      Left            =   5880
+      Left            =   8080
       TabIndex        =   30
       Top             =   6900
       Width           =   1680
@@ -431,11 +495,36 @@ erro:
     MsgBox "Erro ao ler a competencia: " & sErro, vbExclamation, "Aviso do Sistema"
 End Sub
 
+Private Sub LimparCalculado()
+    Dim i As Long
+    For i = 0 To 4
+        lblCalc(i).Caption = ""
+    Next i
+End Sub
+
+'Coluna "Calculado": o que o sistema usaria em cada anexo (com o RBT12 e o ano da competencia)
+Private Sub AtualizarCalculado(ByVal nAno As Long, ByVal dRBT As Double)
+    Dim i As Long, pC As Double, pI As Double, vAn As Variant
+    On Error GoTo erro
+    vAn = Array("I", "II", "III", "IV", "V")
+    For i = 0 To 4
+        If SN_PercentuaisDoAnexo(CStr(vAn(i)), nAno, mCRT, dRBT, pC, pI) Then
+            lblCalc(i).Caption = Format$(pI, "0.0000") & " / " & Format$(pC, "0.0000")
+        Else
+            lblCalc(i).Caption = "sem aliquota"
+        End If
+    Next i
+    Exit Sub
+erro:
+    LimparCalculado
+End Sub
+
 'Mostra as aliquotas que seriam usadas com o RBT12 e o anexo padrao
 Private Sub AtualizarPrevia()
     Dim sComp As String, pC As Double, pI As Double, dRBT As Double
     On Error GoTo erro
     lblPrev.Caption = ""
+    LimparCalculado
     sComp = CompAAAAMM(txtComp.Text)
     If sComp = "" Then Exit Sub
     If mCRT < 1 Or mCRT > 3 Then
@@ -443,6 +532,7 @@ Private Sub AtualizarPrevia()
         Exit Sub
     End If
     dRBT = Num(txtRBT12.Text)
+    AtualizarCalculado CLng(Left$(sComp, 4)), dRBT
     If SN_PercentuaisDoAnexo(AnexoSelecionado(), CLng(Left$(sComp, 4)), mCRT, dRBT, pC, pI) Then
         lblPrev.Caption = "Anexo " & AnexoSelecionado() & " em " & Left$(sComp, 4) & ": pCBSSN = " & Format$(pC, "0.0000") & "%   pIBSSN = " & Format$(pI, "0.0000") & "%"
     Else

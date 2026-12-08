@@ -409,8 +409,8 @@ Begin VB.Form REL_OS_Completo
          Left            =   180
          TabIndex        =   53
          Top             =   90
-         Width           =   675
-         _ExtentX        =   1191
+         Width           =   855
+         _ExtentX        =   1508
          _ExtentY        =   476
          Caption         =   "Serviços:"
          Alignment       =   1
@@ -427,7 +427,7 @@ Begin VB.Form REL_OS_Completo
       End
       Begin ReportX.ReportField txtQuantServicos 
          Height          =   270
-         Left            =   900
+         Left            =   1080
          TabIndex        =   54
          Top             =   90
          Width           =   435
@@ -452,8 +452,8 @@ Begin VB.Form REL_OS_Completo
          Left            =   180
          TabIndex        =   55
          Top             =   360
-         Width           =   675
-         _ExtentX        =   1191
+         Width           =   855
+         _ExtentX        =   1508
          _ExtentY        =   450
          Caption         =   "Peças:"
          Alignment       =   1
@@ -470,7 +470,7 @@ Begin VB.Form REL_OS_Completo
       End
       Begin ReportX.ReportField txtQuantPecas 
          Height          =   270
-         Left            =   900
+         Left            =   1080
          TabIndex        =   56
          Top             =   360
          Width           =   435
@@ -495,8 +495,8 @@ Begin VB.Form REL_OS_Completo
          Left            =   180
          TabIndex        =   57
          Top             =   630
-         Width           =   675
-         _ExtentX        =   1191
+         Width           =   855
+         _ExtentX        =   1508
          _ExtentY        =   476
          Caption         =   "Total:"
          Alignment       =   1
@@ -513,7 +513,7 @@ Begin VB.Form REL_OS_Completo
       End
       Begin ReportX.ReportField txtQuantGeral 
          Height          =   270
-         Left            =   900
+         Left            =   1080
          TabIndex        =   58
          Top             =   630
          Width           =   435
@@ -536,7 +536,7 @@ Begin VB.Form REL_OS_Completo
       End
       Begin ReportX.ReportField txtTotalServicos 
          Height          =   270
-         Left            =   1380
+         Left            =   1560
          TabIndex        =   59
          Top             =   90
          Width           =   1395
@@ -558,7 +558,7 @@ Begin VB.Form REL_OS_Completo
       End
       Begin ReportX.ReportField txtTotalPecas 
          Height          =   270
-         Left            =   1380
+         Left            =   1560
          TabIndex        =   60
          Top             =   360
          Width           =   1395
@@ -580,7 +580,7 @@ Begin VB.Form REL_OS_Completo
       End
       Begin ReportX.ReportField txtTotalPecasServicos 
          Height          =   270
-         Left            =   1380
+         Left            =   1560
          TabIndex        =   61
          Top             =   630
          Width           =   1395
@@ -606,7 +606,7 @@ Begin VB.Form REL_OS_Completo
          Height          =   885
          Left            =   120
          Top             =   60
-         Width           =   2715
+         Width           =   2955
       End
       Begin VB.Shape Shape6 
          BorderWidth     =   2

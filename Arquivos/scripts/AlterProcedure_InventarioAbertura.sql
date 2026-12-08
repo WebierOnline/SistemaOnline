@@ -39,12 +39,19 @@ BEGIN TRY
 
    INSERT INTO TbInventariosItens
               (IdInventario, Seq, IDProduto, NomeProduto, SaldoCalculado, SaldoLancado, MetaCalculado, VlrUnitInvent, TotalInvent)
-   SELECT @idInv, ROW_NUMBER() OVER(ORDER BY x.DESCRICAO, x.CODIGO), x.CODIGO, x.DESCRICAO, x.Saldo, x.Saldo, x.Saldo,
-          x.Custo, CONVERT(DECIMAL(12,2), x.Saldo * x.Custo)
-   FROM (SELECT p.CODIGO, ISNULL(p.DESCRICAO, '') AS DESCRICAO, ISNULL(p.ESTOQUE_FISCAL, 0) AS Saldo,
-                ISNULL((SELECT TOP 1 pr.CUSTO FROM Produtos_Precos pr WHERE pr.COD_PRODUTO = p.CODIGO ORDER BY pr.CODIGO DESC), 0) AS Custo
+   SELECT @idInv, ROW_NUMBER() OVER(ORDER BY x.DESCRICAO, x.CODIGO), x.CODIGO, x.DESCRICAO,
+          CONVERT(DECIMAL(12,5), CASE WHEN x.SaldoF > 0 AND x.SaldoF < 10000000 THEN x.SaldoF ELSE 0 END),
+          CONVERT(DECIMAL(12,5), CASE WHEN x.SaldoF > 0 AND x.SaldoF < 10000000 THEN x.SaldoF ELSE 0 END),
+          CONVERT(DECIMAL(12,5), CASE WHEN x.SaldoF > 0 AND x.SaldoF < 10000000 THEN x.SaldoF ELSE 0 END),
+          CONVERT(DECIMAL(11,3), CASE WHEN x.CustoF >= 0 AND x.CustoF < 1000000 THEN x.CustoF ELSE 0 END),
+          CONVERT(DECIMAL(12,2), CASE WHEN x.SaldoF > 0 AND x.SaldoF < 10000000 AND x.CustoF >= 0 AND x.CustoF < 1000000
+                                       AND x.SaldoF * x.CustoF < 10000000000 THEN x.SaldoF * x.CustoF ELSE 0 END)
+   FROM (SELECT p.CODIGO, ISNULL(p.DESCRICAO, '') AS DESCRICAO,
+                CONVERT(float, ISNULL(p.ESTOQUE_FISCAL, 0)) AS SaldoF,
+                CONVERT(float, ISNULL((SELECT TOP 1 pr.CUSTO FROM Produtos_Precos pr WHERE pr.COD_PRODUTO = p.CODIGO ORDER BY pr.CODIGO DESC), 0)) AS CustoF
          FROM Produtos p
          WHERE (p.ATIVO = 1) AND (ISNULL(p.ESTOQUE_FISCAL, 0) > 0)) x
+   WHERE (x.SaldoF > 0) AND (x.SaldoF < 10000000)
    ORDER BY x.DESCRICAO, x.CODIGO
 
    IF (@trans = 0) COMMIT TRANSACTION

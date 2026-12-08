@@ -143,7 +143,7 @@ Begin VB.Form OS_Recapadora
             Alignment       =   1
             Object.Width           =   1764
             MinWidth        =   1764
-            TextSave        =   "16:09"
+            TextSave        =   "15:22"
          EndProperty
       EndProperty
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
@@ -166,6 +166,7 @@ Begin VB.Form OS_Recapadora
       _ExtentY        =   15637
       _Version        =   393216
       Tabs            =   5
+      Tab             =   1
       TabsPerRow      =   5
       TabHeight       =   452
       TabMaxWidth     =   2646
@@ -180,95 +181,68 @@ Begin VB.Form OS_Recapadora
       EndProperty
       TabCaption(0)   =   "SITUAÇÃO"
       TabPicture(0)   =   "OS_Recapadora.frx":2441
-      Tab(0).ControlEnabled=   -1  'True
+      Tab(0).ControlEnabled=   0   'False
       Tab(0).Control(0)=   "lblPecasServicos"
-      Tab(0).Control(0).Enabled=   0   'False
       Tab(0).Control(1)=   "lblQuantOS"
-      Tab(0).Control(1).Enabled=   0   'False
       Tab(0).Control(2)=   "lblSomaDesconto"
-      Tab(0).Control(2).Enabled=   0   'False
       Tab(0).Control(3)=   "llblTotalSemDesconto"
-      Tab(0).Control(3).Enabled=   0   'False
       Tab(0).Control(4)=   "Label15"
-      Tab(0).Control(4).Enabled=   0   'False
       Tab(0).Control(5)=   "cmdEmitirNFe"
-      Tab(0).Control(5).Enabled=   0   'False
       Tab(0).Control(6)=   "cmdEmitirNFCe"
-      Tab(0).Control(6).Enabled=   0   'False
       Tab(0).Control(7)=   "cmdEmitirNFSe"
-      Tab(0).Control(7).Enabled=   0   'False
       Tab(0).Control(8)=   "cmdReabrir"
-      Tab(0).Control(8).Enabled=   0   'False
       Tab(0).Control(9)=   "cmdExcluir"
-      Tab(0).Control(9).Enabled=   0   'False
       Tab(0).Control(10)=   "cmdImpGarantia1"
-      Tab(0).Control(10).Enabled=   0   'False
       Tab(0).Control(11)=   "cmdImpPedido1"
-      Tab(0).Control(11).Enabled=   0   'False
       Tab(0).Control(12)=   "cmdImpOrcamento1"
-      Tab(0).Control(12).Enabled=   0   'False
       Tab(0).Control(13)=   "cmdImpEntrada1"
-      Tab(0).Control(13).Enabled=   0   'False
       Tab(0).Control(14)=   "cmdFinanceiroOS"
-      Tab(0).Control(14).Enabled=   0   'False
       Tab(0).Control(15)=   "cmdNovoOS"
-      Tab(0).Control(15).Enabled=   0   'False
       Tab(0).Control(16)=   "cmdEditarOS"
-      Tab(0).Control(16).Enabled=   0   'False
       Tab(0).Control(17)=   "GridPecasServicos"
-      Tab(0).Control(17).Enabled=   0   'False
       Tab(0).Control(18)=   "Grid_OS"
-      Tab(0).Control(18).Enabled=   0   'False
       Tab(0).Control(19)=   "Text2"
-      Tab(0).Control(19).Enabled=   0   'False
       Tab(0).Control(20)=   "optFinanceiroAberto"
-      Tab(0).Control(20).Enabled=   0   'False
       Tab(0).Control(21)=   "optFinanceiroFechado"
-      Tab(0).Control(21).Enabled=   0   'False
       Tab(0).Control(22)=   "Frame6"
-      Tab(0).Control(22).Enabled=   0   'False
       Tab(0).Control(23)=   "Text1"
-      Tab(0).Control(23).Enabled=   0   'False
       Tab(0).ControlCount=   24
       TabCaption(1)   =   "CADASTRO"
       TabPicture(1)   =   "OS_Recapadora.frx":245D
-      Tab(1).ControlEnabled=   0   'False
-      Tab(1).Control(0)=   "frmParecer"
+      Tab(1).ControlEnabled=   -1  'True
+      Tab(1).Control(0)=   "lblDataAberturaCaixa"
       Tab(1).Control(0).Enabled=   0   'False
-      Tab(1).Control(1)=   "txtCodPedido"
+      Tab(1).Control(1)=   "cmdImpPedido2"
       Tab(1).Control(1).Enabled=   0   'False
-      Tab(1).Control(2)=   "frmSecundario"
+      Tab(1).Control(2)=   "cmdImpOrcamento2"
       Tab(1).Control(2).Enabled=   0   'False
-      Tab(1).Control(3)=   "frmPrincipal"
+      Tab(1).Control(3)=   "cmdImpEntrada2"
       Tab(1).Control(3).Enabled=   0   'False
-      Tab(1).Control(4)=   "cmdCancelarEntrada"
+      Tab(1).Control(4)=   "cmdNovo"
       Tab(1).Control(4).Enabled=   0   'False
-      Tab(1).Control(5)=   "cmdAlterar"
+      Tab(1).Control(5)=   "cmdGerarEntrada"
       Tab(1).Control(5).Enabled=   0   'False
       Tab(1).Control(6)=   "cmdApagar"
       Tab(1).Control(6).Enabled=   0   'False
-      Tab(1).Control(7)=   "cmdGerarEntrada"
+      Tab(1).Control(7)=   "cmdAlterar"
       Tab(1).Control(7).Enabled=   0   'False
-      Tab(1).Control(8)=   "cmdNovo"
+      Tab(1).Control(8)=   "cmdCancelarEntrada"
       Tab(1).Control(8).Enabled=   0   'False
-      Tab(1).Control(9)=   "cmdImpEntrada2"
+      Tab(1).Control(9)=   "frmPrincipal"
       Tab(1).Control(9).Enabled=   0   'False
-      Tab(1).Control(10)=   "cmdImpOrcamento2"
+      Tab(1).Control(10)=   "frmSecundario"
       Tab(1).Control(10).Enabled=   0   'False
-      Tab(1).Control(11)=   "cmdImpPedido2"
+      Tab(1).Control(11)=   "txtCodPedido"
       Tab(1).Control(11).Enabled=   0   'False
-      Tab(1).Control(12)=   "lblDataAberturaCaixa"
+      Tab(1).Control(12)=   "frmParecer"
       Tab(1).Control(12).Enabled=   0   'False
       Tab(1).ControlCount=   13
       TabCaption(2)   =   "FINANCEIRO"
       TabPicture(2)   =   "OS_Recapadora.frx":2479
       Tab(2).ControlEnabled=   0   'False
-      Tab(2).Control(0)=   "frmVendaFechamento"
-      Tab(2).Control(0).Enabled=   0   'False
+      Tab(2).Control(0)=   "cmdFinalizarAP"
       Tab(2).Control(1)=   "cmdFinalizarAV"
-      Tab(2).Control(1).Enabled=   0   'False
-      Tab(2).Control(2)=   "cmdFinalizarAP"
-      Tab(2).Control(2).Enabled=   0   'False
+      Tab(2).Control(2)=   "frmVendaFechamento"
       Tab(2).ControlCount=   3
       TabCaption(3)   =   " "
       TabPicture(3)   =   "OS_Recapadora.frx":2495
@@ -292,7 +266,7 @@ Begin VB.Form OS_Recapadora
             Strikethrough   =   0   'False
          EndProperty
          Height          =   2955
-         Left            =   -72060
+         Left            =   2940
          TabIndex        =   226
          Top             =   3180
          Visible         =   0   'False
@@ -398,7 +372,7 @@ Begin VB.Form OS_Recapadora
          EndProperty
          ForeColor       =   &H80000005&
          Height          =   420
-         Left            =   60
+         Left            =   -74940
          TabIndex        =   111
          Text            =   "ORDEM DE SERVIÇO"
          Top             =   600
@@ -410,7 +384,7 @@ Begin VB.Form OS_Recapadora
          ClipControls    =   0   'False
          ForeColor       =   &H80000008&
          Height          =   375
-         Left            =   120
+         Left            =   -74880
          TabIndex        =   215
          Top             =   270
          Width           =   4335
@@ -1534,7 +1508,7 @@ Begin VB.Form OS_Recapadora
       Begin VB.OptionButton optFinanceiroFechado 
          Caption         =   "Fechado"
          Height          =   195
-         Left            =   11520
+         Left            =   -63480
          TabIndex        =   139
          Top             =   390
          Width           =   975
@@ -1542,7 +1516,7 @@ Begin VB.Form OS_Recapadora
       Begin VB.OptionButton optFinanceiroAberto 
          Caption         =   "Aberto"
          Height          =   195
-         Left            =   10680
+         Left            =   -64320
          TabIndex        =   138
          Top             =   390
          Value           =   -1  'True
@@ -1563,7 +1537,7 @@ Begin VB.Form OS_Recapadora
          EndProperty
          ForeColor       =   &H00000080&
          Height          =   360
-         Left            =   -63840
+         Left            =   11160
          TabIndex        =   128
          TabStop         =   0   'False
          Top             =   7800
@@ -1574,7 +1548,7 @@ Begin VB.Form OS_Recapadora
          Enabled         =   0   'False
          ForeColor       =   &H80000008&
          Height          =   7515
-         Left            =   -74880
+         Left            =   120
          ScaleHeight     =   7485
          ScaleWidth      =   10305
          TabIndex        =   114
@@ -1743,7 +1717,6 @@ Begin VB.Form OS_Recapadora
             TabPicture(0)   =   "OS_Recapadora.frx":239D4
             Tab(0).ControlEnabled=   0   'False
             Tab(0).Control(0)=   "frmServicos"
-            Tab(0).Control(0).Enabled=   0   'False
             Tab(0).ControlCount=   1
             TabCaption(1)   =   "Produtos"
             TabPicture(1)   =   "OS_Recapadora.frx":239F0
@@ -3294,7 +3267,7 @@ Begin VB.Form OS_Recapadora
          Appearance      =   0  'Flat
          ForeColor       =   &H80000008&
          Height          =   795
-         Left            =   -74880
+         Left            =   120
          ScaleHeight     =   765
          ScaleWidth      =   10305
          TabIndex        =   30
@@ -3554,7 +3527,7 @@ Begin VB.Form OS_Recapadora
          EndProperty
          ForeColor       =   &H80000005&
          Height          =   420
-         Left            =   120
+         Left            =   -74880
          TabIndex        =   110
          Text            =   "PEÇAS / SERVIÇOS"
          Top             =   5700
@@ -3562,7 +3535,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin MSFlexGridLib.MSFlexGrid Grid_OS 
          Height          =   3915
-         Left            =   60
+         Left            =   -74940
          TabIndex        =   0
          Top             =   1020
          Width           =   12495
@@ -3583,7 +3556,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdCancelarEntrada 
          Height          =   615
-         Left            =   -64485
+         Left            =   10515
          TabIndex        =   66
          Top             =   1740
          Width           =   1995
@@ -3622,7 +3595,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdAlterar 
          Height          =   615
-         Left            =   -64485
+         Left            =   10515
          TabIndex        =   67
          Top             =   2400
          Width           =   1995
@@ -3661,7 +3634,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdApagar 
          Height          =   615
-         Left            =   -64485
+         Left            =   10515
          TabIndex        =   68
          Top             =   3060
          Width           =   1995
@@ -3700,7 +3673,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdGerarEntrada 
          Height          =   615
-         Left            =   -64500
+         Left            =   10500
          TabIndex        =   65
          Top             =   1080
          Width           =   1995
@@ -3739,7 +3712,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdNovo 
          Height          =   615
-         Left            =   -64500
+         Left            =   10500
          TabIndex        =   10
          Top             =   360
          Width           =   1995
@@ -3778,7 +3751,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin MSFlexGridLib.MSFlexGrid GridPecasServicos 
          Height          =   2415
-         Left            =   120
+         Left            =   -74880
          TabIndex        =   123
          TabStop         =   0   'False
          Top             =   6120
@@ -3792,7 +3765,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdEditarOS 
          Height          =   375
-         Left            =   1020
+         Left            =   -73980
          TabIndex        =   2
          Top             =   5100
          Width           =   795
@@ -3830,7 +3803,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdNovoOS 
          Height          =   375
-         Left            =   120
+         Left            =   -74880
          TabIndex        =   1
          Top             =   5100
          Width           =   855
@@ -3868,7 +3841,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdFinanceiroOS 
          Height          =   375
-         Left            =   1860
+         Left            =   -73140
          TabIndex        =   3
          Top             =   5100
          Width           =   975
@@ -3906,7 +3879,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdImpEntrada2 
          Height          =   615
-         Left            =   -64500
+         Left            =   10500
          TabIndex        =   69
          Top             =   4260
          Width           =   1995
@@ -3945,7 +3918,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdImpOrcamento2 
          Height          =   615
-         Left            =   -64500
+         Left            =   10500
          TabIndex        =   70
          Top             =   4920
          Width           =   1995
@@ -3984,7 +3957,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdImpEntrada1 
          Height          =   375
-         Left            =   2880
+         Left            =   -72120
          TabIndex        =   4
          Top             =   5100
          Width           =   1455
@@ -4022,7 +3995,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdImpOrcamento1 
          Height          =   375
-         Left            =   4380
+         Left            =   -70620
          TabIndex        =   5
          Top             =   5100
          Width           =   1095
@@ -4060,7 +4033,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdImpPedido1 
          Height          =   375
-         Left            =   5520
+         Left            =   -69480
          TabIndex        =   7
          Top             =   5100
          Width           =   1275
@@ -4098,7 +4071,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdImpPedido2 
          Height          =   615
-         Left            =   -64500
+         Left            =   10500
          TabIndex        =   71
          Top             =   5580
          Width           =   1995
@@ -4137,7 +4110,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdImpGarantia1 
          Height          =   375
-         Left            =   6840
+         Left            =   -68160
          TabIndex        =   9
          Top             =   5100
          Width           =   855
@@ -4253,8 +4226,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdExcluir 
          Height          =   375
-         Enabled         =   0   'False
-         Left            =   7740
+         Left            =   -67260
          TabIndex        =   214
          Top             =   5100
          Width           =   855
@@ -4292,7 +4264,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdReabrir 
          Height          =   375
-         Left            =   8640
+         Left            =   -66360
          TabIndex        =   241
          Top             =   5100
          Width           =   855
@@ -4330,7 +4302,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdEmitirNFSe 
          Height          =   375
-         Left            =   9540
+         Left            =   -65460
          TabIndex        =   247
          Top             =   5100
          Width           =   855
@@ -4368,7 +4340,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdEmitirNFCe 
          Height          =   375
-         Left            =   10440
+         Left            =   -64560
          TabIndex        =   6
          Top             =   5100
          Width           =   855
@@ -4406,7 +4378,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdEmitirNFe 
          Height          =   375
-         Left            =   11340
+         Left            =   -63660
          TabIndex        =   8
          Top             =   5100
          Width           =   855
@@ -4458,7 +4430,7 @@ Begin VB.Form OS_Recapadora
          EndProperty
          ForeColor       =   &H000000FF&
          Height          =   195
-         Left            =   -63960
+         Left            =   11040
          TabIndex        =   141
          Top             =   6600
          Width           =   1035
@@ -4467,7 +4439,7 @@ Begin VB.Form OS_Recapadora
          AutoSize        =   -1  'True
          Caption         =   "Financeiro:"
          Height          =   195
-         Left            =   9780
+         Left            =   -65220
          TabIndex        =   140
          Top             =   390
          Width           =   780
@@ -4487,7 +4459,7 @@ Begin VB.Form OS_Recapadora
             Strikethrough   =   0   'False
          EndProperty
          Height          =   195
-         Left            =   10200
+         Left            =   -64800
          TabIndex        =   134
          Top             =   8595
          Width           =   225
@@ -4507,7 +4479,7 @@ Begin VB.Form OS_Recapadora
             Strikethrough   =   0   'False
          EndProperty
          Height          =   195
-         Left            =   11160
+         Left            =   -63840
          TabIndex        =   133
          Top             =   8595
          Width           =   225
@@ -4543,7 +4515,7 @@ Begin VB.Form OS_Recapadora
             Strikethrough   =   0   'False
          EndProperty
          Height          =   195
-         Left            =   12300
+         Left            =   -62700
          TabIndex        =   125
          Top             =   4920
          Width           =   225
@@ -4563,13 +4535,13 @@ Begin VB.Form OS_Recapadora
             Strikethrough   =   0   'False
          EndProperty
          Height          =   195
-         Left            =   12300
+         Left            =   -62700
          TabIndex        =   124
          Top             =   8580
          Width           =   225
       End
    End
-   Begin VB.Image ImgMarcada
+   Begin VB.Image ImgMarcada 
       Height          =   195
       Left            =   0
       Picture         =   "OS_Recapadora.frx":36870
@@ -4577,7 +4549,7 @@ Begin VB.Form OS_Recapadora
       Visible         =   0   'False
       Width           =   195
    End
-   Begin VB.Menu menu_Cadastrk
+   Begin VB.Menu menu_Cadastrk 
       Caption         =   "&Cadastro"
       Begin VB.Menu menu_Cadastro_Cliente 
          Caption         =   "Cli&ente"
@@ -4638,6 +4610,12 @@ Begin VB.Form OS_Recapadora
          Enabled         =   0   'False
       End
    End
+   Begin VB.Menu Menu_Atendimento 
+      Caption         =   "&Atendimento"
+      Begin VB.Menu Menu_Atendimento_Externo 
+         Caption         =   "Atendimento &Externo (visita)"
+      End
+   End
    Begin VB.Menu Menu_NFSe 
       Caption         =   "&NFS-e"
       Begin VB.Menu Menu_NFSe_Notas 
@@ -4657,6 +4635,7 @@ Option Explicit
 Private moCombo As cComboHelper
 Private Declare Function SendMessageForma Lib "user32" Alias "SendMessageA" (ByVal hwnd As Long, ByVal wMsg As Long, ByVal wParam As Long, ByVal lParam As Long) As Long
 Private Const CB_SHOWDROPDOWN_F = &H14F
+Private Declare Function GetAsyncKeyStateOS Lib "user32" Alias "GetAsyncKeyState" (ByVal vKey As Long) As Integer
 Private vSlotForma As Integer          'forma rapida: 1 = 1a forma (cboFormaPgtoEntrada), 2 = forma unica ou 2a forma (cboformaPgto), 3 = 3a forma (cboformaPgtoTerceira)
 Private vFormaRapida2Ant As Boolean    'forma rapida: estava com 2 formas na ultima atualizacao (para voltar ao slot 1 quando passa a ter 2)
 Private vOutros1 As Boolean            'OUTROS marcado: 1a forma (cboFormaPgtoEntrada) / 2a (cboformaPgto) / 3a (cboformaPgtoTerceira)
@@ -4668,6 +4647,13 @@ Dim r_Itens As ADODB.Recordset
 Dim sSQL_Itens As String
 Dim vTabelaServicos As String
 Public codPedido As String
+Public vVisitaConv As Long      'visita da agenda a converter em OS (preenchido por OS_AtendExterno)
+Public vClienteConv As Long
+Public vTecnicoConv As Long
+Public vProblemaConv As String
+Private vVisitaAtiva As Long    'visita cuja OS esta sendo digitada; o vinculo so e gravado em cmdGerarEntrada
+Private WithEvents tmrAvisoVisita As VB.Timer   'criado por codigo (IniciarAvisoVisitas): avisa o tecnico pelo WhatsApp 15 min antes da visita
+Private mAvisoProxTentativa As Date            'depois de uma falha de envio so tenta de novo apos alguns minutos
 Dim rFunc As ADODB.Recordset
 Dim rTecnico As ADODB.Recordset
 Dim rPedido As ADODB.Recordset
@@ -6749,7 +6735,7 @@ TrataErro:
 End Sub
 
 
-Private Sub cboCliente_GotFocus()
+Private Sub CboCliente_GotFocus()
 Dim varNomeAntes As String
 Dim varCodAntes As String
 
@@ -6779,7 +6765,7 @@ cboCliente.SelLength = Len(cboCliente)
 moCombo.AttachTo cboCliente
 End Sub
 
-Private Sub cboCliente_KeyPress(KeyAscii As Integer)
+Private Sub CboCliente_KeyPress(KeyAscii As Integer)
 KeyAscii = Asc(UCase(Chr(KeyAscii)))
 End Sub
 
@@ -6808,10 +6794,13 @@ End Sub
 Private Sub CboCliente_LostFocus()
 On Error GoTo TrataErro
 
-If vTipoOS = "Automóveis" Or vTipoOS = "Motocicletas" Then
-    cboFabricante.SetFocus
-ElseIf vTipoOS = "Informática" Or vTipoOS = "Celular" Or vTipoOS = "Climatização" Then
-    cboTanque.SetFocus
+'avanca o foco so se saiu pela tecla Tab; se clicou com o mouse em outro campo, respeita o clique
+If SaiuPorTab() Then
+    If vTipoOS = "Automóveis" Or vTipoOS = "Motocicletas" Then
+        If cboFabricante.Enabled And cboFabricante.Visible Then cboFabricante.SetFocus
+    ElseIf vTipoOS = "Informática" Or vTipoOS = "Celular" Or vTipoOS = "Climatização" Then
+        If cboTanque.Enabled And cboTanque.Visible Then cboTanque.SetFocus
+    End If
 End If
 
 If cboCliente.Text = "" Then txtCodCliente.Text = "": Exit Sub
@@ -6864,8 +6853,9 @@ End Sub
 
 
 Private Sub cboCor_LostFocus()
+If Not SaiuPorTab() Then Exit Sub
 If vTipoOS = "Automóveis" Or vTipoOS = "Motocicletas" Then
-    cboTanque.SetFocus
+    If cboTanque.Enabled And cboTanque.Visible Then cboTanque.SetFocus
 ElseIf vTipoOS = "Informática" Or vTipoOS = "Celular" Or vTipoOS = "Climatização" Then
     'cboTanque.SetFocus
 End If
@@ -7148,9 +7138,16 @@ cboModelo.Text = TirarEspaco(cboModelo.Text)
 If vTipoOS = "Automóveis" Or vTipoOS = "Motocicletas" Then
     'txtPareceCliente.SetFocus
 ElseIf vTipoOS = "Informática" Or vTipoOS = "Celular" Or vTipoOS = "Climatização" Then
-    txtPareceCliente.SetFocus
+    If SaiuPorTab() Then
+        If txtPareceCliente.Enabled And txtPareceCliente.Visible Then txtPareceCliente.SetFocus
+    End If
 End If
 End Sub
+
+'True = a tecla Tab esta apertada (o LostFocus veio da navegacao por Tab, nao de um clique do mouse em outro campo)
+Private Function SaiuPorTab() As Boolean
+SaiuPorTab = (GetAsyncKeyStateOS(9) < 0)
+End Function
 
 Private Sub cboPecas_Change()
 If vTipoConsPecas <> 1 Then
@@ -7538,10 +7535,12 @@ End Sub
 
 Private Sub cboTanque_LostFocus()
 cboTanque.Text = TirarEspaco(cboTanque.Text)
+If Not SaiuPorTab() Then Exit Sub    'so avanca o foco se saiu pelo Tab (clique do mouse em outro campo nao e puxado de volta)
+'so passa o foco se o destino puder recebe-lo (ao cancelar a OS os campos ficam desabilitados e SetFocus daria erro 5)
 If vTipoOS = "Automóveis" Or vTipoOS = "Motocicletas" Then
-    txtPareceCliente.SetFocus
+    If txtPareceCliente.Enabled And txtPareceCliente.Visible Then txtPareceCliente.SetFocus
 ElseIf vTipoOS = "Informática" Or vTipoOS = "Celular" Or vTipoOS = "Climatização" Then
-    cboFabricante.SetFocus
+    If cboFabricante.Enabled And cboFabricante.Visible Then cboFabricante.SetFocus
 End If
 End Sub
 
@@ -10878,6 +10877,7 @@ ElseIf vTipoOS = "Comunicação Visual" Then
     'dbData.Execute "UPDATE OS_Equipamento SET fabricante = '" & cboFabricante.Text & "', modelo = '" & cboModelo.Text & "', equipamento = '" & cboTanque.Text & "', PARECER_CLIENTE = '" & txtPareceCliente.Text & "' WHERE (cod_os = " & txtCodOS.Text & ");"
 End If
 
+If vVisitaAtiva > 0 Then VincularVisitaOS
 cmdGerarEntrada.Enabled = False
 cmdCancelarEntrada.Enabled = False
 cmdNovo.Enabled = True
@@ -13304,6 +13304,8 @@ menu_Cadastro_Oleo.Visible = cmdPlaca.Visible
 Menu_Consulta_Placa.Visible = cmdPlaca.Visible
 Menu_Consulta_Oleo.Visible = cmdPlaca.Visible
 Menu_Consulta_ProdutosLimites.Visible = cmdPlaca.Visible
+Menu_Atendimento.Visible = (vTipoOS = "Climatização")    'atendimento externo (visita no local): so no ramo Climatizacao por enquanto
+IniciarAvisoVisitas
 
 lblMecanicoServ.Caption = IIf(cmdPlaca.Visible, "Mecânico", "Técnico")
 
@@ -13733,6 +13735,7 @@ If txtCodOS.Text = "" Then Exit Sub
 
 If ShowMsg("Cancelando a OS todos os produtos adicionado até agora serão perdidos!" & vbCrLf & "Deseja cancelar essa OS ?", vbQuestion + vbYesNo + vbDefaultButton2) = vbNo Then Exit Sub
 
+   vVisitaAtiva = 0
    'EXCLUIR NA TABELA OS
    dbData.Execute "DELETE FROM os WHERE (cod_os = " & txtCodOS.Text & ");"
    
@@ -14184,6 +14187,225 @@ ElseIf vTipoOS = "Comunicação Visual" Then
     Unload REL_OS_Entrada_Informatica
 End If
 If bSemPrevia Then Me.Show Else Me.Show 1
+End Sub
+
+Private Sub Menu_Atendimento_Externo_Click()
+'abre a agenda de visitas (atendimento externo) - OS_AtendExterno; a visita e independente da OS e depois e convertida em OS
+OS_AtendExterno.Abrir
+If vVisitaConv > 0 Then IniciarOSDaVisita
+End Sub
+
+Private Sub IniciarAvisoVisitas()
+'liga o timer de aviso das visitas (so Climatizacao); idempotente, pois o Form_Load roda de novo a cada OS salva
+If vTipoOS <> "Climatização" Then Exit Sub
+If tmrAvisoVisita Is Nothing Then
+    On Error Resume Next
+    Set tmrAvisoVisita = Me.Controls.Add("VB.Timer", "tmrAvisoVisita")
+    If Err.Number <> 0 Then
+        Err.Clear
+        Set tmrAvisoVisita = Nothing
+        Exit Sub
+    End If
+    On Error GoTo 0
+    tmrAvisoVisita.Interval = 60000
+End If
+tmrAvisoVisita.Enabled = True
+End Sub
+
+Private Sub tmrAvisoVisita_Timer()
+Static bEmUso As Boolean
+
+If bEmUso Then Exit Sub
+If Now < mAvisoProxTentativa Then Exit Sub
+bEmUso = True
+On Error Resume Next
+EnviarAvisosVisitas
+On Error GoTo 0
+bEmUso = False
+End Sub
+
+Private Sub EnviarAvisosVisitas()
+'visitas AGENDADAS de hoje, com aviso ligado e ainda nao avisadas, cujo horario cai nos proximos 15 minutos:
+'manda o WhatsApp para o celular do tecnico (cadastro de funcionario) e grava AVISO_ENVIADO
+Dim r As ADODB.Recordset
+Dim sSQL As String
+Dim sHIni As String
+Dim sHFim As String
+Dim dFim As Date
+Dim cCod As Collection
+Dim cCel As Collection
+Dim cTxt As Collection
+Dim sEnd As String
+Dim sTxt As String
+Dim sCel As String
+Dim sMsg As String
+Dim i As Long
+Dim nMin As Long
+Dim sQuando As String
+
+dFim = DateAdd("n", 15, Now)
+sHIni = Format(Time, "hh:nn")
+If Format(dFim, "yyyymmdd") <> Format(Date, "yyyymmdd") Then sHFim = "23:59" Else sHFim = Format(dFim, "hh:nn")
+
+sSQL = "SELECT V.CODIGO, V.HORA_AGENDADA, V.TELEFONE_CONTATO, V.LOCAL_DESCRICAO, V.ENDERECO, V.NUMERO, V.COMPLEMENTO, V.BAIRRO, V.CIDADE, " & _
+       "V.REFERENCIA, V.PROBLEMA_RELATADO, " & _
+       "(SELECT TOP 1 nome FROM cliente WHERE codigo = V.COD_CLIENTE) AS CLIENTE, " & _
+       "(SELECT TOP 1 CELULAR FROM funcionario WHERE codigo = V.COD_TECNICO) AS CEL_TEC " & _
+       "FROM OS_Atendimento_Externo V WHERE V.STATUS_VISITA = 'AGENDADA' AND V.AVISO_TECNICO = 1 AND V.AVISO_ENVIADO IS NULL " & _
+       "AND V.COD_TECNICO IS NOT NULL AND V.DATA_AGENDADA >= '" & Format(Date, "yyyymmdd") & "' AND V.DATA_AGENDADA < '" & Format(Date + 1, "yyyymmdd") & "' " & _
+       "AND V.HORA_AGENDADA >= '" & sHIni & "' AND V.HORA_AGENDADA <= '" & sHFim & "' ORDER BY V.HORA_AGENDADA;"
+Set r = dbData.OpenRecordset(sSQL)
+
+Set cCod = New Collection
+Set cCel = New Collection
+Set cTxt = New Collection
+Do While Not r.EOF
+    sCel = PDFZap_Digitos(ValidateNull(r("CEL_TEC")) & "")
+    If Len(sCel) >= 10 Then
+        sEnd = ValidateNull(r("ENDERECO")) & ""
+        If (ValidateNull(r("NUMERO")) & "") <> "" Then sEnd = sEnd & ", " & ValidateNull(r("NUMERO"))
+        If (ValidateNull(r("COMPLEMENTO")) & "") <> "" Then sEnd = sEnd & " - " & ValidateNull(r("COMPLEMENTO"))
+        If (ValidateNull(r("BAIRRO")) & "") <> "" Then sEnd = sEnd & " - " & ValidateNull(r("BAIRRO"))
+        If (ValidateNull(r("CIDADE")) & "") <> "" Then sEnd = sEnd & " - " & ValidateNull(r("CIDADE"))
+        nMin = DateDiff("n", Time, TimeValue(ValidateNull(r("HORA_AGENDADA")) & ":00"))
+        If nMin < 1 Then sQuando = "agora" Else sQuando = "daqui a " & nMin & IIf(nMin = 1, " minuto", " minutos")
+        sTxt = "*VOCÊ TEM UMA VISITA TÉCNICA ÀS " & ValidateNull(r("HORA_AGENDADA")) & " hs (" & sQuando & ")*" & vbLf & _
+               "Cliente: " & ValidateNull(r("CLIENTE")) & vbLf
+        If (ValidateNull(r("TELEFONE_CONTATO")) & "") <> "" Then sTxt = sTxt & "Celular: " & ValidateNull(r("TELEFONE_CONTATO")) & vbLf
+        sTxt = sTxt & "Endereço: " & sEnd & vbLf
+        If (ValidateNull(r("REFERENCIA")) & "") <> "" Then sTxt = sTxt & "Referência: " & ValidateNull(r("REFERENCIA")) & vbLf
+        If (ValidateNull(r("PROBLEMA_RELATADO")) & "") <> "" Then sTxt = sTxt & "Problema: " & ValidateNull(r("PROBLEMA_RELATADO"))
+        cCod.Add CLng(r("CODIGO"))
+        cCel.Add sCel
+        cTxt.Add sTxt
+    End If
+    r.MoveNext
+Loop
+If r.State <> 0 Then r.Close
+Set r = Nothing
+
+For i = 1 To cCod.Count
+    If ZapOnlineEnviar(cCel(i), cTxt(i), "", sMsg) Then
+        dbData.Execute "UPDATE OS_Atendimento_Externo SET AVISO_ENVIADO = GETDATE() WHERE CODIGO = " & cCod(i)
+    Else
+        mAvisoProxTentativa = DateAdd("n", 3, Now)
+        Exit For
+    End If
+Next i
+End Sub
+
+Public Sub IniciarOSDaVisita()
+'a agenda pediu para converter uma visita: abre uma OS nova ja com o cliente e o problema relatado
+Dim lVisita As Long
+Dim n As Long
+
+lVisita = vVisitaConv
+vVisitaConv = 0
+If txtCodOS.Text <> "" Or Not cmdNovo.Enabled Then
+    ShowMsg "Há uma OS em andamento. Conclua ou cancele essa OS antes de converter a visita.", vbInformation
+    Exit Sub
+End If
+
+If Not ConfirmarSaidaDaOS() Then Exit Sub
+SSTab1.Tab = 1
+cmdNovo_Click
+If txtCodOS.Text = "" Then Exit Sub
+
+vVisitaAtiva = lVisita
+CboCliente_GotFocus
+For n = 0 To cboCliente.ListCount - 1
+    If cboCliente.ItemData(n) = vClienteConv Then cboCliente.ListIndex = n: Exit For
+Next n
+txtCodCliente.Text = CStr(vClienteConv)
+txtPareceCliente.Text = vProblemaConv
+End Sub
+
+Private Sub VincularVisitaOS()
+'grava o vinculo visita x OS (ja salva), marca a visita como CONVERTIDA e oferece a taxa de visita na 1a OS
+Dim lVisita As Long
+Dim nJa As Long
+Dim rV As ADODB.Recordset
+Dim sErr As String
+
+lVisita = vVisitaAtiva
+vVisitaAtiva = 0
+On Error GoTo deuErro
+
+Set rV = dbData.OpenRecordset("SELECT COUNT(*) AS n FROM OS_Atendimento_Externo_OS WHERE COD_VISITA = " & lVisita & ";")
+If Not rV.EOF Then nJa = Val(ValidateNull(rV("n")) & "")
+If rV.State <> 0 Then rV.Close
+Set rV = Nothing
+
+dbData.Execute "INSERT INTO OS_Atendimento_Externo_OS (COD_VISITA, COD_OS) VALUES (" & lVisita & ", " & txtCodOS.Text & ")"
+dbData.Execute "UPDATE OS_Atendimento_Externo SET STATUS_VISITA = 'CONVERTIDA' WHERE CODIGO = " & lVisita
+If nJa = 0 Then OfertarTaxaVisita vTecnicoConv
+Exit Sub
+
+deuErro:
+sErr = Err.Description
+ShowMsg "A OS foi gravada, mas não foi possível vinculá-la à visita " & lVisita & "." & vbCr & sErr, vbExclamation
+End Sub
+
+Private Sub OfertarTaxaVisita(ByVal CodTecnico As Long)
+'depois de INCLUIR um atendimento externo: oferece lancar a taxa de visita (servico apontado pelo parametro
+'COD_SERVICO_TAXA_VISITA, script 200) na OS. So Climatizacao (OS_Servicos_Auto). Nao lanca se ja houver a taxa na OS.
+Dim rT As ADODB.Recordset
+Dim vCodServ As Long, vNome As String, vValor As Currency, vJa As Long, sMec As String
+
+If OS_FECHADA Then Exit Sub
+If txtCodOS.Text = "" Or txtCodPedido.Text = "" Then Exit Sub
+
+Set rT = dbData.OpenRecordset("SELECT config_valor FROM configuracao WHERE config_nome = 'COD_SERVICO_TAXA_VISITA';")
+If Not rT.EOF Then vCodServ = Val(ValidateNull(rT("config_valor")) & "")
+If rT.State <> 0 Then rT.Close
+If vCodServ = 0 Then Set rT = Nothing: Exit Sub
+
+Set rT = dbData.OpenRecordset("SELECT servico, valor FROM OS_Servicos WHERE codigo = " & vCodServ & ";")
+If rT.EOF Then
+    If rT.State <> 0 Then rT.Close
+    Set rT = Nothing
+    Exit Sub
+End If
+vNome = ValidateNull(rT("servico")) & ""
+vValor = CCur(Val(Replace(ValidateNull(rT("valor")) & "", ",", ".")))
+If rT.State <> 0 Then rT.Close
+
+If vValor <= 0 Then
+    Set rT = Nothing
+    ShowMsg "A taxa de visita não foi lançada: o serviço """ & vNome & """ está com valor zerado." & vbCr & "Cadastre o valor em Cadastro > Serviços e lance a taxa manualmente.", vbInformation
+    Exit Sub
+End If
+
+Set rT = dbData.OpenRecordset("SELECT COUNT(*) AS n FROM OS_Servicos_Auto WHERE cod_os = " & txtCodOS.Text & " AND cod_servico = " & vCodServ & ";")
+If Not rT.EOF Then vJa = Val(ValidateNull(rT("n")) & "")
+If rT.State <> 0 Then rT.Close
+Set rT = Nothing
+If vJa > 0 Then Exit Sub
+
+If ShowMsg("Adicionar a taxa de visita a esta OS?" & vbCr & vbCr & vNome & " - R$ " & Format(vValor, "#,##0.00"), vbQuestion + vbYesNo) = vbNo Then Exit Sub
+
+AutoNumeracao_Servico
+sMec = IIf(CodTecnico > 0, CStr(CodTecnico), "NULL")
+dbData.Execute "INSERT INTO OS_Servicos_Auto (codigo, cod_os, descricao, preco, quantidade, subtotal, desconto, total, data, cod_mecanico, cod_servico) VALUES (" & _
+   xServ & ", " & txtCodOS.Text & ", '" & Replace(Left$(vNome, 40), "'", "''") & "', " & Replace(CStr(vValor), ",", ".") & ", 1, " & Replace(CStr(vValor), ",", ".") & ", 0, " & Replace(CStr(vValor), ",", ".") & ", CONVERT(DATETIME, '" & Format(Date, ocDATA) & "', 103), " & sMec & ", " & vCodServ & ")"
+
+MostrarGrid_Servicos
+
+    'atualizar tabela OS
+    dbData.Execute "UPDATE OS SET " & _
+    "SUBTOTAL = (SELECT ISNULL(SUM(preco * quantidade), 0) FROM OS_Servicos_Auto WHERE (cod_os = " & txtCodOS.Text & ")) + (SELECT ISNULL(SUM(Subtotal), 0) FROM pedidos_itens WHERE (COD_PEDIDO = " & txtCodPedido.Text & ")), " & _
+    "VALOR_DESC = (SELECT ISNULL(SUM(desconto), 0) FROM OS_Servicos_Auto AS OS_Servicos_Auto_1 WHERE (cod_os = " & txtCodOS.Text & ")) + (SELECT ISNULL(SUM(desconto), 0) FROM pedidos_itens AS pedidos_itens_1 WHERE (COD_PEDIDO = " & txtCodPedido.Text & ")), " & _
+    "ValorDescReal = (SELECT ISNULL(SUM(desconto), 0) FROM OS_Servicos_Auto AS OS_Servicos_Auto_1 WHERE (cod_os = " & txtCodOS.Text & ")) + (SELECT ISNULL(SUM(desconto), 0) FROM pedidos_itens AS pedidos_itens_1 WHERE (COD_PEDIDO = " & txtCodPedido.Text & ")), " & _
+    "TOTAL = (SELECT ISNULL(SUM(preco * quantidade), 0) FROM OS_Servicos_Auto AS OS_Servicos_Auto_2 WHERE (cod_os = " & txtCodOS.Text & ")) - (SELECT ISNULL(SUM(desconto), 0) FROM OS_Servicos_Auto AS OS_Servicos_Auto_1 WHERE (cod_os = " & txtCodOS.Text & ")) + (SELECT ISNULL(SUM(Total), 0) FROM pedidos_itens AS pedidos_itens_2 WHERE (COD_PEDIDO = " & txtCodPedido.Text & ")) " & _
+    "Where (COD_OS = " & txtCodOS.Text & ")"
+    
+    'atualizar tabela PEDIDOS
+    dbData.Execute "UPDATE PEDIDOS SET " & _
+    "SUBTOTAL = (SELECT ISNULL(SUM(preco * quantidade), 0) FROM OS_Servicos_Auto WHERE (cod_os = " & txtCodOS.Text & ")) + (SELECT ISNULL(SUM(Subtotal), 0) FROM pedidos_itens WHERE (COD_PEDIDO = " & txtCodPedido.Text & ")), " & _
+    "ValorDescReal = (SELECT ISNULL(SUM(desconto), 0) FROM OS_Servicos_Auto AS OS_Servicos_Auto_1 WHERE (cod_os = " & txtCodOS.Text & ")) + (SELECT ISNULL(SUM(desconto), 0) FROM pedidos_itens AS pedidos_itens_1 WHERE (COD_PEDIDO = " & txtCodPedido.Text & ")), " & _
+    "VALOR_DESC = (SELECT ISNULL(SUM(desconto), 0) FROM OS_Servicos_Auto AS OS_Servicos_Auto_1 WHERE (cod_os = " & txtCodOS.Text & ")) + (SELECT ISNULL(SUM(desconto), 0) FROM pedidos_itens AS pedidos_itens_1 WHERE (COD_PEDIDO = " & txtCodPedido.Text & ")), " & _
+    "TOTAL = (SELECT ISNULL(SUM(preco * quantidade), 0) FROM OS_Servicos_Auto AS OS_Servicos_Auto_2 WHERE (cod_os = " & txtCodOS.Text & ")) - (SELECT ISNULL(SUM(desconto), 0) FROM OS_Servicos_Auto AS OS_Servicos_Auto_1 WHERE (cod_os = " & txtCodOS.Text & ")) + (SELECT ISNULL(SUM(Total), 0) FROM pedidos_itens AS pedidos_itens_2 WHERE (COD_PEDIDO = " & txtCodPedido.Text & ")) " & _
+    "Where (COD_PEDIDO = " & txtCodPedido.Text & ")"
 End Sub
 
 Private Sub menu_Impressao_Garantia_Click()
@@ -15547,13 +15769,13 @@ Dim varValorDescProc As Double
 If txtTotalDesc.Text = "" Then Exit Sub
 If txtSubtotal.Text = "" Then Exit Sub
 
-Dim A As Currency
+Dim a As Currency
 Dim b As Currency
 
 b = txtTotalDesc.Text
-A = txtSubtotal.Text
+a = txtSubtotal.Text
 
-varValorDescProc = ((b - A) / A) * 100
+varValorDescProc = ((b - a) / a) * 100
 txtDescItens.Text = Abs(FormatNumber(varValorDescProc, 6))
 End Sub
 

@@ -21,7 +21,7 @@ Begin VB.Form Empresa_Cadastro
       Height          =   1395
       Left            =   4620
       TabIndex        =   97
-      Top             =   4080
+      Top             =   4680
       Width           =   6915
       Begin VB.TextBox txtPix 
          Appearance      =   0  'Flat
@@ -143,17 +143,17 @@ Begin VB.Form Empresa_Cadastro
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      Height          =   2175
+      Height          =   1635
       Left            =   4620
       TabIndex        =   77
-      Top             =   5580
+      Top             =   6120
       Width           =   6915
       Begin VB.TextBox txtCodDesbloqueio 
          Height          =   315
-         Left            =   1500
+         Left            =   1560
          MaxLength       =   6
          TabIndex        =   83
-         Top             =   1740
+         Top             =   1200
          Width           =   1155
       End
       Begin VB.CheckBox chkProximo 
@@ -176,13 +176,13 @@ Begin VB.Form Empresa_Cadastro
          Width           =   915
       End
       Begin MSFlexGridLib.MSFlexGrid Grid 
-         Height          =   1095
+         Height          =   555
          Left            =   120
          TabIndex        =   80
          Top             =   600
          Width           =   6675
          _ExtentX        =   11774
-         _ExtentY        =   1931
+         _ExtentY        =   979
          _Version        =   393216
          ScrollBars      =   2
          SelectionMode   =   1
@@ -228,9 +228,9 @@ Begin VB.Form Empresa_Cadastro
       End
       Begin ChamaleonBtn.chameleonButton cmdDesbroquear 
          Height          =   315
-         Left            =   3900
+         Left            =   3960
          TabIndex        =   85
-         Top             =   1740
+         Top             =   1200
          Width           =   1395
          _ExtentX        =   2461
          _ExtentY        =   556
@@ -266,9 +266,9 @@ Begin VB.Form Empresa_Cadastro
       End
       Begin ChamaleonBtn.chameleonButton cmdDesbTemp 
          Height          =   315
-         Left            =   5340
+         Left            =   5400
          TabIndex        =   88
-         Top             =   1740
+         Top             =   1200
          Width           =   1395
          _ExtentX        =   2461
          _ExtentY        =   556
@@ -307,9 +307,9 @@ Begin VB.Form Empresa_Cadastro
          BackStyle       =   0  'Transparent
          Caption         =   "Cód. Desbroqueio:"
          Height          =   195
-         Left            =   120
+         Left            =   180
          TabIndex        =   84
-         Top             =   1800
+         Top             =   1260
          Width           =   1320
       End
       Begin VB.Label Label16 
@@ -398,7 +398,7 @@ Begin VB.Form Empresa_Cadastro
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      Height          =   2955
+      Height          =   3555
       Left            =   4620
       TabIndex        =   59
       Top             =   1080
@@ -437,7 +437,7 @@ Begin VB.Form Empresa_Cadastro
          Height          =   195
          Left            =   2280
          TabIndex        =   32
-         Top             =   2640
+         Top             =   3240
          Width           =   1275
       End
       Begin VB.TextBox txtRegime 
@@ -458,7 +458,7 @@ Begin VB.Form Empresa_Cadastro
          Height          =   195
          Left            =   5160
          TabIndex        =   34
-         Top             =   2640
+         Top             =   3240
          Width           =   1635
       End
       Begin VB.CheckBox chkContigenciaNFe 
@@ -469,7 +469,7 @@ Begin VB.Form Empresa_Cadastro
          Height          =   195
          Left            =   3600
          TabIndex        =   33
-         Top             =   2640
+         Top             =   3240
          Width           =   1575
       End
       Begin VB.ComboBox cboPerfil 
@@ -484,9 +484,9 @@ Begin VB.Form Empresa_Cadastro
          Alignment       =   1  'Right Justify
          Appearance      =   0  'Flat
          Height          =   315
-         Left            =   6300
+         Left            =   2700
          TabIndex        =   86
-         Top             =   2160
+         Top             =   2520
          Visible         =   0   'False
          Width           =   495
       End
@@ -578,15 +578,6 @@ Begin VB.Form Empresa_Cadastro
          Top             =   720
          Width           =   5355
       End
-      Begin VB.CommandButton cmdIBSCBS 
-         Caption         =   "IBS/CBS Simples"
-         Height          =   315
-         Left            =   5460
-         TabIndex        =   110
-         ToolTipText     =   "Enquadramento de IBS/CBS do Simples Nacional (NT 2026.005)"
-         Top             =   2145
-         Width           =   1335
-      End
       Begin VB.TextBox txtCRT 
          Alignment       =   2  'Center
          Appearance      =   0  'Flat
@@ -605,6 +596,44 @@ Begin VB.Form Empresa_Cadastro
          TabIndex        =   16
          Top             =   360
          Width           =   1035
+      End
+      Begin ChamaleonBtn.chameleonButton cmdIBSCBS 
+         Height          =   315
+         Left            =   5400
+         TabIndex        =   110
+         Top             =   2160
+         Width           =   1395
+         _ExtentX        =   2461
+         _ExtentY        =   556
+         BTYPE           =   3
+         TX              =   "IBS/CBS Simples"
+         ENAB            =   -1  'True
+         BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         COLTYPE         =   1
+         FOCUSR          =   -1  'True
+         BCOL            =   12632256
+         BCOLO           =   12632256
+         FCOL            =   0
+         FCOLO           =   0
+         MCOL            =   12632256
+         MPTR            =   1
+         MICON           =   "Empresa_Cadastro.frx":3130
+         UMCOL           =   -1  'True
+         SOFT            =   0   'False
+         PICPOS          =   0
+         NGREY           =   0   'False
+         FX              =   0
+         HAND            =   0   'False
+         CHECK           =   0   'False
+         VALUE           =   0   'False
       End
       Begin VB.Label Label24 
          AutoSize        =   -1  'True
@@ -702,9 +731,9 @@ Begin VB.Form Empresa_Cadastro
          BackStyle       =   0  'Transparent
          Caption         =   "% Aliq UF"
          Height          =   195
-         Left            =   5460
+         Left            =   1860
          TabIndex        =   87
-         Top             =   2220
+         Top             =   2520
          Visible         =   0   'False
          Width           =   675
       End
@@ -845,7 +874,7 @@ Begin VB.Form Empresa_Cadastro
       FCOLO           =   0
       MCOL            =   12632256
       MPTR            =   1
-      MICON           =   "Empresa_Cadastro.frx":3130
+      MICON           =   "Empresa_Cadastro.frx":314C
       UMCOL           =   -1  'True
       SOFT            =   0   'False
       PICPOS          =   0
@@ -935,7 +964,7 @@ Begin VB.Form Empresa_Cadastro
          FCOLO           =   0
          MCOL            =   12632256
          MPTR            =   1
-         MICON           =   "Empresa_Cadastro.frx":314C
+         MICON           =   "Empresa_Cadastro.frx":3168
          UMCOL           =   -1  'True
          SOFT            =   0   'False
          PICPOS          =   0
@@ -973,7 +1002,7 @@ Begin VB.Form Empresa_Cadastro
          FCOLO           =   0
          MCOL            =   12632256
          MPTR            =   1
-         MICON           =   "Empresa_Cadastro.frx":3168
+         MICON           =   "Empresa_Cadastro.frx":3184
          UMCOL           =   -1  'True
          SOFT            =   0   'False
          PICPOS          =   0
@@ -1168,7 +1197,7 @@ Begin VB.Form Empresa_Cadastro
          FCOLO           =   0
          MCOL            =   12632256
          MPTR            =   1
-         MICON           =   "Empresa_Cadastro.frx":3184
+         MICON           =   "Empresa_Cadastro.frx":31A0
          UMCOL           =   -1  'True
          SOFT            =   0   'False
          PICPOS          =   0
@@ -1378,7 +1407,7 @@ Begin VB.Form Empresa_Cadastro
       FCOLO           =   0
       MCOL            =   12632256
       MPTR            =   1
-      MICON           =   "Empresa_Cadastro.frx":31A0
+      MICON           =   "Empresa_Cadastro.frx":31BC
       UMCOL           =   -1  'True
       SOFT            =   0   'False
       PICPOS          =   0
@@ -1416,7 +1445,7 @@ Begin VB.Form Empresa_Cadastro
       FCOLO           =   0
       MCOL            =   12632256
       MPTR            =   1
-      MICON           =   "Empresa_Cadastro.frx":31BC
+      MICON           =   "Empresa_Cadastro.frx":31D8
       UMCOL           =   -1  'True
       SOFT            =   0   'False
       PICPOS          =   0
@@ -1449,7 +1478,7 @@ Begin VB.Form Empresa_Cadastro
             Alignment       =   1
             Object.Width           =   2117
             MinWidth        =   2117
-            TextSave        =   "10:36"
+            TextSave        =   "15:32"
          EndProperty
          BeginProperty Panel3 {8E3867AB-8586-11D1-B16A-00C0F0283628} 
             Alignment       =   1
@@ -1548,10 +1577,10 @@ If Trim(cboNFCeSerie.Text) = "" Then cboNFCeSerie.Text = "1"
 
 'Comando de inclusão
 sSQL = "INSERT INTO empresa (" & _
-   "fantasia, razao, cnpj, ie, endereco, cidade, estado, telefone, celular, cep, email, caminho, CodigoIBGE, CRT, DiretorioXML, CertificadoDigital, NFCeIDToken, NFCeCSC, LicencaDLL, BAIRRO, AmbienteNF, pCreditoICMSSimplesNacional, numero, Perfil, pAliqUF, UltimoNSU, ContigenciaNFe, ContigenciaNFCe, Banco, Agencia, Conta, Tipo, Favorecido, Pix, WhatsAppApiKey, IPICompoeDIFAL, VencimentoCert, RegimeTributario, NFCeOffline, IEMunicipal, NFCeSerie, CBSpAliq ) VALUES ('" & _
+   "fantasia, razao, cnpj, ie, endereco, cidade, estado, telefone, celular, cep, email, caminho, CodigoIBGE, CRT, DiretorioXML, CertificadoDigital, NFCeIDToken, NFCeCSC, LicencaDLL, BAIRRO, AmbienteNF, pCreditoICMSSimplesNacional, numero, Perfil, pAliqUF, UltimoNSU, ContigenciaNFe, ContigenciaNFCe, Banco, Agencia, Conta, Tipo, Favorecido, Pix, WhatsAppApiKey, IPICompoeDIFAL, RegimeTributario, NFCeOffline, IEMunicipal, NFCeSerie, CBSpAliq ) VALUES ('" & _
    EA(txtFantasia.Text) & "', '" & EA(txtRazao.Text) & "', '" & EA(mskCNPJ.Text) & "', '" & EA(txtIE.Text) & "', '" & _
    EA(txtEndereco.Text) & "', '" & EA(cboCidade.Text) & "', '" & EA(cboEstado.Text) & "', '" & EA(mskTelefone.Text) & "', '" & EA(mskCelular.Text) & "','" & _
-   EA(mskCEP.Text) & "', '" & EA(txtEmail.Text) & "', '" & EA(txtCaminho.Text) & "', " & txtCodigoIBGE.Text & ", " & txtCRT.Text & ", '" & EA(txtDiretorioXML.Text) & "', '" & EA(txtCertificadoDigital.Text) & "', '" & EA(LPad(txtNFCeIDToken.Text, 6, "0")) & "', '" & EA(txtNFCeCSC.Text) & "', '" & EA(txtLicencaDLL.Text) & "', '" & EA(txtBairro.Text) & "', " & txtAmbienteNF.Text & ", " & FSQL(txtpICMSSN.Text, 2) & ", " & txtNum.Text & ", '" & EA(cboPerfil.Text) & "', " & FSQL(txtAliqUF.Text, 2) & ", 0, " & Abs(chkContigenciaNFe.Value) & ", " & Abs(chkContigenciaNFCe.Value) & ", '" & EA(txtBanco.Text) & "', '" & EA(txtAgencia.Text) & "', '" & EA(txtConta.Text) & "', '" & EA(cboTipo.Text) & "', '" & EA(txtFavorecido.Text) & "', '" & EA(txtPix.Text) & "', 0, '" & Abs(bOpt) & "', null, " & txtRegime.Text & ", " & Abs(chkOffline.Value) & ", '" & EA(txtIEMunicipal.Text) & "', " & Val(cboNFCeSerie.Text) & ", " & FSQL(txtCBSpAliq.Text, 2) & " )"
+   EA(mskCep.Text) & "', '" & EA(txtEmail.Text) & "', '" & EA(txtCaminho.Text) & "', " & txtCodigoIBGE.Text & ", " & txtCRT.Text & ", '" & EA(txtDiretorioXML.Text) & "', '" & EA(txtCertificadoDigital.Text) & "', '" & EA(LPad(txtNFCeIDToken.Text, 6, "0")) & "', '" & EA(txtNFCeCSC.Text) & "', '" & EA(txtLicencaDLL.Text) & "', '" & EA(txtBairro.Text) & "', " & txtAmbienteNF.Text & ", " & FSQL(txtpICMSSN.Text, 2) & ", " & txtNum.Text & ", '" & EA(cboPerfil.Text) & "', " & FSQL(txtAliqUF.Text, 2) & ", 0, " & Abs(chkContigenciaNFe.Value) & ", " & Abs(chkContigenciaNFCe.Value) & ", '" & EA(txtBanco.Text) & "', '" & EA(txtAgencia.Text) & "', '" & EA(txtConta.Text) & "', '" & EA(cboTipo.Text) & "', '" & EA(txtFavorecido.Text) & "', '" & EA(txtPix.Text) & "', 0, '" & Abs(bOpt) & "', " & txtRegime.Text & ", " & Abs(chkOffline.Value) & ", '" & EA(txtIEMunicipal.Text) & "', " & Val(cboNFCeSerie.Text) & ", " & FSQL(txtCBSpAliq.Text, 2) & " )"
 
 'Retorna o resultado da atualização
 Inserir_Dados = dbData.Execute(sSQL)
@@ -1594,7 +1623,7 @@ Private Function Atualizar_Dados() As Boolean
       "estado = '" & EA(cboEstado.Text) & "', " & _
       "telefone = '" & EA(mskTelefone.Text) & "', " & _
       "celular = '" & EA(mskCelular.Text) & "', " & _
-      "cep = '" & EA(mskCEP.Text) & "', " & _
+      "cep = '" & EA(mskCep.Text) & "', " & _
       "email = '" & EA(txtEmail.Text) & "', " & _
       "caminho = '" & EA(txtCaminho.Text) & "', " & _
       "CodigoIBGE = " & txtCodigoIBGE.Text & ", " & _
@@ -1626,8 +1655,8 @@ Private Function Atualizar_CertificadoDigital() As Boolean
    Atualizar_CertificadoDigital = dbData.Execute(sSQL)
 End Function
 
-Private Function REGIME(sREGIME As Integer) As String
-Select Case sREGIME
+Private Function REGIME(sRegime As Integer) As String
+Select Case sRegime
     Case 1
         REGIME$ = "Simples Nacional"
     Case 2
@@ -1666,8 +1695,8 @@ mskTelefone.Mask = ""
 mskTelefone.Text = ""
 mskCelular.Mask = ""
 mskCelular.Text = ""
-mskCEP.Mask = ""
-mskCEP.Text = ""
+mskCep.Mask = ""
+mskCep.Text = ""
 txtEmail.Text = ""
 txtCaminho.Text = ""
 txtCodigoIBGE.Text = ""
@@ -1704,7 +1733,7 @@ Private Sub Mostrar_Dados(rTabela As ADODB.Recordset)
       cboEstado.Text = rTabela("estado")
       mskTelefone.Text = ValidateNull(rTabela("telefone"))
       mskCelular.Text = ValidateNull(rTabela("celular"))
-      mskCEP.Text = rTabela("cep")
+      mskCep.Text = rTabela("cep")
       txtEmail.Text = ValidateNull(rTabela("email"))
       txtCaminho.Text = ValidateNull(rTabela("caminho"))
       txtCodigoIBGE.Text = rTabela("CodigoIBGE")
@@ -2102,7 +2131,6 @@ Set sistCertificado = New snfe.CertDigital
     
     If Not Vazio(NroSerie) Then
        txtCertificadoDigital.Text = NroSerie
-       SQLExecuta "UPDATE empresa SET VencimentoCert = " & FdtSQL(FimValidade)
     End If
     
     Set sistCertificado = Nothing
@@ -2264,10 +2292,10 @@ If txtDia.Text = "" Then Exit Sub
 sSQL = "SELECT cnpj, razao FROM empresa"
 Set r = dbData.OpenRecordset(sSQL)
 
-Dim vCnpj As Integer
+Dim vCNPJ As Integer
 Dim vQuantRazao As Integer
 If Not r.BOF Then
-    vCnpj = SomarDigitos(r("cnpj"))
+    vCNPJ = SomarDigitos(r("cnpj"))
     vQuantRazao = Len(r("razao"))
 End If
 
@@ -2361,10 +2389,10 @@ vDataBloqueio = Format(DateAdd("d", Val(5), vDataInicio), "dd/mm/yy")
     'Desbloqueio
     If vNumeroMes Mod 2 = 0 Then
         'MsgBox "Par!"
-        vCodDesbloqueio = Left(vCnpj, 1) & "" & Left(vQuantRazao, 1) & "" & Len(vMesInt) & "" & vNumeroMes & "" & UCase(Mid(vMesInt, 3, 1))
+        vCodDesbloqueio = Left(vCNPJ, 1) & "" & Left(vQuantRazao, 1) & "" & Len(vMesInt) & "" & vNumeroMes & "" & UCase(Mid(vMesInt, 3, 1))
     Else
         'MsgBox "Ímpar!"
-        vCodDesbloqueio = Mid(vCnpj, 2, 1) & "" & Mid(vQuantRazao, 2, 1) & "" & Len(vMesInt) - 1 & "" & vNumeroMes & "" & UCase(Mid(vMesInt, 2, 1))
+        vCodDesbloqueio = Mid(vCNPJ, 2, 1) & "" & Mid(vQuantRazao, 2, 1) & "" & Len(vMesInt) - 1 & "" & vNumeroMes & "" & UCase(Mid(vMesInt, 2, 1))
     End If
 
     'Desbloqueio temporario
@@ -2589,13 +2617,13 @@ End If
 End Sub
 
 Private Sub mskCep_KeyPress(KeyAscii As Integer)
-   mskCEP.Mask = "##.###-###"
+   mskCep.Mask = "##.###-###"
 End Sub
 
 Private Sub mskCep_LostFocus()
-   If mskCEP.Text = "__.___-___" Then
-      mskCEP.Mask = ""
-      mskCEP.Text = ""
+   If mskCep.Text = "__.___-___" Then
+      mskCep.Mask = ""
+      mskCep.Text = ""
    End If
 End Sub
 
@@ -2853,7 +2881,7 @@ End Sub
 
 Private Sub txtRegime_LostFocus()
 If Not Vazio(txtRegime.Text) Then
-   lblRegime.Caption = REGIME(txtRegime.Text)
+   lblREGIME.Caption = REGIME(txtRegime.Text)
 End If
 
 End Sub

@@ -427,7 +427,13 @@ Private Sub GerarCAtivSNItem(ByVal oNFe As snfe.Util, ByVal vCodProd As Variant,
     If Not SN_NotaAtiva() Then Exit Sub
     If Not SN_ItemInformaCAtivSN() Then Exit Sub
     SN_DadosProduto vCodProd, sAnexoP, sAtivP
-    iRetorno = oNFe.GerarItensAtividadeSimplesNacional(SN_CAtivDoItem(vCAtivItem, sAtivP), mensagemAlerta, mensagemErro)
+    'Chamada tardia (Object): o metodo so existe nas versoes novas da snfe.dll; com a DLL anterior o projeto compila e o cAtivSN simplesmente nao e informado
+    Dim oLate As Object
+    Set oLate = oNFe
+    On Error Resume Next
+    iRetorno = oLate.GerarItensAtividadeSimplesNacional(SN_CAtivDoItem(vCAtivItem, sAtivP), mensagemAlerta, mensagemErro)
+    If Err.Number = 438 Then Err.Clear
+    On Error GoTo 0
 End Sub
 
 Private Function NzD(ByVal v As Variant) As Double

@@ -18,6 +18,27 @@ BEGIN
         RETURN
     END
 
+    -- 1b) PK exige coluna NOT NULL (Msg 8111): se codigo for anulavel, torna NOT NULL (mantem o tipo).
+    --     Se houver codigo NULL, nao da pra decidir sozinho o numero do cliente - para e avisa.
+    IF EXISTS (SELECT 1 FROM sys.columns WHERE object_id = OBJECT_ID('cliente') AND name = 'codigo' COLLATE Latin1_General_CI_AI AND is_nullable = 1)
+    BEGIN
+        IF EXISTS (SELECT 1 FROM cliente WHERE codigo IS NULL)
+        BEGIN
+            RAISERROR('Existem clientes com codigo NULL - corrija (SELECT * FROM cliente WHERE codigo IS NULL) antes de criar a PK.', 16, 1)
+            RETURN
+        END
+        DECLARE @tipo varchar(20), @sqlNN varchar(300)
+        SELECT @tipo = t.name FROM sys.columns c INNER JOIN sys.types t ON t.user_type_id = c.user_type_id
+        WHERE c.object_id = OBJECT_ID('cliente') AND c.name = 'codigo' COLLATE Latin1_General_CI_AI
+        IF @tipo NOT IN ('int', 'bigint', 'smallint')
+        BEGIN
+            RAISERROR('cliente.codigo nao e inteiro - ajuste o tipo manualmente antes de criar a PK.', 16, 1)
+            RETURN
+        END
+        SET @sqlNN = 'ALTER TABLE cliente ALTER COLUMN codigo ' + @tipo + ' NOT NULL'
+        EXEC (@sqlNN)
+    END
+
     -- 2) Cria a Primary Key
     ALTER TABLE cliente
     ADD CONSTRAINT PK_cliente_Codigo PRIMARY KEY (codigo);

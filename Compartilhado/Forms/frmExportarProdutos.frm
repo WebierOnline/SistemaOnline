@@ -1,65 +1,74 @@
 VERSION 5.00
 Object = "{61159A24-3E03-4E76-9CA9-2396C6822B8F}#1.0#0"; "chamaleonbtn.ocx"
-Begin VB.Form frmExportarProdutos
+Begin VB.Form frmExportarProdutos 
    BorderStyle     =   3  'Fixed Dialog
    Caption         =   "Exportar produtos"
-   ClientHeight    =   2655
+   ClientHeight    =   2235
    ClientLeft      =   45
    ClientTop       =   330
-   ClientWidth     =   4215
+   ClientWidth     =   4800
    LinkTopic       =   "Form1"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   2655
-   ScaleWidth      =   4215
+   ScaleHeight     =   2235
+   ScaleWidth      =   4800
    ShowInTaskbar   =   0   'False
    StartUpPosition =   1  'CenterOwner
-   Begin VB.Frame Frame1
+   Begin VB.Frame Frame1 
       Caption         =   " Planilha de produtos (.csv do Excel) "
+      BeginProperty Font 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
       Height          =   1695
-      Left            =   240
+      Left            =   60
       TabIndex        =   3
-      Top             =   120
-      Width           =   3735
-      Begin VB.OptionButton optWhatsapp
+      Top             =   60
+      Width           =   4695
+      Begin VB.OptionButton optWhatsapp 
          Caption         =   "Enviar por WhatsApp"
          Height          =   315
          Left            =   360
          TabIndex        =   2
-         Top             =   1140
-         Width           =   3015
+         Top             =   1080
+         Width           =   4215
       End
-      Begin VB.OptionButton optEmail
+      Begin VB.OptionButton optEmail 
          Caption         =   "Enviar por e-mail"
          Height          =   315
          Left            =   360
          TabIndex        =   1
          Top             =   720
-         Width           =   3015
+         Width           =   4275
       End
-      Begin VB.OptionButton optSalvar
+      Begin VB.OptionButton optSalvar 
          Caption         =   "Salvar .csv neste computador"
          Height          =   315
          Left            =   360
          TabIndex        =   0
-         Top             =   300
+         Top             =   360
          Value           =   -1  'True
-         Width           =   3015
+         Width           =   4275
       End
    End
-   Begin ChamaleonBtn.chameleonButton cmdOK
+   Begin ChamaleonBtn.chameleonButton cmdOK 
       Default         =   -1  'True
       Height          =   375
-      Left            =   360
+      Left            =   60
       TabIndex        =   4
-      Top             =   2040
+      Top             =   1800
       Width           =   1575
       _ExtentX        =   2778
       _ExtentY        =   661
       BTYPE           =   3
       TX              =   "OK"
       ENAB            =   -1  'True
-      BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851}
+      BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "MS Sans Serif"
          Size            =   8.25
          Charset         =   0
@@ -76,6 +85,7 @@ Begin VB.Form frmExportarProdutos
       FCOLO           =   0
       MCOL            =   12632256
       MPTR            =   1
+      MICON           =   "frmExportarProdutos.frx":0000
       UMCOL           =   -1  'True
       SOFT            =   0   'False
       PICPOS          =   0
@@ -85,19 +95,19 @@ Begin VB.Form frmExportarProdutos
       CHECK           =   0   'False
       VALUE           =   0   'False
    End
-   Begin ChamaleonBtn.chameleonButton cmdCancelar
+   Begin ChamaleonBtn.chameleonButton cmdCancelar 
       Cancel          =   -1  'True
       Height          =   375
-      Left            =   2280
+      Left            =   3180
       TabIndex        =   5
-      Top             =   2040
+      Top             =   1800
       Width           =   1575
       _ExtentX        =   2778
       _ExtentY        =   661
       BTYPE           =   3
       TX              =   "Cancelar"
       ENAB            =   -1  'True
-      BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851}
+      BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "MS Sans Serif"
          Size            =   8.25
          Charset         =   0
@@ -114,6 +124,7 @@ Begin VB.Form frmExportarProdutos
       FCOLO           =   0
       MCOL            =   12632256
       MPTR            =   1
+      MICON           =   "frmExportarProdutos.frx":001C
       UMCOL           =   -1  'True
       SOFT            =   0   'False
       PICPOS          =   0

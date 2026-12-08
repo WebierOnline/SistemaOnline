@@ -2,23 +2,23 @@ VERSION 5.00
 Object = "{61159A24-3E03-4E76-9CA9-2396C6822B8F}#1.0#0"; "chamaleonbtn.ocx"
 Object = "{5E9E78A0-531B-11CF-91F6-C2863C385E30}#1.0#0"; "msflxgrd.ocx"
 Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "msmask32.ocx"
-Begin VB.Form frmNFSe_ADN
+Begin VB.Form frmNFSe_ADN 
    BorderStyle     =   1  'Fixed Single
    Caption         =   "NFS-e recebidas e emitidas fora do sistema (Ambiente de Dados Nacional)"
    ClientHeight    =   8400
    ClientLeft      =   45
    ClientTop       =   375
-   ClientWidth     =   12360
+   ClientWidth     =   12330
    KeyPreview      =   -1  'True
    LinkTopic       =   "Form1"
    MaxButton       =   0   'False
    MinButton       =   0   'False
    ScaleHeight     =   8400
-   ScaleWidth      =   12360
+   ScaleWidth      =   12330
    StartUpPosition =   2  'CenterScreen
-   Begin VB.Frame fraFiltro
+   Begin VB.Frame fraFiltro 
       Caption         =   "Pesquisa"
-      BeginProperty Font
+      BeginProperty Font 
          Name            =   "Arial"
          Size            =   8.25
          Charset         =   0
@@ -32,7 +32,7 @@ Begin VB.Form frmNFSe_ADN
       TabIndex        =   0
       Top             =   60
       Width           =   12120
-      Begin VB.ComboBox cboTipo
+      Begin VB.ComboBox cboTipo 
          Appearance      =   0  'Flat
          Height          =   315
          Left            =   2220
@@ -41,9 +41,9 @@ Begin VB.Form frmNFSe_ADN
          Top             =   1030
          Width           =   2895
       End
-      Begin VB.Frame frmFiltros
+      Begin VB.Frame frmFiltros 
          Caption         =   "Critérios"
-         BeginProperty Font
+         BeginProperty Font 
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -58,7 +58,7 @@ Begin VB.Form frmNFSe_ADN
          TabIndex        =   6
          Top             =   180
          Width           =   7335
-         Begin VB.ComboBox cboNome
+         Begin VB.ComboBox cboNome 
             Height          =   315
             Left            =   60
             TabIndex        =   15
@@ -66,7 +66,7 @@ Begin VB.Form frmNFSe_ADN
             Visible         =   0   'False
             Width           =   5925
          End
-         Begin VB.ComboBox cboAno
+         Begin VB.ComboBox cboAno 
             Height          =   315
             Left            =   1680
             Style           =   2  'Dropdown List
@@ -74,7 +74,7 @@ Begin VB.Form frmNFSe_ADN
             Top             =   405
             Width           =   1000
          End
-         Begin VB.ComboBox cboMes
+         Begin VB.ComboBox cboMes 
             Height          =   315
             Left            =   60
             Style           =   2  'Dropdown List
@@ -82,7 +82,7 @@ Begin VB.Form frmNFSe_ADN
             Top             =   405
             Width           =   1500
          End
-         Begin ChamaleonBtn.chameleonButton cmdPesquisar
+         Begin ChamaleonBtn.chameleonButton cmdPesquisar 
             Height          =   315
             Left            =   6060
             TabIndex        =   16
@@ -93,7 +93,7 @@ Begin VB.Form frmNFSe_ADN
             BTYPE           =   3
             TX              =   "&Pesquisar"
             ENAB            =   -1  'True
-            BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851}
+            BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
                Name            =   "MS Sans Serif"
                Size            =   8.25
                Charset         =   0
@@ -120,7 +120,7 @@ Begin VB.Form frmNFSe_ADN
             CHECK           =   0   'False
             VALUE           =   0   'False
          End
-         Begin MSMask.MaskEdBox mskDe
+         Begin MSMask.MaskEdBox mskDe 
             Height          =   315
             Left            =   60
             TabIndex        =   11
@@ -134,7 +134,7 @@ Begin VB.Form frmNFSe_ADN
             Mask            =   "##/##/##"
             PromptChar      =   "_"
          End
-         Begin ChamaleonBtn.chameleonButton calDe
+         Begin ChamaleonBtn.chameleonButton calDe 
             Height          =   315
             Left            =   1185
             TabIndex        =   12
@@ -148,7 +148,7 @@ Begin VB.Form frmNFSe_ADN
             BTYPE           =   8
             TX              =   ""
             ENAB            =   -1  'True
-            BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851}
+            BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
                Name            =   "MS Sans Serif"
                Size            =   8.25
                Charset         =   0
@@ -177,7 +177,7 @@ Begin VB.Form frmNFSe_ADN
             CHECK           =   0   'False
             VALUE           =   0   'False
          End
-         Begin MSMask.MaskEdBox mskAte
+         Begin MSMask.MaskEdBox mskAte 
             Height          =   315
             Left            =   1680
             TabIndex        =   13
@@ -191,7 +191,7 @@ Begin VB.Form frmNFSe_ADN
             Mask            =   "##/##/##"
             PromptChar      =   "_"
          End
-         Begin ChamaleonBtn.chameleonButton calAte
+         Begin ChamaleonBtn.chameleonButton calAte 
             Height          =   315
             Left            =   2805
             TabIndex        =   14
@@ -205,7 +205,7 @@ Begin VB.Form frmNFSe_ADN
             BTYPE           =   8
             TX              =   ""
             ENAB            =   -1  'True
-            BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851}
+            BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
                Name            =   "MS Sans Serif"
                Size            =   8.25
                Charset         =   0
@@ -234,7 +234,7 @@ Begin VB.Form frmNFSe_ADN
             CHECK           =   0   'False
             VALUE           =   0   'False
          End
-         Begin VB.Label lblAno
+         Begin VB.Label lblAno 
             AutoSize        =   -1  'True
             BackStyle       =   0  'Transparent
             Caption         =   "Ano:"
@@ -244,7 +244,7 @@ Begin VB.Form frmNFSe_ADN
             Top             =   180
             Width           =   330
          End
-         Begin VB.Label lblMes
+         Begin VB.Label lblMes 
             AutoSize        =   -1  'True
             BackStyle       =   0  'Transparent
             Caption         =   "Mês:"
@@ -255,9 +255,9 @@ Begin VB.Form frmNFSe_ADN
             Width           =   345
          End
       End
-      Begin VB.Frame frmCriterios
+      Begin VB.Frame frmCriterios 
          Caption         =   "Filtros"
-         BeginProperty Font
+         BeginProperty Font 
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -272,7 +272,7 @@ Begin VB.Form frmNFSe_ADN
          TabIndex        =   1
          Top             =   180
          Width           =   1155
-         Begin VB.OptionButton optTodos
+         Begin VB.OptionButton optTodos 
             Caption         =   "Todos"
             Height          =   195
             Left            =   120
@@ -280,7 +280,7 @@ Begin VB.Form frmNFSe_ADN
             Top             =   240
             Width           =   795
          End
-         Begin VB.OptionButton optNome
+         Begin VB.OptionButton optNome 
             Caption         =   "Nome"
             Height          =   195
             Left            =   120
@@ -288,7 +288,7 @@ Begin VB.Form frmNFSe_ADN
             Top             =   840
             Width           =   795
          End
-         Begin VB.OptionButton optPeriodo
+         Begin VB.OptionButton optPeriodo 
             Caption         =   "Período"
             Height          =   195
             Left            =   120
@@ -296,7 +296,7 @@ Begin VB.Form frmNFSe_ADN
             Top             =   640
             Width           =   915
          End
-         Begin VB.OptionButton optMensal
+         Begin VB.OptionButton optMensal 
             Caption         =   "Mensal"
             Height          =   195
             Left            =   120
@@ -306,11 +306,11 @@ Begin VB.Form frmNFSe_ADN
             Width           =   915
          End
       End
-      Begin VB.Label lblTipo
+      Begin VB.Label lblTipo 
          AutoSize        =   -1  'True
          BackStyle       =   0  'Transparent
          Caption         =   "Mostrar:"
-         BeginProperty Font
+         BeginProperty Font 
             Name            =   "MS Sans Serif"
             Size            =   8.25
             Charset         =   0
@@ -326,14 +326,14 @@ Begin VB.Form frmNFSe_ADN
          Width           =   810
       End
    End
-   Begin MSFlexGridLib.MSFlexGrid grdDocs
-      Height          =   4935
+   Begin MSFlexGridLib.MSFlexGrid grdDocs 
+      Height          =   5235
       Left            =   120
       TabIndex        =   19
       Top             =   1560
       Width           =   12120
       _ExtentX        =   21378
-      _ExtentY        =   8705
+      _ExtentY        =   9234
       _Version        =   393216
       Cols            =   11
       FixedCols       =   0
@@ -342,53 +342,174 @@ Begin VB.Form frmNFSe_ADN
       AllowUserResizing=   1
       Appearance      =   0
    End
-   Begin VB.CommandButton cmdBuscar
-      Caption         =   "&Buscar novas no ADN"
-      Height          =   375
+   Begin ChamaleonBtn.chameleonButton cmdBuscar 
+      Height          =   315
       Left            =   120
-      TabIndex        =   21
-      ToolTipText     =   "Baixa do Ambiente de Dados Nacional as NFS-e e os eventos desde a última busca"
-      Top             =   7440
-      Width           =   2295
-   End
-   Begin VB.CommandButton cmdDanfse
-      Caption         =   "&DANFSe / PDF"
-      Height          =   375
-      Left            =   2490
       TabIndex        =   22
-      Top             =   7440
-      Width           =   1695
+      Top             =   7680
+      Width           =   2055
+      _ExtentX        =   3625
+      _ExtentY        =   556
+      BTYPE           =   3
+      TX              =   "&Buscar novas no ADN"
+      ENAB            =   -1  'True
+      BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      COLTYPE         =   1
+      FOCUSR          =   -1  'True
+      BCOL            =   12632256
+      BCOLO           =   12632256
+      FCOL            =   0
+      FCOLO           =   0
+      MCOL            =   12632256
+      MPTR            =   1
+      MICON           =   "frmNFSe_ADN.frx":8DA0
+      UMCOL           =   -1  'True
+      SOFT            =   0   'False
+      PICPOS          =   0
+      NGREY           =   0   'False
+      FX              =   0
+      HAND            =   0   'False
+      CHECK           =   0   'False
+      VALUE           =   0   'False
    End
-   Begin VB.CommandButton cmdPasta
-      Caption         =   "Abrir pasta do &XML"
-      Height          =   375
-      Left            =   4260
+   Begin ChamaleonBtn.chameleonButton cmdFechar 
+      Height          =   315
+      Left            =   10980
       TabIndex        =   23
-      Top             =   7440
-      Width           =   1935
+      Top             =   7680
+      Width           =   1275
+      _ExtentX        =   2249
+      _ExtentY        =   556
+      BTYPE           =   3
+      TX              =   "&Fechar"
+      ENAB            =   -1  'True
+      BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      COLTYPE         =   1
+      FOCUSR          =   -1  'True
+      BCOL            =   12632256
+      BCOLO           =   12632256
+      FCOL            =   0
+      FCOLO           =   0
+      MCOL            =   12632256
+      MPTR            =   1
+      MICON           =   "frmNFSe_ADN.frx":8DBC
+      UMCOL           =   -1  'True
+      SOFT            =   0   'False
+      PICPOS          =   0
+      NGREY           =   0   'False
+      FX              =   0
+      HAND            =   0   'False
+      CHECK           =   0   'False
+      VALUE           =   0   'False
    End
-   Begin VB.CommandButton cmdFechar
-      Cancel          =   -1  'True
-      Caption         =   "&Fechar"
-      Height          =   375
-      Left            =   10545
-      TabIndex        =   25
-      Top             =   7440
-      Width           =   1695
-   End
-   Begin VB.Label lblUltima
-      Height          =   255
-      Left            =   120
+   Begin ChamaleonBtn.chameleonButton cmdDanfse 
+      Height          =   315
+      Left            =   2220
       TabIndex        =   24
-      Top             =   7980
+      Top             =   7680
+      Width           =   1755
+      _ExtentX        =   3096
+      _ExtentY        =   556
+      BTYPE           =   3
+      TX              =   "&DANFSe / PDF"
+      ENAB            =   -1  'True
+      BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      COLTYPE         =   1
+      FOCUSR          =   -1  'True
+      BCOL            =   12632256
+      BCOLO           =   12632256
+      FCOL            =   0
+      FCOLO           =   0
+      MCOL            =   12632256
+      MPTR            =   1
+      MICON           =   "frmNFSe_ADN.frx":8DD8
+      UMCOL           =   -1  'True
+      SOFT            =   0   'False
+      PICPOS          =   0
+      NGREY           =   0   'False
+      FX              =   0
+      HAND            =   0   'False
+      CHECK           =   0   'False
+      VALUE           =   0   'False
+   End
+   Begin ChamaleonBtn.chameleonButton cmdPasta 
+      Height          =   315
+      Left            =   4020
+      TabIndex        =   25
+      Top             =   7680
+      Width           =   1755
+      _ExtentX        =   3096
+      _ExtentY        =   556
+      BTYPE           =   3
+      TX              =   "Abrir pasta do &XML"
+      ENAB            =   -1  'True
+      BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      COLTYPE         =   1
+      FOCUSR          =   -1  'True
+      BCOL            =   12632256
+      BCOLO           =   12632256
+      FCOL            =   0
+      FCOLO           =   0
+      MCOL            =   12632256
+      MPTR            =   1
+      MICON           =   "frmNFSe_ADN.frx":8DF4
+      UMCOL           =   -1  'True
+      SOFT            =   0   'False
+      PICPOS          =   0
+      NGREY           =   0   'False
+      FX              =   0
+      HAND            =   0   'False
+      CHECK           =   0   'False
+      VALUE           =   0   'False
+   End
+   Begin VB.Label lblUltima 
+      Height          =   255
+      Left            =   180
+      TabIndex        =   21
+      Top             =   8100
       Width           =   12120
    End
-   Begin VB.Label lblMensagem
+   Begin VB.Label lblMensagem 
+      Appearance      =   0  'Flat
+      BackColor       =   &H80000005&
       BorderStyle     =   1  'Fixed Single
+      ForeColor       =   &H80000008&
       Height          =   795
       Left            =   120
       TabIndex        =   20
-      Top             =   6555
+      Top             =   6855
       Width           =   12120
    End
 End

@@ -317,15 +317,15 @@ Begin VB.Form Notas_Destinadas_Consulta
          BeginProperty Panel1 {8E3867AB-8586-11D1-B16A-00C0F0283628} 
             AutoSize        =   1
             Object.Width           =   22437
-            Text            =   "Desenv.: Online.Info Sistemas - Tel.: (89) 9 8817-7036"
-            TextSave        =   "Desenv.: Online.Info Sistemas - Tel.: (89) 9 8817-7036"
+            Text            =   "Desenv.: Online.Info Sistemas - Tel.: (89) 9 9427-5280"
+            TextSave        =   "Desenv.: Online.Info Sistemas - Tel.: (89) 9 9427-5280"
          EndProperty
          BeginProperty Panel2 {8E3867AB-8586-11D1-B16A-00C0F0283628} 
             Style           =   5
             Alignment       =   1
             Object.Width           =   2117
             MinWidth        =   2117
-            TextSave        =   "07:56"
+            TextSave        =   "05:55"
          EndProperty
          BeginProperty Panel3 {8E3867AB-8586-11D1-B16A-00C0F0283628} 
             Alignment       =   1
@@ -1110,9 +1110,9 @@ Dim sistNFe As snfe.Util
   'chaveNFe = Grid.TextMatrix(i, 7)
   
   xCaminhoXML = dirXML & "nfe\arquivos\ConfRecebto\" & vChave & "-procNFe.xml"
-If Existe(xCaminhoXML) = 0 Then xCaminhoXML = dirXML & "nfe\arquivos\DFe\" & vChave & "-procNFe.xml"   'a DLL grava o procNFe em DFe
+If existe(xCaminhoXML) = 0 Then xCaminhoXML = dirXML & "nfe\arquivos\DFe\" & vChave & "-procNFe.xml"   'a DLL grava o procNFe em DFe
 
-  If Not Existe(xCaminhoXML) Then
+  If Not existe(xCaminhoXML) Then
      MsgBox "Arquivo XML: " & xCaminhoXML & " não foi localizado!", vbExclamation + vbOKOnly, "ATENÇÃO"
      Exit Sub
   End If
@@ -1134,7 +1134,7 @@ End Sub
 'Manifestação do destinatário. A Ciência (que o monitor envia sozinho) não encerra a nota: depois dela ainda cabe um
 'evento definitivo (Confirmação, Desconhecimento ou Operação não Realizada), que é único e não pode ser desfeito.
 Private Sub cmdEnviarManifestacao_Click()
-Dim i As Long, vID As Long, vChave As String, vCnpj As String, vAtual As String
+Dim i As Long, vID As Long, vChave As String, vCNPJ As String, vAtual As String
 Dim TipoEvento As String, Justificativa As String, sMotivo As String
 
 For i = 1 To Grid.rows - 1
@@ -1147,7 +1147,7 @@ For i = 1 To Grid.rows - 1
 Next
 If vID = 0 Then Exit Sub
 
-vAtual = EventoDaNota(vID, vChave, vCnpj)
+vAtual = EventoDaNota(vID, vChave, vCNPJ)
 Select Case vAtual
 Case "X"
    MsgBox "Nota não encontrada. Atualize a lista e tente novamente.", vbInformation, "Aviso do Sistema"
@@ -1225,7 +1225,7 @@ Call cmdAtualizarGrid_Click
 End Sub
 
 'Manifestação atual da nota, lida do banco: "" nenhuma, "1" ciência, "0"/"2"/"3" definitiva, "C" cancelada, "X" não achada
-Private Function EventoDaNota(ByVal vID As Long, ByRef vChave As String, ByRef vCnpj As String) As String
+Private Function EventoDaNota(ByVal vID As Long, ByRef vChave As String, ByRef vCNPJ As String) As String
 Dim rs As ADODB.Recordset, sTexto As String, sCod As String
 
 EventoDaNota = "X"
@@ -1234,7 +1234,7 @@ Set rs = dbData.OpenRecordset("SELECT ChaveAcesso, CNPJFornecedor, ISNULL(TipoEv
                               "FROM TbNotasDestinadasManifestacao WHERE IdNFConsulta = " & vID)
 If Not rs.EOF Then
    vChave = MON_Txt(rs("ChaveAcesso"))
-   vCnpj = MON_Txt(rs("CNPJFornecedor"))
+   vCNPJ = MON_Txt(rs("CNPJFornecedor"))
    sTexto = MON_Txt(rs("TipoEvento"))
    sCod = MON_Txt(rs("TipoEventoCodigo"))
    If sCod = "110111" Then
@@ -1325,11 +1325,11 @@ End Function
 
 'Envia a manifestação de uma nota e grava o resultado. Retorna "" se a SEFAZ registrou, ou o motivo de não ter enviado.
 Private Function ManifestarNota(ByVal vID As Long, ByVal TipoEvento As String, ByVal Justificativa As String) As String
-Dim vChave As String, vCnpj As String, vAtual As String, DataHora As String
+Dim vChave As String, vCNPJ As String, vAtual As String, DataHora As String
 
 On Error GoTo deuErro
 
-vAtual = EventoDaNota(vID, vChave, vCnpj)
+vAtual = EventoDaNota(vID, vChave, vCNPJ)
 Select Case vAtual
 Case "X"
    ManifestarNota = "nota não encontrada"
@@ -1353,7 +1353,7 @@ End If
 
 DataHora = Format(Date, "yyyy-mm-dd") & "T" & Format(Now, "hh:mm:ss") & UTC
 'parênteses: os parâmetros de TransmitirManDest são Variant ByRef (passar String direto não compila)
-If Not TransmitirManDest((vCnpj), (vChave), (DataHora), (TipoEvento), IIf(TipoEvento = "3", Justificativa, ""), True) Then
+If Not TransmitirManDest((vCNPJ), (vChave), (DataHora), (TipoEvento), IIf(TipoEvento = "3", Justificativa, ""), True) Then
    ManifestarNota = "recusada pela SEFAZ (" & cStat2 & " - " & NFeValidate & ")"
    Exit Function
 End If
@@ -1416,7 +1416,7 @@ If Vazio(vChave) Then Exit Sub
 dirXML = SQLExecutaRetorno("SELECT DiretorioXML FROM empresa", "DiretorioXML", "")
 dirXML = IIf(Right(dirXML, 1) = "\", dirXML, dirXML & "\")
 xCaminhoXML = dirXML & "nfe\arquivos\ConfRecebto\" & vChave & "-procNFe.xml"
-If Existe(xCaminhoXML) = 0 Then xCaminhoXML = dirXML & "nfe\arquivos\DFe\" & vChave & "-procNFe.xml"   'a DLL grava o procNFe em DFe
+If existe(xCaminhoXML) = 0 Then xCaminhoXML = dirXML & "nfe\arquivos\DFe\" & vChave & "-procNFe.xml"   'a DLL grava o procNFe em DFe
 
 'Nota já lançada na Entrada de Estoque (pela entrada XML ou por aqui): oferece abrir a entrada em vez de importar de novo
 Set rsEnt = dbData.OpenRecordset("SELECT TOP 1 CodigoNota, ISNULL(NumeroNota, 0) AS NumeroNota, " & _
@@ -1440,14 +1440,14 @@ If lCodNota > 0 Then
              "Entrada: " & lCodNota & "   NF: " & sNumero & "   Situação: " & sStatus & vbNewLine & vbNewLine & _
              "Nada será lançado de novo no estoque. Deseja abrir essa entrada?", vbQuestion + vbYesNo, "Aviso do Sistema") = vbYes Then
       Load Entrada_Estoque
-      Entrada_Estoque.AbrirEntradaExistente lCodNota, IIf(Existe(xCaminhoXML) = -1, xCaminhoXML, "")
+      Entrada_Estoque.AbrirEntradaExistente lCodNota, IIf(existe(xCaminhoXML) = -1, xCaminhoXML, "")
       Entrada_Estoque.Show 1
       Call cmdAtualizarGrid_Click
    End If
    Exit Sub
 End If
 
-If Existe(xCaminhoXML) = -1 Then
+If existe(xCaminhoXML) = -1 Then
    Load Entrada_Estoque
    If Entrada_Estoque.ImportarXML(xCaminhoXML) Then
       Entrada_Estoque.CriarEntradaEstoque Entrada_Estoque.CodigoNotaAtual   'antes passava "Compra", que não existe neste form (ia 0)

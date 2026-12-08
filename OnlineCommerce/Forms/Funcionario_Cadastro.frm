@@ -2761,6 +2761,16 @@ Private Sub cmdSalvarSenha_Click()
 
 End Sub
 
+Public Sub PosicionarFuncionario(ByVal lCod As Long)
+'chamado por quem abre o cadastro ja num funcionario (ex.: tecnico da agenda de visitas); usar entre Load e Show
+frmDados.Enabled = True
+frmEmpresa.Enabled = True
+frmDocumento.Enabled = True
+frmBancario.Enabled = True
+txtCodigo.Text = ""
+txtCodigo.Text = CStr(lCod)
+End Sub
+
 Private Sub Grid_DblClick()
 frmDados.Enabled = True
 frmEmpresa.Enabled = True
@@ -2789,11 +2799,11 @@ Private Sub mskAdmissao_LostFocus()
 End Sub
 
 Private Sub mskCelular_KeyPress(KeyAscii As Integer)
-   mskCelular.Mask = "(##) ####-####"
+   mskCelular.Mask = "(##) #####-####"
 End Sub
 
 Private Sub mskCelular_LostFocus()
-   If mskCelular.Text = "(__) ____-____" Then
+   If mskCelular.Text = "(__) _____-____" Then
       mskCelular.Mask = ""
       mskCelular.Text = ""
    End If

@@ -55,45 +55,25 @@ Begin VB.Form Entrada_Estoque
       TabPicture(1)   =   "Entrada_Estoque.frx":001C
       Tab(1).ControlEnabled=   0   'False
       Tab(1).Control(0)=   "Label14"
-      Tab(1).Control(0).Enabled=   0   'False
       Tab(1).Control(1)=   "Label11"
-      Tab(1).Control(1).Enabled=   0   'False
       Tab(1).Control(2)=   "Label15"
-      Tab(1).Control(2).Enabled=   0   'False
       Tab(1).Control(3)=   "Label16"
-      Tab(1).Control(3).Enabled=   0   'False
       Tab(1).Control(4)=   "Label19"
-      Tab(1).Control(4).Enabled=   0   'False
       Tab(1).Control(5)=   "Label20"
-      Tab(1).Control(5).Enabled=   0   'False
       Tab(1).Control(6)=   "Label21"
-      Tab(1).Control(6).Enabled=   0   'False
       Tab(1).Control(7)=   "Label8"
-      Tab(1).Control(7).Enabled=   0   'False
       Tab(1).Control(8)=   "Label7"
-      Tab(1).Control(8).Enabled=   0   'False
       Tab(1).Control(9)=   "Label22"
-      Tab(1).Control(9).Enabled=   0   'False
       Tab(1).Control(10)=   "Label18"
-      Tab(1).Control(10).Enabled=   0   'False
       Tab(1).Control(11)=   "Label17"
-      Tab(1).Control(11).Enabled=   0   'False
       Tab(1).Control(12)=   "Label10"
-      Tab(1).Control(12).Enabled=   0   'False
       Tab(1).Control(13)=   "Label12"
-      Tab(1).Control(13).Enabled=   0   'False
       Tab(1).Control(14)=   "Label13"
-      Tab(1).Control(14).Enabled=   0   'False
       Tab(1).Control(15)=   "Label9"
-      Tab(1).Control(15).Enabled=   0   'False
       Tab(1).Control(16)=   "lblTotalNota"
-      Tab(1).Control(16).Enabled=   0   'False
       Tab(1).Control(17)=   "lblSomaNota"
-      Tab(1).Control(17).Enabled=   0   'False
       Tab(1).Control(18)=   "GridNotas"
-      Tab(1).Control(18).Enabled=   0   'False
       Tab(1).Control(19)=   "Frame3"
-      Tab(1).Control(19).Enabled=   0   'False
       Tab(1).ControlCount=   20
       Begin VB.Frame frmProdFracionado 
          Height          =   3675
@@ -1212,10 +1192,54 @@ Begin VB.Form Entrada_Estoque
                Strikethrough   =   0   'False
             EndProperty
             Height          =   1215
-            Left            =   5280
+            Left            =   5040
             TabIndex        =   98
             Top             =   1140
-            Width           =   7635
+            Width           =   8535
+            Begin VB.Frame Frame19 
+               Caption         =   "Caixa"
+               BeginProperty Font 
+                  Name            =   "MS Sans Serif"
+                  Size            =   8.25
+                  Charset         =   0
+                  Weight          =   700
+                  Underline       =   0   'False
+                  Italic          =   0   'False
+                  Strikethrough   =   0   'False
+               EndProperty
+               Height          =   915
+               Left            =   7260
+               TabIndex        =   211
+               Top             =   240
+               Width           =   1215
+               Begin VB.TextBox txtValorCX 
+                  Alignment       =   1  'Right Justify
+                  BeginProperty Font 
+                     Name            =   "MS Sans Serif"
+                     Size            =   8.25
+                     Charset         =   0
+                     Weight          =   700
+                     Underline       =   0   'False
+                     Italic          =   0   'False
+                     Strikethrough   =   0   'False
+                  EndProperty
+                  Height          =   315
+                  Left            =   60
+                  TabIndex        =   212
+                  Top             =   480
+                  Width           =   1095
+               End
+               Begin VB.Label Label2 
+                  AutoSize        =   -1  'True
+                  BackStyle       =   0  'Transparent
+                  Caption         =   "Valor"
+                  Height          =   195
+                  Left            =   60
+                  TabIndex        =   213
+                  Top             =   240
+                  Width           =   360
+               End
+            End
             Begin VB.Frame Frame14 
                Caption         =   "Varejo - À vista"
                BeginProperty Font 
@@ -1231,11 +1255,11 @@ Begin VB.Form Entrada_Estoque
                Left            =   60
                TabIndex        =   71
                Top             =   240
-               Width           =   1995
+               Width           =   1935
                Begin VB.TextBox txtValorVV 
                   Alignment       =   1  'Right Justify
                   Height          =   315
-                  Left            =   900
+                  Left            =   840
                   TabIndex        =   14
                   Top             =   480
                   Width           =   795
@@ -1246,11 +1270,11 @@ Begin VB.Form Entrada_Estoque
                   Left            =   60
                   TabIndex        =   13
                   Top             =   480
-                  Width           =   780
+                  Width           =   720
                End
                Begin ChamaleonBtn.chameleonButton chameleonButton1 
                   Height          =   315
-                  Left            =   1740
+                  Left            =   1680
                   TabIndex        =   15
                   Top             =   480
                   Width           =   195
@@ -1291,7 +1315,7 @@ Begin VB.Form Entrada_Estoque
                   BackStyle       =   0  'Transparent
                   Caption         =   "Valor"
                   Height          =   195
-                  Left            =   900
+                  Left            =   840
                   TabIndex        =   75
                   Top             =   240
                   Width           =   360
@@ -1319,22 +1343,22 @@ Begin VB.Form Entrada_Estoque
                   Strikethrough   =   0   'False
                EndProperty
                Height          =   915
-               Left            =   2100
+               Left            =   2040
                TabIndex        =   105
                Top             =   240
-               Width           =   1755
+               Width           =   1695
                Begin VB.TextBox txtMargemVP 
                   Alignment       =   1  'Right Justify
                   Height          =   315
                   Left            =   60
                   TabIndex        =   16
                   Top             =   480
-                  Width           =   780
+                  Width           =   720
                End
                Begin VB.TextBox txtValorVP 
                   Alignment       =   1  'Right Justify
                   Height          =   315
-                  Left            =   900
+                  Left            =   840
                   TabIndex        =   17
                   Top             =   480
                   Width           =   795
@@ -1354,7 +1378,7 @@ Begin VB.Form Entrada_Estoque
                   BackStyle       =   0  'Transparent
                   Caption         =   "Valor"
                   Height          =   195
-                  Left            =   900
+                  Left            =   840
                   TabIndex        =   84
                   Top             =   240
                   Width           =   360
@@ -1372,14 +1396,14 @@ Begin VB.Form Entrada_Estoque
                   Strikethrough   =   0   'False
                EndProperty
                Height          =   915
-               Left            =   3900
+               Left            =   3780
                TabIndex        =   102
                Top             =   240
-               Width           =   1755
+               Width           =   1695
                Begin VB.TextBox txtValorAV 
                   Alignment       =   1  'Right Justify
                   Height          =   315
-                  Left            =   900
+                  Left            =   840
                   TabIndex        =   19
                   Top             =   480
                   Width           =   795
@@ -1390,14 +1414,14 @@ Begin VB.Form Entrada_Estoque
                   Left            =   60
                   TabIndex        =   18
                   Top             =   480
-                  Width           =   780
+                  Width           =   720
                End
                Begin VB.Label Label58 
                   AutoSize        =   -1  'True
                   BackStyle       =   0  'Transparent
                   Caption         =   "Valor"
                   Height          =   195
-                  Left            =   900
+                  Left            =   840
                   TabIndex        =   104
                   Top             =   240
                   Width           =   360
@@ -1425,22 +1449,22 @@ Begin VB.Form Entrada_Estoque
                   Strikethrough   =   0   'False
                EndProperty
                Height          =   915
-               Left            =   5700
+               Left            =   5520
                TabIndex        =   99
                Top             =   240
-               Width           =   1875
+               Width           =   1695
                Begin VB.TextBox txtMargemAP 
                   Alignment       =   1  'Right Justify
                   Height          =   315
                   Left            =   60
                   TabIndex        =   20
                   Top             =   480
-                  Width           =   780
+                  Width           =   720
                End
                Begin VB.TextBox txtValorAP 
                   Alignment       =   1  'Right Justify
                   Height          =   315
-                  Left            =   1020
+                  Left            =   840
                   TabIndex        =   21
                   Top             =   480
                   Width           =   795
@@ -1460,7 +1484,7 @@ Begin VB.Form Entrada_Estoque
                   BackStyle       =   0  'Transparent
                   Caption         =   "Valor"
                   Height          =   195
-                  Left            =   1020
+                  Left            =   840
                   TabIndex        =   100
                   Top             =   240
                   Width           =   360
@@ -1483,7 +1507,7 @@ Begin VB.Form Entrada_Estoque
             Left            =   120
             TabIndex        =   92
             Top             =   1140
-            Width           =   5115
+            Width           =   4875
             Begin VB.OptionButton optUnidUnid 
                Caption         =   "UN > UN"
                Height          =   195
@@ -1496,15 +1520,15 @@ Begin VB.Form Entrada_Estoque
             Begin VB.OptionButton optPesoMetro 
                Caption         =   "Peso > Metro"
                Height          =   195
-               Left            =   2160
+               Left            =   2100
                TabIndex        =   131
                Top             =   900
-               Width           =   1335
+               Width           =   1275
             End
             Begin VB.OptionButton optCXUnid 
                Caption         =   "CX > UN"
                Height          =   195
-               Left            =   1140
+               Left            =   1080
                TabIndex        =   130
                Top             =   900
                Width           =   1035
@@ -1517,13 +1541,13 @@ Begin VB.Form Entrada_Estoque
                Left            =   2100
                TabIndex        =   8
                Top             =   480
-               Width           =   615
+               Width           =   555
             End
             Begin VB.TextBox txtQuantFinal 
                Alignment       =   1  'Right Justify
                BackColor       =   &H00C0FFC0&
                Height          =   315
-               Left            =   3060
+               Left            =   2880
                TabIndex        =   10
                Top             =   480
                Width           =   975
@@ -1532,10 +1556,10 @@ Begin VB.Form Entrada_Estoque
                Alignment       =   1  'Right Justify
                BackColor       =   &H00C0FFC0&
                Height          =   315
-               Left            =   4080
+               Left            =   3900
                TabIndex        =   11
                Top             =   480
-               Width           =   915
+               Width           =   855
             End
             Begin VB.TextBox txtValorBruto 
                Alignment       =   1  'Right Justify
@@ -1558,7 +1582,7 @@ Begin VB.Form Entrada_Estoque
             End
             Begin ChamaleonBtn.chameleonButton cmdFracionar 
                Height          =   315
-               Left            =   3720
+               Left            =   3480
                TabIndex        =   12
                Top             =   840
                Visible         =   0   'False
@@ -1597,7 +1621,7 @@ Begin VB.Form Entrada_Estoque
             End
             Begin ChamaleonBtn.chameleonButton cmdUsarUnidMedida 
                Height          =   315
-               Left            =   3720
+               Left            =   3480
                TabIndex        =   9
                Top             =   840
                Visible         =   0   'False
@@ -1646,7 +1670,7 @@ Begin VB.Form Entrada_Estoque
                   Strikethrough   =   0   'False
                EndProperty
                Height          =   375
-               Left            =   2820
+               Left            =   2700
                TabIndex        =   133
                Top             =   420
                Width           =   135
@@ -1667,7 +1691,7 @@ Begin VB.Form Entrada_Estoque
                BackStyle       =   0  'Transparent
                Caption         =   "Quant. Final"
                Height          =   195
-               Left            =   3060
+               Left            =   2880
                TabIndex        =   96
                Top             =   240
                Width           =   855
@@ -1677,7 +1701,7 @@ Begin VB.Form Entrada_Estoque
                BackStyle       =   0  'Transparent
                Caption         =   "Valor Unit."
                Height          =   195
-               Left            =   4080
+               Left            =   3900
                TabIndex        =   95
                Top             =   240
                Width           =   735
@@ -2157,11 +2181,11 @@ Begin VB.Form Entrada_Estoque
          End
          Begin ChamaleonBtn.chameleonButton cmdNovo 
             Height          =   375
-            Left            =   13380
+            Left            =   13680
             TabIndex        =   206
             Top             =   180
-            Width           =   2175
-            _ExtentX        =   3836
+            Width           =   1875
+            _ExtentX        =   3307
             _ExtentY        =   661
             BTYPE           =   3
             TX              =   "&Novo"
@@ -2195,11 +2219,11 @@ Begin VB.Form Entrada_Estoque
          End
          Begin ChamaleonBtn.chameleonButton cmdSair 
             Height          =   375
-            Left            =   13380
+            Left            =   13680
             TabIndex        =   207
             Top             =   2280
-            Width           =   2175
-            _ExtentX        =   3836
+            Width           =   1875
+            _ExtentX        =   3307
             _ExtentY        =   661
             BTYPE           =   3
             TX              =   "&Fechar"
@@ -2233,11 +2257,11 @@ Begin VB.Form Entrada_Estoque
          End
          Begin ChamaleonBtn.chameleonButton cmdImportarXML 
             Height          =   375
-            Left            =   13380
+            Left            =   13680
             TabIndex        =   208
             Top             =   1440
-            Width           =   2175
-            _ExtentX        =   3836
+            Width           =   1875
+            _ExtentX        =   3307
             _ExtentY        =   661
             BTYPE           =   3
             TX              =   "&Ler XML"
@@ -2271,11 +2295,11 @@ Begin VB.Form Entrada_Estoque
          End
          Begin ChamaleonBtn.chameleonButton cmdDownloadXML 
             Height          =   375
-            Left            =   13380
+            Left            =   13680
             TabIndex        =   209
             Top             =   1020
-            Width           =   2175
-            _ExtentX        =   3836
+            Width           =   1875
+            _ExtentX        =   3307
             _ExtentY        =   661
             BTYPE           =   3
             TX              =   "Baixar XML Direto"
@@ -2309,11 +2333,11 @@ Begin VB.Form Entrada_Estoque
          End
          Begin ChamaleonBtn.chameleonButton cmdExcluir 
             Height          =   375
-            Left            =   13380
+            Left            =   13680
             TabIndex        =   210
             Top             =   1860
-            Width           =   2175
-            _ExtentX        =   3836
+            Width           =   1875
+            _ExtentX        =   3307
             _ExtentY        =   661
             BTYPE           =   3
             TX              =   "&Excluir"
@@ -2347,11 +2371,11 @@ Begin VB.Form Entrada_Estoque
          End
          Begin ChamaleonBtn.chameleonButton cmdBuscarXML 
             Height          =   375
-            Left            =   13380
+            Left            =   13680
             TabIndex        =   143
             Top             =   600
-            Width           =   2175
-            _ExtentX        =   3836
+            Width           =   1875
+            _ExtentX        =   3307
             _ExtentY        =   661
             BTYPE           =   3
             TX              =   "&Baixar XML Sefaz"
@@ -2444,8 +2468,8 @@ Begin VB.Form Entrada_Estoque
             Width           =   75
          End
          Begin VB.Line Line1 
-            X1              =   13260
-            X2              =   13260
+            X1              =   13620
+            X2              =   13620
             Y1              =   2640
             Y2              =   180
          End
@@ -3635,7 +3659,7 @@ Public TbProdFrac As New ADODB.Recordset
 Public TbConsulta As New ADODB.Recordset
 Public TbNotaPedido As New ADODB.Recordset
 Dim Tb As New ADODB.Recordset
-Dim Titulo, Book As Variant, NomeTabela
+Dim TITULO, Book As Variant, NomeTabela
 Dim TbProduto As New ADODB.Recordset
 Private iRow As Long, iCol As Long
 Private lPrevEntradaDestaque As Integer  'linha do GridEntradaItens destacada em vermelho
@@ -3694,7 +3718,7 @@ Tb("CodigoNota") = Format(txtCodNota.Text, "@")
 Tb("Item") = seq
 Tb("CodigoProduto") = Format(txtCodProduto, "@")
 Tb("NomeProduto") = UCase(Format(cboDescricao, "@"))
-Tb("CFOP") = Format(txtCfop, "@")
+Tb("CFOP") = Format(txtCFOP, "@")
 Tb("NCM") = Format(txtNCM, "@")
 Tb("CST") = Right(Format(txtCST, "@"), 3)
 Tb("UnidadeComercial") = UCase(Format(txtUnid, "@"))
@@ -3733,7 +3757,7 @@ txtValor = Format("0", "@")
 txtSubTotal = Format("0", "@")
 txtQuant = Format("1", "@")
 txtICMS = Format("0", "@")
-txtCfop = Format("0", "@")
+txtCFOP = Format("0", "@")
 txtDesc = Format("0", "@")
 chkDesc.Value = 0
 chkDesc.Value = 1
@@ -4834,11 +4858,11 @@ End Sub
 
 
 Private Sub cmdBuscarXML_Click()
-Dim sURL As String
+Dim sUrl As String
 Dim sChrome As String
 Dim sFirefox As String
 
-sURL = "https://www.nfe.fazenda.gov.br/portal/consultaRecaptcha.aspx?tipoConsulta=resumo&tipoConteudo=7PhJ+gAVw2g="
+sUrl = "https://www.nfe.fazenda.gov.br/portal/consultaRecaptcha.aspx?tipoConsulta=resumo&tipoConteudo=7PhJ+gAVw2g="
 
 sChrome = "C:\Program Files\Google\Chrome\Application\chrome.exe"
 If Not existe(sChrome) Then sChrome = "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"
@@ -4847,11 +4871,11 @@ sFirefox = "C:\Program Files\Mozilla Firefox\firefox.exe"
 If Not existe(sFirefox) Then sFirefox = "C:\Program Files (x86)\Mozilla Firefox\firefox.exe"
 
 If existe(sChrome) Then
-    ShellExecute hwnd, "open", sChrome, sURL, vbNullString, conSwNo
+    ShellExecute hwnd, "open", sChrome, sUrl, vbNullString, conSwNo
 ElseIf existe(sFirefox) Then
-    ShellExecute hwnd, "open", sFirefox, sURL, vbNullString, conSwNo
+    ShellExecute hwnd, "open", sFirefox, sUrl, vbNullString, conSwNo
 Else
-    ShellExecute hwnd, "open", sURL, vbNullString, vbNullString, conSwNo
+    ShellExecute hwnd, "open", sUrl, vbNullString, vbNullString, conSwNo
 End If
 End Sub
 
@@ -5052,7 +5076,7 @@ RsOpen rFisc2, "SELECT ISNULL(NCM,'') AS NCM, ISNULL(CAST(CFOP AS VARCHAR(10)),'
 If Not rFisc2.EOF Then
    sNCMEnt = CStr(rFisc2!NCM)
    sCFOPEnt = CStr(rFisc2!CFOP)
-   sCSTEnt = CStr(rFisc2!CST)
+   sCSTEnt = CStr(rFisc2!cSt)
    sPISCSTEnt = CStr(rFisc2!PISCST)
    sCOFINSCSTEnt = CStr(rFisc2!COFINSCST)
 End If
@@ -5326,7 +5350,7 @@ End Sub
 
 Sub FormatarGrid_Itens(rTabela As ADODB.Recordset)
 Dim i As Integer, j As Integer
-Dim x As Integer
+Dim X As Integer
 
 'O grid vai ser reconstruido do zero - qualquer linha destacada em vermelho
 'anteriormente (GridNotasItens_Click) nao existe mais nesse indice
@@ -5378,8 +5402,8 @@ With GridEntradaItens
     .TextMatrix(0, 18) = "ITEMXML"
 
    'colocar os cabeaalho em negrito
-   For x = 0 To .Cols - 1
-      .Col = x
+   For X = 0 To .Cols - 1
+      .Col = X
       .Row = 0
       .CellFontBold = True
    Next
@@ -5504,25 +5528,25 @@ sSQL = "INSERT INTO produtos_quant (Codigo, COD_PRODUTO, Data, COD_ENTRADA, FORM
 dbData.Execute sSQL
 End Sub
 Private Sub SomarGridItens()
-Dim Total As Currency, SUBTOTAL As Currency, Desc As Currency
+Dim Total As Currency, SUBTOTAL As Currency, desc As Currency
 Dim i As Integer
 
 SUBTOTAL = 0
-Desc = 0
+desc = 0
 Total = 0
 
 'Sub-Total (colunas do grid: 15=VALOR, 16=QTDE, 17=DESC., 18=TOTAL)
 With GridNotasItens
    For i = 1 To .rows - 1
       SUBTOTAL = SUBTOTAL + (.TextMatrix(i, 15) * .TextMatrix(i, 16))
-      Desc = Desc + .TextMatrix(i, 17)
+      desc = desc + .TextMatrix(i, 17)
       Total = Total + .TextMatrix(i, 18)
    Next
 
    'Um unico label com os 4 valores juntos (legenda + valor)
    lblValorNota.Caption = "Qtde Itens: " & (.rows - 1) & _
                           "   Subtotal: " & Format(SUBTOTAL, ocMONEY) & _
-                          "   Desconto: " & Format(Desc, ocMONEY) & _
+                          "   Desconto: " & Format(desc, ocMONEY) & _
                           "   Total: " & Format(Total, ocMONEY)
 End With
 End Sub
@@ -6097,9 +6121,9 @@ End Sub
 'GS1 as vezes manda o EAN da caixa como GTIN-14 (14 digitos = 1 digito indicador de
 'embalagem na frente + o EAN-13 de verdade do produto). O leitor comum so le os 13
 'digitos finais - por isso normaliza removendo o 1o digito quando vier com 14.
-Private Function NormalizarEAN(ByVal sEAN As String) As String
+Private Function NormalizarEAN(ByVal sEan As String) As String
    Dim s As String
-   s = Trim(sEAN)
+   s = Trim(sEan)
    If Len(s) = 14 Then
       NormalizarEAN = Right(s, 13)
    Else
@@ -6153,6 +6177,10 @@ Private Sub cmdNovo_Click()
 Limpa_Tudo Me
 cmdExcluir.Enabled = False
 cmdImportarXML.Enabled = True
+End Sub
+
+Private Sub Frame19_DragDrop(Source As Control, X As Single, Y As Single)
+
 End Sub
 
 Private Sub GridEntradaItens_Click()
@@ -6340,11 +6368,11 @@ CodigoNotaAtual = Compra
 End Property
 
 'Mensagem da importação: na importação silenciosa (monitor) guarda o texto em vez de mostrar
-Private Sub AvisoImportacao(ByVal Texto As String, Optional ByVal Estilo As VbMsgBoxStyle = vbExclamation, Optional ByVal Titulo As String = "Aviso do Sistema")
+Private Sub AvisoImportacao(ByVal texto As String, Optional ByVal Estilo As VbMsgBoxStyle = vbExclamation, Optional ByVal TITULO As String = "Aviso do Sistema")
 If ImportacaoSilenciosa Then
-   UltimoErroImportacao = Trim$(UltimoErroImportacao & " " & Replace(Replace(Texto, vbCr, " "), vbLf, " "))
+   UltimoErroImportacao = Trim$(UltimoErroImportacao & " " & Replace(Replace(texto, vbCr, " "), vbLf, " "))
 Else
-   MsgBox Texto, Estilo, Titulo
+   MsgBox texto, Estilo, TITULO
 End If
 End Sub
 
@@ -6574,7 +6602,7 @@ Else
     Codigo_fornecedor = Fornecedores!Codigo
     Fornecedores!Endereco = Left(UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/xLgr").item(0).Text), 40)
     Fornecedores!Numero = Val(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/nro").item(0).Text)
-    Fornecedores!bairro = Left(UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/xBairro").item(0).Text), 20)
+    Fornecedores!Bairro = Left(UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/xBairro").item(0).Text), 20)
     Fornecedores!Cidade = Left(UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/xMun").item(0).Text), 20)
     Fornecedores!Estado = UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/UF").item(0).Text)
     Fornecedores!CEP = XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/CEP").item(0).Text
@@ -6695,7 +6723,7 @@ End If
    If XMLDOC.selectNodes("nfeProc/NFe/infNFe/emit/enderEmit/xCpl").Length > 0 Then
       Compras_XML!Complemento = UCase(XMLDOC.selectNodes("nfeProc/NFe/infNFe/emit/enderEmit/xCpl").item(0).Text)
    End If
-   Compras_XML!bairro = UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/xBairro").item(0).Text)
+   Compras_XML!Bairro = UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/xBairro").item(0).Text)
    Compras_XML!CodigoIBGE = UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/cMun").item(0).Text)
    Compras_XML!Municipio = UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/xMun").item(0).Text)
    Compras_XML!UF = UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/UF").item(0).Text)
@@ -7751,7 +7779,7 @@ End If
            '==============================================================
            ' GRAVACAO - ICMS
            '==============================================================
-           Compras_Itens_XML!CST = csticms          'orig+CST (ou CSOSN): origem e situacao tributaria <orig><CST>/<CSOSN>
+           Compras_Itens_XML!cSt = csticms          'orig+CST (ou CSOSN): origem e situacao tributaria <orig><CST>/<CSOSN>
            Compras_Itens_XML!modBC = ICMSmodBC      'modBC:   Modalidade de determinacao da base de calculo <modBC>
            Compras_Itens_XML!vBC = ICMSBase          'vBC:     Base de calculo do ICMS <vBC>
            Compras_Itens_XML!pICMS = ICMSAliquota    'pICMS:   Aliquota do ICMS (%) <pICMS>
@@ -8239,7 +8267,7 @@ dbData.Execute (sSQL)
    If tipoEmp = 1 Then Fornecedores!cnpj = cnpj
    Fornecedores!IE = XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/IE").item(0).Text
    Fornecedores!Endereco = Left(UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/xLgr").item(0).Text), 40) & ", " & Left(UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/nro").item(0).Text), 8)
-   Fornecedores!bairro = Left(UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/xBairro").item(0).Text), 20)
+   Fornecedores!Bairro = Left(UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/xBairro").item(0).Text), 20)
    Fornecedores!Cidade = Left(UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/xMun").item(0).Text), 20)
    Fornecedores!Estado = UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/UF").item(0).Text)
    Fornecedores!CEP = XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/CEP").item(0).Text
@@ -9161,26 +9189,26 @@ If txtCusto.Text = "" Then Exit Sub
 If txtValorAP.Text = "" Then Exit Sub
 
 Dim a As Currency
-Dim B As Currency
+Dim b As Currency
 Dim c As Currency
 
 a = txtCusto.Text
-B = txtValorAP.Text
+b = txtValorAP.Text
 
-If B < a Then
-   MsgBox "Valor de venda (" & Format(B, ocMONEY) & ") menor que o custo (" & Format(a, ocMONEY) & ")." & vbCrLf & "O valor foi corrigido para o custo.", vbExclamation, "Aviso"
-   B = a
+If b < a Then
+   MsgBox "Valor de venda (" & Format(b, ocMONEY) & ") menor que o custo (" & Format(a, ocMONEY) & ")." & vbCrLf & "O valor foi corrigido para o custo.", vbExclamation, "Aviso"
+   b = a
    txtValorAP.Text = Format(a, ocMONEY)
 End If
 
 If a > 0 Then
-   c = ((B - a) / a) * 100
+   c = ((b - a) / a) * 100
 Else
    c = 0
 End If
 
 txtMargemAP.Text = FormatNumber(c, 2) & "%"
-txtValorAP.Text = Format(B, ocMONEY)
+txtValorAP.Text = Format(b, ocMONEY)
 End Sub
 
 
@@ -9198,26 +9226,26 @@ If txtCusto.Text = "" Then Exit Sub
 If txtValorAV.Text = "" Then Exit Sub
 
 Dim a As Currency
-Dim B As Currency
+Dim b As Currency
 Dim c As Currency
 
 a = txtCusto.Text
-B = txtValorAV.Text
+b = txtValorAV.Text
 
-If B < a Then
-   MsgBox "Valor de venda (" & Format(B, ocMONEY) & ") menor que o custo (" & Format(a, ocMONEY) & ")." & vbCrLf & "O valor foi corrigido para o custo.", vbExclamation, "Aviso"
-   B = a
+If b < a Then
+   MsgBox "Valor de venda (" & Format(b, ocMONEY) & ") menor que o custo (" & Format(a, ocMONEY) & ")." & vbCrLf & "O valor foi corrigido para o custo.", vbExclamation, "Aviso"
+   b = a
    txtValorAV.Text = Format(a, ocMONEY)
 End If
 
 If a > 0 Then
-   c = ((B - a) / a) * 100
+   c = ((b - a) / a) * 100
 Else
    c = 0
 End If
 
 txtMargemAV.Text = FormatNumber(c, 2) & "%"
-txtValorAV.Text = Format(B, ocMONEY)
+txtValorAV.Text = Format(b, ocMONEY)
 End Sub
 
 
@@ -9579,26 +9607,26 @@ If txtCusto.Text = "" Then Exit Sub
 If txtValorVP.Text = "" Then Exit Sub
 
 Dim a As Currency
-Dim B As Currency
+Dim b As Currency
 Dim c As Currency
 
 a = txtCusto.Text
-B = txtValorVP.Text
+b = txtValorVP.Text
 
-If B < a Then
-   MsgBox "Valor de venda (" & Format(B, ocMONEY) & ") menor que o custo (" & Format(a, ocMONEY) & ")." & vbCrLf & "O valor foi corrigido para o custo.", vbExclamation, "Aviso"
-   B = a
+If b < a Then
+   MsgBox "Valor de venda (" & Format(b, ocMONEY) & ") menor que o custo (" & Format(a, ocMONEY) & ")." & vbCrLf & "O valor foi corrigido para o custo.", vbExclamation, "Aviso"
+   b = a
    txtValorVP.Text = Format(a, ocMONEY)
 End If
 
 If a > 0 Then
-   c = ((B - a) / a) * 100
+   c = ((b - a) / a) * 100
 Else
    c = 0
 End If
 
 txtMargemVP.Text = FormatNumber(c, 2) & "%"
-txtValorVP.Text = Format(B, ocMONEY)
+txtValorVP.Text = Format(b, ocMONEY)
 End Sub
 
 
@@ -9616,26 +9644,26 @@ If txtCusto.Text = "" Then Exit Sub
 If txtValorVV.Text = "" Then Exit Sub
 
 Dim a As Currency
-Dim B As Currency
+Dim b As Currency
 Dim c As Currency
 
 a = txtCusto.Text
-B = txtValorVV.Text
+b = txtValorVV.Text
 
-If B < a Then
-   MsgBox "Valor de venda (" & Format(B, ocMONEY) & ") menor que o custo (" & Format(a, ocMONEY) & ")." & vbCrLf & "O valor foi corrigido para o custo.", vbExclamation, "Aviso"
-   B = a
+If b < a Then
+   MsgBox "Valor de venda (" & Format(b, ocMONEY) & ") menor que o custo (" & Format(a, ocMONEY) & ")." & vbCrLf & "O valor foi corrigido para o custo.", vbExclamation, "Aviso"
+   b = a
    txtValorVV.Text = Format(a, ocMONEY)
 End If
 
 If a > 0 Then
-   c = ((B - a) / a) * 100
+   c = ((b - a) / a) * 100
 Else
    c = 0
 End If
 
 txtMargemVV.Text = FormatNumber(c, 2) & "%"
-txtValorVV.Text = Format(B, ocMONEY)
+txtValorVV.Text = Format(b, ocMONEY)
 End Sub
 
 Private Sub grdTotHeader(g As MSFlexGrid, sTitle As String)

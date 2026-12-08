@@ -137,6 +137,9 @@ SET @temBase = 0
 IF EXISTS (SELECT 1 FROM TbInventarios WHERE Fechado = 1 AND DataInventario IS NOT NULL AND CAST(DataInventario AS DATE) <= CAST(@dt AS DATE))
    SET @temBase = 1
 
+--Blindagem contra dado corrompido (ex.: codigo de barras gravado em CUSTO/ESTOQUE_FISCAL): saldo e custo sao lidos como float
+--(nunca estoura), cortados na faixa que cabe nas colunas de TbInventariosItens e so entao viram decimal (padrao do script 062).
+--Saldo fora da faixa = produto fora do inventario; custo fora da faixa = custo 0.
 --Cabecalho + itens na mesma transacao: se qualquer parte falhar nao sobra inventario vazio
 SET @trans = @@TRANCOUNT
 BEGIN TRY
@@ -149,14 +152,19 @@ BEGIN TRY
 
    INSERT INTO TbInventariosItens
               (IdInventario, Seq, IDProduto, NomeProduto, SaldoCalculado, SaldoLancado, MetaCalculado, VlrUnitInvent, TotalInvent)
-   SELECT @idInv, ROW_NUMBER() OVER(ORDER BY x.DESCRICAO, x.CODIGO), x.CODIGO, x.DESCRICAO, x.Saldo, x.Saldo, x.Saldo,
-          x.Custo, CONVERT(DECIMAL(12,2), x.Saldo * x.Custo)
+   SELECT @idInv, ROW_NUMBER() OVER(ORDER BY x.DESCRICAO, x.CODIGO), x.CODIGO, x.DESCRICAO,
+          CONVERT(DECIMAL(12,5), CASE WHEN x.SaldoF > 0 AND x.SaldoF < 10000000 THEN x.SaldoF ELSE 0 END),
+          CONVERT(DECIMAL(12,5), CASE WHEN x.SaldoF > 0 AND x.SaldoF < 10000000 THEN x.SaldoF ELSE 0 END),
+          CONVERT(DECIMAL(12,5), CASE WHEN x.SaldoF > 0 AND x.SaldoF < 10000000 THEN x.SaldoF ELSE 0 END),
+          CONVERT(DECIMAL(11,3), CASE WHEN x.CustoF >= 0 AND x.CustoF < 1000000 THEN x.CustoF ELSE 0 END),
+          CONVERT(DECIMAL(12,2), CASE WHEN x.SaldoF > 0 AND x.SaldoF < 10000000 AND x.CustoF >= 0 AND x.CustoF < 1000000
+                                       AND x.SaldoF * x.CustoF < 10000000000 THEN x.SaldoF * x.CustoF ELSE 0 END)
    FROM (SELECT p.CODIGO, ISNULL(p.DESCRICAO, '') AS DESCRICAO, p.ATIVO,
-                CASE WHEN @temBase = 1 THEN ISNULL(s.Saldo, 0) ELSE ISNULL(p.ESTOQUE_FISCAL, 0) END AS Saldo,
-                ISNULL((SELECT TOP 1 pr.CUSTO FROM Produtos_Precos pr WHERE pr.COD_PRODUTO = p.CODIGO ORDER BY pr.CODIGO DESC), 0) AS Custo
+                CONVERT(float, CASE WHEN @temBase = 1 THEN ISNULL(s.Saldo, 0) ELSE ISNULL(p.ESTOQUE_FISCAL, 0) END) AS SaldoF,
+                CONVERT(float, ISNULL((SELECT TOP 1 pr.CUSTO FROM Produtos_Precos pr WHERE pr.COD_PRODUTO = p.CODIGO ORDER BY pr.CODIGO DESC), 0)) AS CustoF
          FROM Produtos p
          LEFT JOIN dbo.EstoqueFiscalNaData(@dtDia) s ON s.IdProduto = p.CODIGO) x
-   WHERE (x.ATIVO = 1) AND (x.Saldo > 0) AND (x.CODIGO <> 1)
+   WHERE (x.ATIVO = 1) AND (x.SaldoF > 0) AND (x.SaldoF < 10000000) AND (x.CODIGO <> 1)
    ORDER BY x.DESCRICAO, x.CODIGO
 
    IF (@trans = 0) COMMIT TRANSACTION
