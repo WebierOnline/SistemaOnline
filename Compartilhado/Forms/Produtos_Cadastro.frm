@@ -1734,7 +1734,7 @@ Begin VB.Form Produtos_Cadastro
             _ExtentY        =   556
             BTYPE           =   3
             TX              =   "Importar"
-            ENAB            =   -1  'True
+            ENAB            =   0   'False
             BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
                Name            =   "MS Sans Serif"
                Size            =   8.25
@@ -9452,3 +9452,8 @@ If txtMargemAP = "0,00" Then txtMargemAP = txtMargemVV: txtValorAP = txtValorVV
 End Sub
 
 
+
+Private Sub cmdExportar_Click()
+'Planilha com todos os produtos (último custo e preço de venda): salvar .csv, e-mail ou WhatsApp
+ExportarProdutos
+End Sub
