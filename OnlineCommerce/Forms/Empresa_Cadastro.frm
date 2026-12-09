@@ -1609,7 +1609,12 @@ Private Function Atualizar_Dados() As Boolean
    If txtCBSpAliq.Text = "" Then txtCBSpAliq.Text = "0,90"
    If txtNum.Text = "" Then txtNum.Text = 0
    If Trim(cboNFCeSerie.Text) = "" Then cboNFCeSerie.Text = "1"
-   If txtCRT.Text = "1" Or txtCRT.Text = "2" Then txtRegime.Text = "1" Else txtRegime.Text = 3
+   'CRT 3 (Regime Normal) guarda Presumido (3) ou Real (4); antes forçava sempre 3 e o Lucro Real não gravava.
+   If txtCRT.Text = "1" Or txtCRT.Text = "2" Then
+      txtRegime.Text = "1"
+   ElseIf Not (txtCRT.Text = "3" And Val(txtRegime.Text) = 4) Then
+      txtRegime.Text = 3
+   End If
    
    'Comando de atualização
    sSQL = "UPDATE empresa SET " & _

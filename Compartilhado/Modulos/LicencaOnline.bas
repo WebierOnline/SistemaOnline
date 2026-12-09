@@ -348,6 +348,31 @@ Falha:
    Resume Fim
 End Function
 
+' Regime tributário da empresa para o painel de licenças: MEI, SIMPLES, PRESUMIDO, REAL ou ARBITRADO ("" = não cadastrado).
+' CRT 4 = MEI; 1/2 = Simples Nacional; 3 = Regime Normal, detalhado pelo RegimeTributario (3 Presumido, 4 Real, 5 Arbitrado).
+Private Function LicRegimeEmpresa() As String
+   Dim r As ADODB.Recordset
+   On Error GoTo Falha
+   Set r = dbData.OpenRecordset("SELECT TOP 1 CRT, RegimeTributario FROM empresa;")
+   If Not r.EOF Then
+      Select Case Val("" & r("CRT"))
+         Case 4: LicRegimeEmpresa = "MEI"
+         Case 1, 2: LicRegimeEmpresa = "SIMPLES"
+         Case 3
+            Select Case Val("" & r("RegimeTributario"))
+               Case 4: LicRegimeEmpresa = "REAL"
+               Case 5: LicRegimeEmpresa = "ARBITRADO"
+               Case Else: LicRegimeEmpresa = "PRESUMIDO"
+            End Select
+      End Select
+   End If
+   r.Close
+   Set r = Nothing
+   Exit Function
+Falha:
+   LicRegimeEmpresa = ""
+End Function
+
 Private Function LicEnviarPreCadastro(ByVal Base As String, ByVal Chave As String, ByRef Msg As String) As Boolean
    Dim r As ADODB.Recordset, corpo As String, st As Long, resp As String
 
@@ -361,9 +386,10 @@ Private Function LicEnviarPreCadastro(ByVal Base As String, ByVal Chave As Strin
            ",""celular"":" & LicJsonStr("" & r("CELULAR")) & _
            ",""email"":" & LicJsonStr("" & r("EMAIL")) & _
            ",""cidade"":" & LicJsonStr("" & r("CIDADE")) & _
-           ",""estado"":" & LicJsonStr("" & r("ESTADO")) & "}"
+           ",""estado"":" & LicJsonStr("" & r("ESTADO"))
    r.Close
    Set r = Nothing
+   corpo = corpo & ",""regime"":" & LicJsonStr(LicRegimeEmpresa()) & "}"
 
    If Not LicHttp("POST", Base & "/instalacao", corpo, Chave, st, resp) Then
       Msg = LicSemConexao()
@@ -1210,7 +1236,8 @@ Public Function AtuVerificarAtualizacao(ByVal Manual As Boolean) As Boolean
            ",""versaoPrograma"":" & LicJsonStr(App.Major & "." & App.Minor & "." & App.Revision) & _
            ",""versaoNfe"":" & LicJsonStr(AtuVersaoNfe()) & _
            ",""versaoBanco"":" & LicJsonStr(banco) & _
-           ",""windows"":" & LicJsonStr(AtuWindows()) & "}"
+           ",""windows"":" & LicJsonStr(AtuWindows()) & _
+           ",""regime"":" & LicJsonStr(LicRegimeEmpresa()) & "}"
 
    If mServidorSemResposta And Not Manual Then
       st = 0   'a sincronização do login já não teve resposta: não espera de novo
