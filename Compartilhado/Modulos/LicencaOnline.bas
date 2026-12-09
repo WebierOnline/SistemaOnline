@@ -1248,13 +1248,18 @@ Public Function AtuVerificarAtualizacao(ByVal Manual As Boolean) As Boolean
    texto = "Existe uma nova versão do sistema: " & versao & "." & IIf(Len(motivo) > 0, vbCrLf & vbCrLf & motivo, "")
    If obrigatoria Then
       'A atualização desta versão já falhou hoje neste PC: não insiste de novo (o sistema reabriria em ciclo).
-      If AtuFalhouHoje(versao) Then
+      'No menu manual (Sistema > Verificar atualização) o usuário ou o suporte pode tentar de novo.
+      If AtuFalhouHoje(versao) And Manual Then
+         If MsgBox(texto & vbCrLf & vbCrLf & "A atualização obrigatória não foi concluída hoje neste computador." & vbCrLf & vbCrLf & _
+                   "Tentar de novo agora? O sistema fecha, atualiza e abre de novo sozinho.", vbQuestion + vbYesNo, "Atualização do sistema") = vbNo Then Exit Function
+      ElseIf AtuFalhouHoje(versao) Then
          MsgBox texto & vbCrLf & vbCrLf & "A atualização obrigatória não foi concluída hoje neste computador." & vbCrLf & _
                 "O sistema vai abrir na versão atual. Chame o suporte: " & SUPORTE & ".", vbExclamation, "Atualização do sistema"
          Exit Function
+      Else
+         MsgBox texto & vbCrLf & vbCrLf & "ATUALIZAÇÃO OBRIGATÓRIA." & vbCrLf & _
+                "Clique em OK: o sistema fecha, atualiza e abre de novo sozinho.", vbExclamation, "Atualização do sistema"
       End If
-      MsgBox texto & vbCrLf & vbCrLf & "ATUALIZAÇÃO OBRIGATÓRIA." & vbCrLf & _
-             "Clique em OK: o sistema fecha, atualiza e abre de novo sozinho.", vbExclamation, "Atualização do sistema"
    ElseIf estagio = "insistente" Then
       If MsgBox(texto & vbCrLf & vbCrLf & "Faltam " & dias & " dia(s) para a atualização ficar obrigatória." & vbCrLf & vbCrLf & _
                 "Atualizar agora? O sistema fecha, atualiza e abre de novo sozinho.", vbQuestion + vbYesNo, "Atualização do sistema") = vbNo Then Exit Function
