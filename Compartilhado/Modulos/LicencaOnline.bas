@@ -1346,6 +1346,12 @@ Private Function AtuAbrirAtualizador(ByVal Token As String, ByVal Cnpj As String
    Print #n, "pid=" & AtuGetCurrentProcessId()
    Close #n
 
+   'Primeiro tenta a tarefa já autorizada (não pede a permissão do UAC); se não existe/falha, cai no runas.
+   If AtuExecutarPelaTarefa() Then
+      AtuAbrirAtualizador = True
+      Exit Function
+   End If
+
    r = AtuShellExecute(0, "runas", exe, """" & arq & """", AtuPasta(), 1)
    If r <= 32 Then
       On Error Resume Next
@@ -1364,6 +1370,41 @@ Falha:
    AtuAbrirAtualizador = False
 End Function
 
+'A mesma tarefa que o Atualizador registra (sem horário, roda já como administrador).
+Private Const ATU_TAREFA As String = "OnlineSistema_Atualizador"
+
+'Dispara a tarefa do Atualizador (criada por ele numa atualização anterior, rodando como admin): roda o Atualizador
+'já elevado, SEM o aviso do UAC. True = a tarefa existe e o Atualizador começou; False = sem tarefa/erro (usa o runas).
+Private Function AtuExecutarPelaTarefa() As Boolean
+   On Error GoTo Falha
+   Dim sh As Object, i As Long
+   Set sh = CreateObject("WScript.Shell")
+   If sh.Run("schtasks /Query /TN """ & ATU_TAREFA & """", 0, True) <> 0 Then Exit Function   'nao registrada
+   If sh.Run("schtasks /Run /TN """ & ATU_TAREFA & """", 0, True) <> 0 Then Exit Function
+   'A tarefa e assincrona: confirma que o Atualizador subiu; senao deixa o runas assumir.
+   For i = 1 To 20
+      If AtuProcessoRodando("atualizador.exe") Then AtuExecutarPelaTarefa = True: Exit Function
+      LicSleep 250
+   Next
+   Exit Function
+Falha:
+End Function
+
+'Algum processo com esse nome rodando a partir da pasta do sistema.
+Private Function AtuProcessoRodando(ByVal NomeMinusculo As String) As Boolean
+   On Error GoTo Falha
+   Dim wmi As Object, ps As Object, p As Object, raiz As String
+   raiz = LCase$(AtuPasta() & "\")
+   Set wmi = GetObject("winmgmts:\\.\root\cimv2")
+   Set ps = wmi.ExecQuery("SELECT Name, ExecutablePath FROM Win32_Process WHERE Name = '" & NomeMinusculo & "'")
+   For Each p In ps
+      If Left$(LCase$("" & p.ExecutablePath), Len(raiz)) = raiz Then AtuProcessoRodando = True: Exit Function
+   Next
+   Exit Function
+Falha:
+   AtuProcessoRodando = True   'sem WMI: assume que subiu (nao cai no runas, que pediria a permissao de novo)
+End Function
+
 'Os outros programas do sistema abertos neste PC (PDV, OS...) precisam fechar antes: o atualizador troca os exes
 'e não pode derrubar uma venda no meio. True = nenhum aberto.
 Private Function AtuOutrosFechados(ByVal Obrigatoria As Boolean) As Boolean
@@ -1377,24 +1418,54 @@ Private Function AtuOutrosFechados(ByVal Obrigatoria As Boolean) As Boolean
    Loop
 End Function
 
+'Só os programas que o usuário consegue fechar. As cópias automáticas (tarefas agendadas: /monitornfe, /buscarnfse,
+'/cobrancazap, /resumofiscal, /enviarxml, /enviarsped) rodam sem janela: o atualizador fecha sozinho.
 Private Function AtuOutrosAbertos() As String
    On Error GoTo Falha
    Dim wmi As Object, ps As Object, p As Object, raiz As String, eu As Long, caminho As String
+   Dim nomes As Collection, qtd As Collection, nome As String, i As Long, n As Long
    raiz = LCase$(AtuPasta() & "\")
    eu = AtuGetCurrentProcessId()
+   Set nomes = New Collection
+   Set qtd = New Collection
    Set wmi = GetObject("winmgmts:\\.\root\cimv2")
-   Set ps = wmi.ExecQuery("SELECT ProcessId, Name, ExecutablePath FROM Win32_Process")
+   Set ps = wmi.ExecQuery("SELECT ProcessId, Name, ExecutablePath, CommandLine FROM Win32_Process")
    For Each p In ps
       caminho = LCase$("" & p.ExecutablePath)
       If p.ProcessId <> eu And Left$(caminho, Len(raiz)) = raiz Then
-         If LCase$("" & p.Name) <> "atualizador.exe" Then AtuOutrosAbertos = AtuOutrosAbertos & "  - " & p.Name & vbCrLf
+         nome = "" & p.Name
+         If LCase$(nome) <> "atualizador.exe" And Not AtuModoAutomatico("" & p.CommandLine) Then
+            On Error Resume Next
+            n = qtd(LCase$(nome))
+            If Err.Number <> 0 Then
+               Err.Clear
+               nomes.Add nome
+               qtd.Add 1, LCase$(nome)
+            Else
+               qtd.Remove LCase$(nome)
+               qtd.Add n + 1, LCase$(nome)
+            End If
+            On Error GoTo Falha
+         End If
       End If
+   Next
+   For i = 1 To nomes.Count
+      n = qtd(LCase$(nomes(i)))
+      AtuOutrosAbertos = AtuOutrosAbertos & "  - " & nomes(i) & IIf(n > 1, " (" & n & " janelas)", "") & vbCrLf
    Next
    Exit Function
 Falha:
    AtuOutrosAbertos = ""   'sem WMI: o atualizador fecha o que restar
 End Function
 
+'Cópia aberta por tarefa agendada (sem janela), pelo parâmetro da linha de comando.
+Private Function AtuModoAutomatico(ByVal Linha As String) As Boolean
+   Dim m As Variant
+   Linha = LCase$(Linha)
+   For Each m In Array("/monitornfe", "/buscarnfse", "/cobrancazap", "/resumofiscal", "/enviarxml", "/enviarsped")
+      If InStr(1, Linha, m) > 0 Then AtuModoAutomatico = True: Exit Function
+   Next
+End Function
 'Resultado da última atualização deste PC (Atualizador_resultado.txt): mostra uma vez e apaga.
 Private Sub AtuMostrarResultado()
    On Error GoTo Falha
