@@ -69,16 +69,23 @@ END
 GO
 
 -- Servico da taxa de visita: so cria se ainda nao existir (nao mexe em codigos existentes).
+-- So no OS_Servicos de cadastro (CODIGO/SERVICO/VALOR). Nas OS Automoveis/Motores/Informatica a OS_Servicos
+-- e a tabela de ITENS da OS (cod_os/descricao/preco...), sem SERVICO/VALOR: pula. EXEC porque o SQL Server
+-- valida as colunas do lote inteiro antes de rodar (o IF sozinho nao evita "Nome de coluna invalido").
 IF OBJECT_ID('OS_Servicos', 'U') IS NOT NULL
-   AND NOT EXISTS (SELECT 1 FROM OS_Servicos WHERE SERVICO = 'TAXA DE VISITA TECNICA')
-    INSERT INTO OS_Servicos (CODIGO, SERVICO, VALOR)
-    SELECT ISNULL(MAX(CODIGO), 0) + 1, 'TAXA DE VISITA TECNICA', 0 FROM OS_Servicos;
+   AND COL_LENGTH('OS_Servicos', 'SERVICO') IS NOT NULL
+   AND COL_LENGTH('OS_Servicos', 'VALOR') IS NOT NULL
+    EXEC('IF NOT EXISTS (SELECT 1 FROM OS_Servicos WHERE SERVICO = ''TAXA DE VISITA TECNICA'')
+              INSERT INTO OS_Servicos (CODIGO, SERVICO, VALOR)
+              SELECT ISNULL(MAX(CODIGO), 0) + 1, ''TAXA DE VISITA TECNICA'', 0 FROM OS_Servicos;');
 GO
 
 -- Parametro: codigo do servico usado como taxa (o cliente pode trocar por outro servico).
 IF OBJECT_ID('OS_Servicos', 'U') IS NOT NULL
+   AND COL_LENGTH('OS_Servicos', 'SERVICO') IS NOT NULL
    AND NOT EXISTS (SELECT 1 FROM configuracao WHERE config_nome = 'COD_SERVICO_TAXA_VISITA')
-    INSERT INTO configuracao (config_nome, config_valor)
-    SELECT 'COD_SERVICO_TAXA_VISITA', CONVERT(varchar(20), MIN(CODIGO))
-    FROM OS_Servicos WHERE SERVICO = 'TAXA DE VISITA TECNICA';
+    EXEC('INSERT INTO configuracao (config_nome, config_valor)
+          SELECT ''COD_SERVICO_TAXA_VISITA'', CONVERT(varchar(20), MIN(CODIGO))
+          FROM OS_Servicos WHERE SERVICO = ''TAXA DE VISITA TECNICA''
+          HAVING MIN(CODIGO) IS NOT NULL;');
 GO
