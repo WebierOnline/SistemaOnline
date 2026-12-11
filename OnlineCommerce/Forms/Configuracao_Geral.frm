@@ -85,7 +85,7 @@ Begin VB.Form Configuracao_Geral
             Alignment       =   1
             Object.Width           =   2117
             MinWidth        =   2117
-            TextSave        =   "07:47"
+            TextSave        =   "06:22"
          EndProperty
          BeginProperty Panel3 {8E3867AB-8586-11D1-B16A-00C0F0283628} 
             Alignment       =   1
@@ -142,63 +142,63 @@ Begin VB.Form Configuracao_Geral
       TabCaption(1)   =   "PDV"
       TabPicture(1)   =   "Configuracao_Geral.frx":82F8
       Tab(1).ControlEnabled=   0   'False
-      Tab(1).Control(0)=   "Frame4"
-      Tab(1).Control(1)=   "Frame5"
+      Tab(1).Control(0)=   "Frame5"
+      Tab(1).Control(1)=   "Frame4"
       Tab(1).ControlCount=   2
       TabCaption(2)   =   "ADICIONAIS"
       TabPicture(2)   =   "Configuracao_Geral.frx":8314
       Tab(2).ControlEnabled=   0   'False
-      Tab(2).Control(0)=   "cmdSalvarBalanca"
-      Tab(2).Control(1)=   "Frame3"
-      Tab(2).Control(2)=   "Frame6"
-      Tab(2).Control(3)=   "Frame13"
+      Tab(2).Control(0)=   "Frame13"
+      Tab(2).Control(1)=   "Frame6"
+      Tab(2).Control(2)=   "Frame3"
+      Tab(2).Control(3)=   "cmdSalvarBalanca"
       Tab(2).ControlCount=   4
       TabCaption(3)   =   "IMPRESSÃO"
       TabPicture(3)   =   "Configuracao_Geral.frx":8330
       Tab(3).ControlEnabled=   0   'False
-      Tab(3).Control(0)=   "Label48"
-      Tab(3).Control(1)=   "Label14"
-      Tab(3).Control(2)=   "Label49"
-      Tab(3).Control(3)=   "Label61"
-      Tab(3).Control(4)=   "cmdSalvarImpressao"
-      Tab(3).Control(5)=   "Frame2"
-      Tab(3).Control(6)=   "Frame17"
-      Tab(3).Control(7)=   "Frame8"
-      Tab(3).Control(8)=   "Frame7"
-      Tab(3).Control(9)=   "cboINIImpNormal"
-      Tab(3).Control(10)=   "cboFormaParcelasImpressao"
-      Tab(3).Control(11)=   "txtFormaParcelasImpressao"
-      Tab(3).Control(12)=   "cboDeclararRecebedor"
-      Tab(3).Control(13)=   "Frame14"
+      Tab(3).Control(0)=   "Frame14"
+      Tab(3).Control(1)=   "cboDeclararRecebedor"
+      Tab(3).Control(2)=   "txtFormaParcelasImpressao"
+      Tab(3).Control(3)=   "cboFormaParcelasImpressao"
+      Tab(3).Control(4)=   "cboINIImpNormal"
+      Tab(3).Control(5)=   "Frame7"
+      Tab(3).Control(6)=   "Frame8"
+      Tab(3).Control(7)=   "Frame17"
+      Tab(3).Control(8)=   "Frame2"
+      Tab(3).Control(9)=   "cmdSalvarImpressao"
+      Tab(3).Control(10)=   "Label61"
+      Tab(3).Control(11)=   "Label49"
+      Tab(3).Control(12)=   "Label14"
+      Tab(3).Control(13)=   "Label48"
       Tab(3).ControlCount=   14
       TabCaption(4)   =   "PROGRAMADOR"
       TabPicture(4)   =   "Configuracao_Geral.frx":834C
       Tab(4).ControlEnabled=   0   'False
-      Tab(4).Control(0)=   "chameleonButton1"
-      Tab(4).Control(1)=   "txtCodDesbloqueioTemp"
-      Tab(4).Control(2)=   "txtCodDesbloqueio"
-      Tab(4).Control(3)=   "txtFantasia"
-      Tab(4).Control(4)=   "cboAno"
-      Tab(4).Control(5)=   "cboMes"
-      Tab(4).Control(6)=   "txtRazao"
-      Tab(4).Control(7)=   "Grid"
-      Tab(4).Control(8)=   "mskCPF"
-      Tab(4).Control(9)=   "cmdAdicionar"
-      Tab(4).Control(10)=   "cmdMostrarSenha"
-      Tab(4).Control(11)=   "cmdPrepara"
+      Tab(4).Control(0)=   "Label53"
+      Tab(4).Control(1)=   "Label54"
+      Tab(4).Control(2)=   "Label56"
+      Tab(4).Control(3)=   "Label57"
+      Tab(4).Control(4)=   "Label58"
+      Tab(4).Control(5)=   "Label59"
+      Tab(4).Control(6)=   "Label60"
+      Tab(4).Control(7)=   "cmdDesmarcarTodos"
+      Tab(4).Control(8)=   "cmdDesmarcar"
+      Tab(4).Control(9)=   "cmdMarcar"
+      Tab(4).Control(10)=   "cmdLocalizar"
+      Tab(4).Control(11)=   "cmdNovo"
       Tab(4).Control(12)=   "cmdPrepara2"
-      Tab(4).Control(13)=   "cmdNovo"
-      Tab(4).Control(14)=   "cmdLocalizar"
-      Tab(4).Control(15)=   "cmdMarcar"
-      Tab(4).Control(16)=   "cmdDesmarcar"
-      Tab(4).Control(17)=   "cmdDesmarcarTodos"
-      Tab(4).Control(18)=   "Label60"
-      Tab(4).Control(19)=   "Label59"
-      Tab(4).Control(20)=   "Label58"
-      Tab(4).Control(21)=   "Label57"
-      Tab(4).Control(22)=   "Label56"
-      Tab(4).Control(23)=   "Label54"
-      Tab(4).Control(24)=   "Label53"
+      Tab(4).Control(13)=   "cmdPrepara"
+      Tab(4).Control(14)=   "cmdMostrarSenha"
+      Tab(4).Control(15)=   "cmdAdicionar"
+      Tab(4).Control(16)=   "mskCPF"
+      Tab(4).Control(17)=   "Grid"
+      Tab(4).Control(18)=   "txtRazao"
+      Tab(4).Control(19)=   "cboMes"
+      Tab(4).Control(20)=   "cboAno"
+      Tab(4).Control(21)=   "txtFantasia"
+      Tab(4).Control(22)=   "txtCodDesbloqueio"
+      Tab(4).Control(23)=   "txtCodDesbloqueioTemp"
+      Tab(4).Control(24)=   "chameleonButton1"
       Tab(4).ControlCount=   25
       Begin VB.Frame Frame14 
          Caption         =   "Recibos"
@@ -1181,13 +1181,21 @@ Begin VB.Form Configuracao_Geral
          TabIndex        =   78
          Top             =   360
          Width           =   8655
+         Begin VB.ComboBox cboTipoVendas 
+            Height          =   315
+            Left            =   4020
+            Style           =   2  'Dropdown List
+            TabIndex        =   247
+            Top             =   600
+            Width           =   3675
+         End
          Begin VB.CheckBox chkEnviarSpedMensal 
             Caption         =   "Sim"
             Height          =   195
             Left            =   4020
             TabIndex        =   241
             ToolTipText     =   "Envia todo mês o arquivo do SPED Fiscal (EFD ICMS/IPI) para o contador. O inventário de 31/12 vai sempre em fevereiro."
-            Top             =   3360
+            Top             =   3720
             Width           =   615
          End
          Begin VB.CheckBox chkImpXMLAuto 
@@ -1196,7 +1204,7 @@ Begin VB.Form Configuracao_Geral
             Left            =   4020
             TabIndex        =   243
             ToolTipText     =   "O monitor de NF-e (no servidor) importa sozinho as notas de compra na Entrada de Estoque, em digitação, para conferência."
-            Top             =   3600
+            Top             =   3960
             Width           =   615
          End
          Begin VB.CheckBox chkBloqueioAPrazo 
@@ -1204,28 +1212,28 @@ Begin VB.Form Configuracao_Geral
             Height          =   195
             Left            =   4020
             TabIndex        =   236
-            Top             =   3120
+            Top             =   3480
             Width           =   1035
          End
          Begin VB.ComboBox cboAlterarCodigo 
             Height          =   315
             Left            =   4020
             TabIndex        =   228
-            Top             =   960
+            Top             =   1320
             Width           =   3675
          End
          Begin VB.ComboBox cboLimitarCompra 
             Height          =   315
             Left            =   4020
             TabIndex        =   186
-            Top             =   2760
+            Top             =   3120
             Width           =   1155
          End
          Begin VB.ComboBox cboMultiplasRef 
             Height          =   315
             Left            =   4020
             TabIndex        =   140
-            Top             =   2400
+            Top             =   2760
             Width           =   1155
          End
          Begin VB.TextBox txtTipoCaixa 
@@ -1233,7 +1241,7 @@ Begin VB.Form Configuracao_Geral
             Height          =   285
             Left            =   5280
             TabIndex        =   105
-            Top             =   2040
+            Top             =   2400
             Visible         =   0   'False
             Width           =   495
          End
@@ -1241,7 +1249,7 @@ Begin VB.Form Configuracao_Geral
             Height          =   315
             Left            =   4020
             TabIndex        =   6
-            Top             =   2040
+            Top             =   2400
             Width           =   1275
          End
          Begin VB.TextBox txtQuantDiasDesativar 
@@ -1250,21 +1258,21 @@ Begin VB.Form Configuracao_Geral
             Height          =   315
             Left            =   5220
             TabIndex        =   5
-            Top             =   1680
+            Top             =   2040
             Width           =   675
          End
          Begin VB.ComboBox cboDesativarClientes 
             Height          =   315
             Left            =   4020
             TabIndex        =   4
-            Top             =   1680
+            Top             =   2040
             Width           =   1155
          End
          Begin VB.ComboBox cboValorVenda 
             Height          =   315
             Left            =   4020
             TabIndex        =   3
-            Top             =   1320
+            Top             =   1680
             Width           =   3675
          End
          Begin VB.TextBox txtValorVenda 
@@ -1272,7 +1280,7 @@ Begin VB.Form Configuracao_Geral
             Height          =   285
             Left            =   7725
             TabIndex        =   80
-            Top             =   1320
+            Top             =   1680
             Visible         =   0   'False
             Width           =   495
          End
@@ -1296,14 +1304,14 @@ Begin VB.Form Configuracao_Geral
             Height          =   315
             Left            =   4020
             TabIndex        =   2
-            Top             =   600
+            Top             =   960
             Width           =   3675
          End
          Begin ChamaleonBtn.chameleonButton cmdDesativarClientes 
             Height          =   315
             Left            =   5940
             TabIndex        =   97
-            Top             =   1680
+            Top             =   2040
             Width           =   1935
             _ExtentX        =   3413
             _ExtentY        =   556
@@ -1337,6 +1345,16 @@ Begin VB.Form Configuracao_Geral
             CHECK           =   0   'False
             VALUE           =   0   'False
          End
+         Begin VB.Label Label79 
+            Alignment       =   1  'Right Justify
+            AutoSize        =   -1  'True
+            Caption         =   "Tipo de vendas:"
+            Height          =   195
+            Left            =   2805
+            TabIndex        =   248
+            Top             =   600
+            Width           =   1155
+         End
          Begin VB.Label lblImpXMLAuto 
             Alignment       =   1  'Right Justify
             AutoSize        =   -1  'True
@@ -1344,7 +1362,7 @@ Begin VB.Form Configuracao_Geral
             Height          =   195
             Left            =   2190
             TabIndex        =   244
-            Top             =   3600
+            Top             =   3960
             Width           =   1755
          End
          Begin VB.Label lblEnviarSpedMensal 
@@ -1354,7 +1372,7 @@ Begin VB.Form Configuracao_Geral
             Height          =   195
             Left            =   2520
             TabIndex        =   242
-            Top             =   3360
+            Top             =   3720
             Width           =   1425
          End
          Begin VB.Label Label77 
@@ -1364,7 +1382,7 @@ Begin VB.Form Configuracao_Geral
             Height          =   195
             Left            =   2820
             TabIndex        =   235
-            Top             =   3120
+            Top             =   3480
             Width           =   1095
          End
          Begin VB.Label Label76 
@@ -1374,7 +1392,7 @@ Begin VB.Form Configuracao_Geral
             Height          =   195
             Left            =   585
             TabIndex        =   229
-            Top             =   960
+            Top             =   1320
             Width           =   3375
          End
          Begin VB.Label Label66 
@@ -1384,7 +1402,7 @@ Begin VB.Form Configuracao_Geral
             Height          =   195
             Left            =   2250
             TabIndex        =   187
-            Top             =   2760
+            Top             =   3120
             Width           =   1710
          End
          Begin VB.Label Label52 
@@ -1394,7 +1412,7 @@ Begin VB.Form Configuracao_Geral
             Height          =   195
             Left            =   2400
             TabIndex        =   141
-            Top             =   2400
+            Top             =   2760
             Width           =   1560
          End
          Begin VB.Label Label47 
@@ -1404,7 +1422,7 @@ Begin VB.Form Configuracao_Geral
             Height          =   195
             Left            =   2910
             TabIndex        =   104
-            Top             =   2040
+            Top             =   2400
             Width           =   1005
          End
          Begin VB.Label Label4 
@@ -1414,7 +1432,7 @@ Begin VB.Form Configuracao_Geral
             Height          =   195
             Left            =   1920
             TabIndex        =   98
-            Top             =   1680
+            Top             =   2040
             Width           =   2055
          End
          Begin VB.Label Label7 
@@ -1424,7 +1442,7 @@ Begin VB.Form Configuracao_Geral
             Height          =   195
             Left            =   2235
             TabIndex        =   83
-            Top             =   1320
+            Top             =   1680
             Width           =   1725
          End
          Begin VB.Label Label1 
@@ -1444,7 +1462,7 @@ Begin VB.Form Configuracao_Geral
             Height          =   195
             Left            =   300
             TabIndex        =   81
-            Top             =   600
+            Top             =   960
             Width           =   3660
          End
       End
@@ -3482,6 +3500,42 @@ sysConfig("SPED_MENSAL").Value = IIf(chkEnviarSpedMensal.Value = vbChecked, "1",
 On Error GoTo 0
 End Sub
 
+'TIPO_VENDA: VAREJO (padrao) / ATACAREJO / ATACADO
+Private Sub AtualizarTipoVendas()
+Dim sSQL As String, sTipo As String
+
+sTipo = cboTipoVendas.Text
+If sTipo <> "VAREJO" And sTipo <> "ATACAREJO" And sTipo <> "ATACADO" Then sTipo = "VAREJO"
+
+'Cria a linha caso o script 206 ainda nao tenha rodado
+sSQL = "IF NOT EXISTS (SELECT 1 FROM configuracao WHERE config_nome = 'TIPO_VENDA') INSERT INTO configuracao (config_nome, config_valor) VALUES ('TIPO_VENDA', 'VAREJO');"
+dbData.Execute sSQL
+sSQL = "UPDATE configuracao SET config_valor = '" & sTipo & "' WHERE (config_nome = 'TIPO_VENDA');"
+dbData.Execute sSQL
+
+On Error Resume Next
+sysConfig("TIPO_VENDA").Value = sTipo
+On Error GoTo 0
+End Sub
+
+Private Sub Mostrar_TipoVendas()
+Dim sTipo As String
+
+cboTipoVendas.Clear
+cboTipoVendas.AddItem "VAREJO"
+cboTipoVendas.AddItem "ATACAREJO"
+cboTipoVendas.AddItem "ATACADO"
+
+On Error Resume Next
+sTipo = UCase(Trim(CStr(SQLExecutaRetorno("SELECT TOP 1 config_valor AS r FROM configuracao WHERE config_nome = 'TIPO_VENDA'", "r", "VAREJO"))))
+On Error GoTo 0
+Select Case sTipo
+    Case "ATACAREJO": cboTipoVendas.ListIndex = 1
+    Case "ATACADO": cboTipoVendas.ListIndex = 2
+    Case Else: cboTipoVendas.ListIndex = 0
+End Select
+End Sub
+
 'SPED_MENSAL: 1 = envia a EFD completa todo mês para o contador; 0 (padrão) = não envia. O inventário de 31/12 vai sempre.
 Private Sub Mostrar_SpedMensal()
 On Error Resume Next
@@ -4376,6 +4430,8 @@ Private Sub Mostrar_Tipo_Empresa()
       cboTipoEmpresa.Text = "Agropecuária e Agroveterinária"
    ElseIf txtTipoCadastroProduto.Text = 17 Then
       cboTipoEmpresa.Text = "Vidraçaria, Marmoraria e Esquadrias"
+   ElseIf txtTipoCadastroProduto.Text = 18 Then
+      cboTipoEmpresa.Text = "Maquiagem, Cosméticos e Perfumaria"
    Else
       Exit Sub
    End If
@@ -5520,6 +5576,7 @@ var_Texto = cboTipoEmpresa.Text
    cboTipoEmpresa.AddItem "Papelaria e Armarinhos"
    cboTipoEmpresa.AddItem "Agropecuária e Agroveterinária"
    cboTipoEmpresa.AddItem "Vidraçaria, Marmoraria e Esquadrias"
+   cboTipoEmpresa.AddItem "Maquiagem, Cosméticos e Perfumaria"
 cboTipoEmpresa.Text = var_Texto
 End Sub
 
@@ -5559,6 +5616,8 @@ ElseIf cboTipoEmpresa.Text = "Agropecuária e Agroveterinária" Then
    txtTipoCadastroProduto.Text = "16"
 ElseIf cboTipoEmpresa.Text = "Vidraçaria, Marmoraria e Esquadrias" Then
    txtTipoCadastroProduto.Text = "17"
+ElseIf cboTipoEmpresa.Text = "Maquiagem, Cosméticos e Perfumaria" Then
+   txtTipoCadastroProduto.Text = "18"
 Else
    txtTipoCadastroProduto.Text = "1"
 End If
@@ -6123,6 +6182,7 @@ AtualizarMultiplasRef
 AtualizarLimitarCompra
 AtualizarTipoJuros
 AtualizarSpedMensal
+AtualizarTipoVendas
 AtualizarImpXMLAuto
 MsgBox "Informações Salvas", vbInformation, "Aviso do Sistema"
 End Sub
@@ -6238,6 +6298,7 @@ MostrarTipoLogin
 MostrarLogoffAutomatico
 Mostrar_ExibirTributos
 Mostrar_SpedMensal
+Mostrar_TipoVendas
 Mostrar_ImpXMLAuto
 Mostrar_PixDinamico
 Mostrar_TipoDesconto

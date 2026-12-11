@@ -8115,6 +8115,9 @@ Set r = dbData.OpenRecordset(sSQL)
 If Not r.EOF Then
     var_CRT = IIf(IsNull(r!CRT), 1, r!CRT)
     var_Regime = IIf(IsNull(r!RegimeTributario), 1, r!RegimeTributario)
+    'CRT 2 (Simples - excesso de sublimite) e 4 (MEI) tambem sao Simples Nacional: CFOP/CSOSN iguais ao CRT 1.
+    'Sem isto o combo de CFOP ficava vazio para MEI.
+    If var_CRT = 2 Or var_CRT = 4 Then var_CRT = 1
     var_UF_Empresa = IIf(IsNull(r!Estado), "", r!Estado)
     
     ' Aqui está o valor que você precisava:

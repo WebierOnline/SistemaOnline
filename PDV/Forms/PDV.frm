@@ -12596,6 +12596,31 @@ Else                                                                            
             End If
       
   'End If
+      'TIPO_VENDA (Configuracao_Geral): ATACAREJO/ATACADO mostram tambem CAIXA (UnidMedCX c/ Fracionamento) e VALOR CX no lstBusca.
+      'So exibicao; so para os tipos de empresa que usam BuscaGrid_Comum (nao 4 nem 5). VAREJO = como antes.
+      Dim sTipoVenda As String, dictCx As Object, rCxBusca As ADODB.Recordset, sCxVal As String
+      sTipoVenda = "VAREJO"
+      On Error Resume Next
+      sTipoVenda = UCase(Trim(CStr(sysConfig("TIPO_VENDA").Value)))
+      On Error GoTo 0
+      If tipoEmpresa = 4 Or tipoEmpresa = 5 Or (sTipoVenda <> "ATACAREJO" And sTipoVenda <> "ATACADO") Then sTipoVenda = "VAREJO"
+      If sTipoVenda <> "VAREJO" Then
+         Set dictCx = CreateObject("Scripting.Dictionary")
+         sCxVal = "0"
+         If TemColValorCX() Then sCxVal = "ISNULL((SELECT TOP 1 pcx.VALOR_CX FROM Produtos_Precos pcx WHERE pcx.COD_PRODUTO = produtos.codigo AND pcx.VALOR_CX > 0 ORDER BY pcx.CODIGO DESC), 0)"
+         Set rCxBusca = dbData.OpenRecordset("SELECT produtos.codigo AS cx_cod, ISNULL(produtos.UnidMedCX, 'CX') AS cx_un, ISNULL(produtos.Fracionamento, 1) AS cx_fr, " & sCxVal & " AS cx_val FROM produtos WHERE (produtos.descricao LIKE '%" & txtCodBarra.Text & "%') AND (produtos.ativo = 1)")
+         If Not rCxBusca Is Nothing Then
+            Do While Not rCxBusca.EOF
+               If CDbl(rCxBusca("cx_fr")) > 1 Then
+                  dictCx(CStr(rCxBusca("cx_cod"))) = Trim(CStr(rCxBusca("cx_un"))) & " (" & CStr(CDbl(rCxBusca("cx_fr"))) & ")" & vbTab & IIf(CDbl(rCxBusca("cx_val")) > 0, Format(CDbl(rCxBusca("cx_val")), ocMONEY), "")
+               End If
+               rCxBusca.MoveNext
+            Loop
+            If rCxBusca.State <> 0 Then rCxBusca.Close
+            Set rCxBusca = Nothing
+         End If
+      End If
+
       'carrega a caixa de buscar
          GetWindowRect txtCodBarra.hwnd, rPos
          lLft = rPos.Left * Screen.TwipsPerPixelX - 160
@@ -12618,6 +12643,17 @@ Else                                                                            
                fGrid.lstBusca.ColumnHeaders(3).Width = 6800
             Else
                fGrid.lstBusca.ColumnHeaders(3).Width = 3800
+            End If
+         End If
+         'ATACAREJO/ATACADO: colunas CAIXA e VALOR CX (ATACADO esconde o VALOR unitario)
+         If sTipoVenda <> "VAREJO" Then
+            fGrid.lstBusca.ColumnHeaders.Add , , "CAIXA", 900, 1
+            fGrid.lstBusca.ColumnHeaders.Add , , "VALOR CX", 1000, 1
+            If sTipoVenda = "ATACADO" Then
+               fGrid.lstBusca.ColumnHeaders(5).Width = 0
+               fGrid.lstBusca.ColumnHeaders(3).Width = 5500
+            Else
+               fGrid.lstBusca.ColumnHeaders(3).Width = 4500
             End If
          End If
          LockWindowUpdate fGrid.lstBusca.hwnd
@@ -12653,6 +12689,15 @@ Else                                                                            
                   ItemLst.SubItems(2) = ValidateNull(r("var_desc")) & " /  " & ValidateNull(r("var_fab"))
                   If Not IsNull(r("var_quant")) Then ItemLst.SubItems(3) = ValidateNull(r("var_quant"))
                   If Not IsNull(r("venda")) Then ItemLst.SubItems(4) = Format(ValidateNull(r("venda")), ocMONEY)
+                  If sTipoVenda <> "VAREJO" Then
+                     ItemLst.SubItems(5) = ""
+                     ItemLst.SubItems(6) = ""
+                     If sTipoVenda = "ATACAREJO" Then ItemLst.ListSubItems(4).Bold = True
+                     If dictCx.Exists(CStr(r("var_cod"))) Then
+                        ItemLst.SubItems(5) = Split(dictCx(CStr(r("var_cod"))), vbTab)(0)
+                        ItemLst.SubItems(6) = Split(dictCx(CStr(r("var_cod"))), vbTab)(1)
+                     End If
+                  End If
                End If
                
                r.MoveNext

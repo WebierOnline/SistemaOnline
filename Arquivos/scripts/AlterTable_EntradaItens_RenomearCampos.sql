@@ -16,6 +16,13 @@ ALTER TABLE produtos_entrada_itens ALTER COLUMN NomeProduto text NULL;
 IF EXISTS (SELECT 1 FROM sys.columns WHERE object_id = OBJECT_ID('produtos_entrada_itens') AND name = 'QUANT')
    AND NOT EXISTS (SELECT 1 FROM sys.columns WHERE object_id = OBJECT_ID('produtos_entrada_itens') AND name = 'QuantidadeTributavel')
     EXEC sp_rename 'produtos_entrada_itens.QUANT', 'QuantidadeTributavel', 'COLUMN';
+-- Quantidade corrompida/gigante (float) nao cabe em decimal(15,3) e o ALTER COLUMN falhava com
+-- Msg 8115 "estouro aritmetico ao converter float no tipo numeric". So mexe enquanto a coluna ainda
+-- for float/real; o que nao cabe (|valor| >= 999999999999) vira 0. Idempotente.
+IF EXISTS (SELECT 1 FROM sys.columns c INNER JOIN sys.types ty ON ty.user_type_id = c.user_type_id
+           WHERE c.object_id = OBJECT_ID('produtos_entrada_itens') AND c.name = 'QuantidadeTributavel'
+             AND ty.name IN ('float', 'real'))
+    EXEC('UPDATE produtos_entrada_itens SET QuantidadeTributavel = 0 WHERE QuantidadeTributavel IS NOT NULL AND ABS(CONVERT(float, QuantidadeTributavel)) >= 999999999999');
 ALTER TABLE produtos_entrada_itens ALTER COLUMN QuantidadeTributavel decimal(15,3) NULL;
 
 -- 4. EAN: sem renomear, apenas ajustar tipo nvarchar(100) -> varchar(14)

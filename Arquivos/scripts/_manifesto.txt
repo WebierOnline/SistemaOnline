@@ -201,3 +201,5 @@
 203|AlterTable_TbNFCe_Itens_ValorUnit6Casas.sql|GERAL
 204|AlterProcedure_NFCeIncluir_VendaCaixa.sql|GERAL
 205|Update_Cliente_Fornecedor_SemNumero.sql|GERAL
+206|Insert_Configuracao_TipoVenda.sql|GERAL
+207|Categoria - Preencher 18.sql|GERAL
