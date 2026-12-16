@@ -21,6 +21,8 @@ Private Const DIAS_AVISO As Long = 3
 Private Const DIAS_INSTALACAO As Long = 3
 Private Const MAX_ERROS_CODIGO As Long = 5
 Private Const SUPORTE As String = "(89) 9 9427-5280"
+'A mesma tarefa que o Atualizador registra (sem horário, roda já como administrador).
+Private Const ATU_TAREFA As String = "OnlineSistema_Atualizador"
 Public Const LIC_TITULO_RECURSO As String = "Recurso adicional"   'título do aviso de recurso fora do plano
 
 'Chave pública do servidor de licenças (X e Y da curva P-256, em hexadecimal).
@@ -1370,8 +1372,6 @@ Falha:
    AtuAbrirAtualizador = False
 End Function
 
-'A mesma tarefa que o Atualizador registra (sem horário, roda já como administrador).
-Private Const ATU_TAREFA As String = "OnlineSistema_Atualizador"
 
 'Dispara a tarefa do Atualizador (criada por ele numa atualização anterior, rodando como admin): roda o Atualizador
 'já elevado, SEM o aviso do UAC. True = a tarefa existe e o Atualizador começou; False = sem tarefa/erro (usa o runas).

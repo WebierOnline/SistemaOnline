@@ -121,7 +121,13 @@ End If
 
 uploader.UseInternalDialog = True
 uploader.ApplicationName = "OnlineInfo"
-uploader.CredentialsPath = scriptDir & "\NFE\backupclientes-488021-067a35f7c315.json"
+'Credencial: procura em NFE\ e, se nao achar, na pasta do script
+Dim sCred
+sCred = scriptDir & "\NFE\backupclientes-488021-067a35f7c315.json"
+If Not fso.FileExists(sCred) Then
+   If fso.FileExists(scriptDir & "\backupclientes-488021-067a35f7c315.json") Then sCred = scriptDir & "\backupclientes-488021-067a35f7c315.json"
+End If
+uploader.CredentialsPath = sCred
 uploader.AuthMode = "ServiceAccount"
 uploader.SharedDriveId = "0ADpoMDm94fJRUk9PVA"
 

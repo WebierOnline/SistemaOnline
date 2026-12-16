@@ -152,11 +152,15 @@ Dim nDias As Long
 sDestinos = ""
 
 '1) contabilidade sem e-mail (necessario para o envio automatico do Resumo Fiscal)
-If RF_EmailContador() = "" Then AddAlerta sTextos, sDestinos, "Contabilidade sem e-mail cadastrado.", "CONTADOR"
+'MEI (CRT 4) normalmente nao tem contador e, por enquanto, nao tem meta fiscal (futuramente uma propria do MEI)
+Dim bMEI As Boolean
+bMEI = (Val(CStr(SQLExecutaRetorno("SELECT TOP 1 ISNULL(CRT, 0) AS c FROM empresa", "c", "0"))) = 4)
+
+If RF_EmailContador() = "" And Not bMEI Then AddAlerta sTextos, sDestinos, "Contabilidade sem e-mail cadastrado.", "CONTADOR"
 
 '2) quanto falta emitir em notas de saida para bater a meta fiscal do mes
-rf = RF_Calcular(True, Month(Date), Year(Date))
-If rf.vRestante1 > 0 Then
+If Not bMEI Then rf = RF_Calcular(True, Month(Date), Year(Date))
+If Not bMEI And rf.vRestante1 > 0 Then
     AddAlerta sTextos, sDestinos, "Meta fiscal de " & StrConv(Format(Date, "mmm"), vbProperCase) & "/" & Year(Date) & " faltam:~" & Format(rf.vRestante1, ocMONEY) & " em notas de saída.", "RESUMO_FISCAL"
 End If
 

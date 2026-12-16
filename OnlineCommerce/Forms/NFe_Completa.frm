@@ -30,12 +30,11 @@ Begin VB.Form NFe_Completa
       _ExtentX        =   29448
       _ExtentY        =   15266
       _Version        =   393216
-      Tab             =   1
       TabHeight       =   520
       TabMaxWidth     =   5292
       TabCaption(0)   =   "CADASTRO"
       TabPicture(0)   =   "NFe_Completa.frx":0000
-      Tab(0).ControlEnabled=   0   'False
+      Tab(0).ControlEnabled=   -1  'True
       Tab(0).Control(0)=   "cmdSalvar"
       Tab(0).Control(0).Enabled=   0   'False
       Tab(0).Control(1)=   "cmdNovo"
@@ -53,7 +52,7 @@ Begin VB.Form NFe_Completa
       Tab(0).ControlCount=   7
       TabCaption(1)   =   "NOTAS FISCAIS"
       TabPicture(1)   =   "NFe_Completa.frx":001C
-      Tab(1).ControlEnabled=   -1  'True
+      Tab(1).ControlEnabled=   0   'False
       Tab(1).Control(0)=   "cmdEnviarXML"
       Tab(1).Control(0).Enabled=   0   'False
       Tab(1).Control(1)=   "cmdEspelho"
@@ -92,20 +91,20 @@ Begin VB.Form NFe_Completa
       TabCaption(2)   =   "PEDIDOS"
       TabPicture(2)   =   "NFe_Completa.frx":0038
       Tab(2).ControlEnabled=   0   'False
-      Tab(2).Control(0)=   "picAguarde2"
-      Tab(2).Control(1)=   "frmFiltrosPedidos"
-      Tab(2).Control(2)=   "GridPedidos"
-      Tab(2).Control(3)=   "cmdConverterNFe"
-      Tab(2).Control(4)=   "lblCodFabrica(9)"
-      Tab(2).Control(5)=   "ImgMarcadaTODAS"
-      Tab(2).Control(6)=   "imgDesmarcadaTODAS"
-      Tab(2).Control(7)=   "imgDesmarcada"
-      Tab(2).Control(8)=   "ImgMarcada"
-      Tab(2).Control(9)=   "lblQuantPedidos"
+      Tab(2).Control(0)=   "lblQuantPedidos"
+      Tab(2).Control(1)=   "ImgMarcada"
+      Tab(2).Control(2)=   "imgDesmarcada"
+      Tab(2).Control(3)=   "imgDesmarcadaTODAS"
+      Tab(2).Control(4)=   "ImgMarcadaTODAS"
+      Tab(2).Control(5)=   "lblCodFabrica(9)"
+      Tab(2).Control(6)=   "cmdConverterNFe"
+      Tab(2).Control(7)=   "GridPedidos"
+      Tab(2).Control(8)=   "frmFiltrosPedidos"
+      Tab(2).Control(9)=   "picAguarde2"
       Tab(2).ControlCount=   10
       Begin ChamaleonBtn.chameleonButton cmdCancelar 
          Height          =   615
-         Left            =   -60300
+         Left            =   14700
          TabIndex        =   48
          Top             =   1740
          Width           =   1815
@@ -159,7 +158,7 @@ Begin VB.Form NFe_Completa
       End
       Begin VB.TextBox txtCodObservacao 
          Height          =   315
-         Left            =   8880
+         Left            =   -66120
          MaxLength       =   50
          TabIndex        =   217
          TabStop         =   0   'False
@@ -180,7 +179,7 @@ Begin VB.Form NFe_Completa
             Strikethrough   =   0   'False
          EndProperty
          Height          =   3975
-         Left            =   1380
+         Left            =   -73620
          TabIndex        =   206
          Top             =   1380
          Visible         =   0   'False
@@ -412,7 +411,7 @@ Begin VB.Form NFe_Completa
          BorderStyle     =   0  'None
          ForeColor       =   &H80000008&
          Height          =   1095
-         Left            =   6900
+         Left            =   -68100
          Picture         =   "NFe_Completa.frx":2EC6
          ScaleHeight     =   1095
          ScaleWidth      =   2895
@@ -423,7 +422,7 @@ Begin VB.Form NFe_Completa
       End
       Begin MSComctlLib.ListView lvwTotais 
          Height          =   1155
-         Left            =   13080
+         Left            =   -61920
          TabIndex        =   191
          Top             =   6360
          Width           =   3435
@@ -705,7 +704,7 @@ Begin VB.Form NFe_Completa
             Strikethrough   =   0   'False
          EndProperty
          Height          =   975
-         Left            =   60
+         Left            =   -74940
          TabIndex        =   137
          Top             =   7440
          Width           =   16455
@@ -1004,7 +1003,7 @@ Begin VB.Form NFe_Completa
             Strikethrough   =   0   'False
          EndProperty
          Height          =   1035
-         Left            =   -74880
+         Left            =   120
          TabIndex        =   136
          Top             =   1260
          Width           =   14535
@@ -1334,7 +1333,7 @@ Begin VB.Form NFe_Completa
             Strikethrough   =   0   'False
          EndProperty
          Height          =   915
-         Left            =   -74880
+         Left            =   120
          TabIndex        =   69
          Top             =   360
          Width           =   14535
@@ -1465,7 +1464,7 @@ Begin VB.Form NFe_Completa
       End
       Begin TabDlg.SSTab Tab_Totais 
          Height          =   1095
-         Left            =   -74880
+         Left            =   120
          TabIndex        =   72
          Top             =   7380
          Width           =   16455
@@ -1897,7 +1896,7 @@ Begin VB.Form NFe_Completa
       End
       Begin TabDlg.SSTab Tab_Produtos 
          Height          =   4995
-         Left            =   -74880
+         Left            =   120
          TabIndex        =   84
          Top             =   2340
          Width           =   16485
@@ -1905,7 +1904,7 @@ Begin VB.Form NFe_Completa
          _ExtentY        =   8811
          _Version        =   393216
          Tabs            =   7
-         Tab             =   3
+         Tab             =   2
          TabsPerRow      =   7
          TabHeight       =   467
          TabMaxWidth     =   3351
@@ -1918,23 +1917,29 @@ Begin VB.Form NFe_Completa
          TabCaption(1)   =   "Transporte"
          TabPicture(1)   =   "NFe_Completa.frx":20F12
          Tab(1).ControlEnabled=   0   'False
-         Tab(1).Control(0)=   "Label71"
+         Tab(1).Control(0)=   "cboModFrete"
          Tab(1).Control(1)=   "Tab_transp"
-         Tab(1).Control(2)=   "cboModFrete"
+         Tab(1).Control(2)=   "Label71"
          Tab(1).ControlCount=   3
          TabCaption(2)   =   "Cobrança"
          TabPicture(2)   =   "NFe_Completa.frx":20F2E
-         Tab(2).ControlEnabled=   0   'False
-         Tab(2).Control(0)=   "cboFormaPgto"
-         Tab(2).Control(1)=   "frmDuplicata"
-         Tab(2).Control(2)=   "frmFatura"
-         Tab(2).Control(3)=   "cboIndicadorPagamento"
-         Tab(2).Control(4)=   "Label67"
-         Tab(2).Control(5)=   "Label15"
+         Tab(2).ControlEnabled=   -1  'True
+         Tab(2).Control(0)=   "Label15"
+         Tab(2).Control(0).Enabled=   0   'False
+         Tab(2).Control(1)=   "Label67"
+         Tab(2).Control(1).Enabled=   0   'False
+         Tab(2).Control(2)=   "cboIndicadorPagamento"
+         Tab(2).Control(2).Enabled=   0   'False
+         Tab(2).Control(3)=   "frmFatura"
+         Tab(2).Control(3).Enabled=   0   'False
+         Tab(2).Control(4)=   "frmDuplicata"
+         Tab(2).Control(4).Enabled=   0   'False
+         Tab(2).Control(5)=   "cboFormaPgto"
+         Tab(2).Control(5).Enabled=   0   'False
          Tab(2).ControlCount=   6
          TabCaption(3)   =   "Informações"
          TabPicture(3)   =   "NFe_Completa.frx":20F4A
-         Tab(3).ControlEnabled=   -1  'True
+         Tab(3).ControlEnabled=   0   'False
          Tab(3).Control(0)=   "lblCodFabrica(10)"
          Tab(3).Control(0).Enabled=   0   'False
          Tab(3).Control(1)=   "lblCodFabrica(11)"
@@ -1955,8 +1960,8 @@ Begin VB.Form NFe_Completa
          TabCaption(4)   =   "DANFe"
          TabPicture(4)   =   "NFe_Completa.frx":20F66
          Tab(4).ControlEnabled=   0   'False
-         Tab(4).Control(0)=   "cboTipoEmissao"
-         Tab(4).Control(1)=   "cboFormatoDANFe"
+         Tab(4).Control(0)=   "cboFormatoDANFe"
+         Tab(4).Control(1)=   "cboTipoEmissao"
          Tab(4).ControlCount=   2
          TabCaption(5)   =   "Exportação e Compra"
          TabPicture(5)   =   "NFe_Completa.frx":20F82
@@ -1970,7 +1975,7 @@ Begin VB.Form NFe_Completa
          Begin VB.CheckBox chkTributos 
             Caption         =   "Tributos"
             Height          =   195
-            Left            =   15480
+            Left            =   -59520
             TabIndex        =   253
             Top             =   420
             Visible         =   0   'False
@@ -1979,7 +1984,7 @@ Begin VB.Form NFe_Completa
          Begin VB.CheckBox chkDadosVeiculo 
             Caption         =   "Dados do veículo"
             Height          =   195
-            Left            =   12120
+            Left            =   -62880
             TabIndex        =   251
             Top             =   420
             Visible         =   0   'False
@@ -1988,14 +1993,14 @@ Begin VB.Form NFe_Completa
          Begin VB.CheckBox chkDadosBancarios 
             Caption         =   "Dados Bancários"
             Height          =   195
-            Left            =   13860
+            Left            =   -61140
             TabIndex        =   248
             Top             =   420
             Width           =   1515
          End
          Begin VB.TextBox txtInfComple 
             Height          =   2685
-            Left            =   120
+            Left            =   -74880
             MultiLine       =   -1  'True
             TabIndex        =   245
             Top             =   660
@@ -2003,7 +2008,7 @@ Begin VB.Form NFe_Completa
          End
          Begin VB.TextBox txtInfAdicionais 
             Height          =   1185
-            Left            =   120
+            Left            =   -74880
             MultiLine       =   -1  'True
             TabIndex        =   244
             Top             =   3660
@@ -2045,7 +2050,7 @@ Begin VB.Form NFe_Completa
          End
          Begin VB.ComboBox cboFormaPgto 
             Height          =   315
-            Left            =   -71640
+            Left            =   3360
             TabIndex        =   174
             Top             =   660
             Width           =   3135
@@ -2062,7 +2067,7 @@ Begin VB.Form NFe_Completa
                Strikethrough   =   0   'False
             EndProperty
             Height          =   2895
-            Left            =   -74880
+            Left            =   120
             TabIndex        =   94
             Top             =   1980
             Visible         =   0   'False
@@ -2336,7 +2341,7 @@ Begin VB.Form NFe_Completa
                Strikethrough   =   0   'False
             EndProperty
             Height          =   915
-            Left            =   -74880
+            Left            =   120
             TabIndex        =   89
             Top             =   1020
             Width           =   14235
@@ -2437,7 +2442,7 @@ Begin VB.Form NFe_Completa
          End
          Begin VB.ComboBox cboIndicadorPagamento 
             Height          =   315
-            Left            =   -74820
+            Left            =   180
             TabIndex        =   50
             Top             =   660
             Width           =   3135
@@ -3073,18 +3078,18 @@ Begin VB.Form NFe_Completa
             TabCaption(1)   =   "Volumes"
             TabPicture(1)   =   "NFe_Completa.frx":25794
             Tab(1).ControlEnabled=   0   'False
-            Tab(1).Control(0)=   "txtVolPesoBruto"
-            Tab(1).Control(1)=   "txtVolQuant"
-            Tab(1).Control(2)=   "txtVolEspecie"
-            Tab(1).Control(3)=   "txtVolMarca"
-            Tab(1).Control(4)=   "txtVolNumeracao"
-            Tab(1).Control(5)=   "txtVolPesoLiquido"
-            Tab(1).Control(6)=   "Label11"
-            Tab(1).Control(7)=   "Label18"
-            Tab(1).Control(8)=   "Label17"
-            Tab(1).Control(9)=   "Label10"
-            Tab(1).Control(10)=   "Label12"
-            Tab(1).Control(11)=   "Label13"
+            Tab(1).Control(0)=   "Label13"
+            Tab(1).Control(1)=   "Label12"
+            Tab(1).Control(2)=   "Label10"
+            Tab(1).Control(3)=   "Label17"
+            Tab(1).Control(4)=   "Label18"
+            Tab(1).Control(5)=   "Label11"
+            Tab(1).Control(6)=   "txtVolPesoLiquido"
+            Tab(1).Control(7)=   "txtVolNumeracao"
+            Tab(1).Control(8)=   "txtVolMarca"
+            Tab(1).Control(9)=   "txtVolEspecie"
+            Tab(1).Control(10)=   "txtVolQuant"
+            Tab(1).Control(11)=   "txtVolPesoBruto"
             Tab(1).ControlCount=   12
             TabCaption(2)   =   "Reboques / Outros"
             TabPicture(2)   =   "NFe_Completa.frx":257B0
@@ -3347,7 +3352,7 @@ Begin VB.Form NFe_Completa
          End
          Begin ChamaleonBtn.chameleonButton cmdConsultarVeiculos 
             Height          =   255
-            Left            =   10260
+            Left            =   -64740
             TabIndex        =   252
             Top             =   360
             Visible         =   0   'False
@@ -3390,7 +3395,7 @@ Begin VB.Form NFe_Completa
             Caption         =   "Informações Adicionais"
             Height          =   195
             Index           =   11
-            Left            =   120
+            Left            =   -74880
             TabIndex        =   247
             Top             =   3420
             Width           =   1635
@@ -3410,7 +3415,7 @@ Begin VB.Form NFe_Completa
             EndProperty
             Height          =   195
             Index           =   10
-            Left            =   120
+            Left            =   -74880
             TabIndex        =   246
             Top             =   420
             Width           =   2475
@@ -3420,7 +3425,7 @@ Begin VB.Form NFe_Completa
             BackStyle       =   0  'Transparent
             Caption         =   "Indicador de Pagamento:"
             Height          =   195
-            Left            =   -74820
+            Left            =   180
             TabIndex        =   183
             Top             =   420
             Width           =   1785
@@ -3430,7 +3435,7 @@ Begin VB.Form NFe_Completa
             BackStyle       =   0  'Transparent
             Caption         =   "Forma de Pagamento:"
             Height          =   195
-            Left            =   -71640
+            Left            =   3360
             TabIndex        =   175
             Top             =   420
             Width           =   1560
@@ -3498,7 +3503,7 @@ Begin VB.Form NFe_Completa
       End
       Begin ChamaleonBtn.chameleonButton cmdNovo 
          Height          =   615
-         Left            =   -60300
+         Left            =   14700
          TabIndex        =   0
          Top             =   420
          Width           =   1815
@@ -3537,7 +3542,7 @@ Begin VB.Form NFe_Completa
       End
       Begin ChamaleonBtn.chameleonButton cmdSalvar 
          Height          =   615
-         Left            =   -60300
+         Left            =   14700
          TabIndex        =   47
          Top             =   1080
          Width           =   1815
@@ -3576,7 +3581,7 @@ Begin VB.Form NFe_Completa
       End
       Begin MSFlexGridLib.MSFlexGrid GridNotas 
          Height          =   5940
-         Left            =   120
+         Left            =   -74880
          TabIndex        =   150
          Top             =   420
          Width           =   16395
@@ -3602,7 +3607,7 @@ Begin VB.Form NFe_Completa
       End
       Begin ChamaleonBtn.chameleonButton cmdCopiarChave 
          Height          =   315
-         Left            =   9600
+         Left            =   -65400
          TabIndex        =   182
          Top             =   6420
          Width           =   1155
@@ -3640,7 +3645,7 @@ Begin VB.Form NFe_Completa
       End
       Begin ChamaleonBtn.chameleonButton cmdImprimir 
          Height          =   315
-         Left            =   5700
+         Left            =   -69300
          TabIndex        =   184
          Top             =   6420
          Width           =   855
@@ -3678,7 +3683,7 @@ Begin VB.Form NFe_Completa
       End
       Begin ChamaleonBtn.chameleonButton cmdTransmitir 
          Height          =   315
-         Left            =   1200
+         Left            =   -73800
          TabIndex        =   185
          Top             =   6420
          Width           =   1035
@@ -3716,7 +3721,7 @@ Begin VB.Form NFe_Completa
       End
       Begin ChamaleonBtn.chameleonButton cmdCancelarNota 
          Height          =   315
-         Left            =   2280
+         Left            =   -72720
          TabIndex        =   186
          Top             =   6420
          Width           =   1155
@@ -3754,7 +3759,7 @@ Begin VB.Form NFe_Completa
       End
       Begin ChamaleonBtn.chameleonButton cmdConsultar 
          Height          =   315
-         Left            =   3480
+         Left            =   -71520
          TabIndex        =   187
          Top             =   6420
          Width           =   975
@@ -3792,7 +3797,7 @@ Begin VB.Form NFe_Completa
       End
       Begin ChamaleonBtn.chameleonButton cmdDuplicar 
          Height          =   315
-         Left            =   6600
+         Left            =   -68400
          TabIndex        =   188
          Top             =   6420
          Width           =   915
@@ -3830,7 +3835,7 @@ Begin VB.Form NFe_Completa
       End
       Begin ChamaleonBtn.chameleonButton cmdInutilizar 
          Height          =   315
-         Left            =   4500
+         Left            =   -70500
          TabIndex        =   189
          Top             =   6420
          Width           =   1155
@@ -3868,7 +3873,7 @@ Begin VB.Form NFe_Completa
       End
       Begin ChamaleonBtn.chameleonButton cmdCartaCorrecao 
          Height          =   315
-         Left            =   8400
+         Left            =   -66600
          TabIndex        =   190
          Top             =   6420
          Width           =   1155
@@ -3906,7 +3911,7 @@ Begin VB.Form NFe_Completa
       End
       Begin ChamaleonBtn.chameleonButton cmdEditar 
          Height          =   315
-         Left            =   120
+         Left            =   -74880
          TabIndex        =   204
          Top             =   6420
          Width           =   1035
@@ -3944,7 +3949,7 @@ Begin VB.Form NFe_Completa
       End
       Begin ChamaleonBtn.chameleonButton cmdEspelho 
          Height          =   315
-         Left            =   7560
+         Left            =   -67440
          TabIndex        =   216
          Top             =   6420
          Width           =   795
@@ -4021,7 +4026,7 @@ Begin VB.Form NFe_Completa
       End
       Begin ChamaleonBtn.chameleonButton cmdEnviarXML 
          Height          =   315
-         Left            =   10800
+         Left            =   -64200
          TabIndex        =   223
          Top             =   6420
          Width           =   1095
@@ -4237,7 +4242,7 @@ Begin VB.Form NFe_Completa
             Alignment       =   1
             Object.Width           =   1764
             MinWidth        =   1764
-            TextSave        =   "20:02"
+            TextSave        =   "21:47"
          EndProperty
          BeginProperty Panel4 {8E3867AB-8586-11D1-B16A-00C0F0283628} 
             Alignment       =   1
@@ -4274,7 +4279,7 @@ Private mbDaOS As Boolean   'CarregarPedidoOS em andamento: tela congelada (Lock
 Private mSaidaCodNota As Long, mSaidaNumNota As String, mSaidaCancelada As Boolean
 Private mSaidaCodDest As Long, mSaidaFornecedor As Boolean
 Dim Tb As New ADODB.Recordset
-Dim Titulo, Book As Variant, NomeTabela
+Dim TITULO, Book As Variant, NomeTabela
 Dim TbProduto As New ADODB.Recordset
 Private iRow As Long, iCol As Long, xCancelada As Boolean
 Dim vCodCliente As String
@@ -6265,17 +6270,17 @@ FormatarGridNotas TbConsulta
 'lblTotalEnviada.Caption = Format(SomaGrid(GridNotas, 6), ocMONEY)
 
 Dim soma As Currency
-Dim contar As Integer
+Dim Contar As Integer
 Dim i As Integer
 
 'Somar as vendas
 soma = 0
-contar = 0
+Contar = 0
 With GridNotas
    For i = 1 To .rows - 1
       If .TextMatrix(i, 7) = "Enviada" Then
         'If .TextMatrix(i, 15) <> "SIM" Then
-            contar = contar + 1
+            Contar = Contar + 1
             soma = soma + CCur(.TextMatrix(i, 6))
         'End If
       End If
@@ -6283,16 +6288,16 @@ With GridNotas
 End With
 
 Dim nEnv As Long, tEnv As Currency
-nEnv = contar: tEnv = soma
+nEnv = Contar: tEnv = soma
 
 'Somar as vendas
 soma = 0
-contar = 0
+Contar = 0
 With GridNotas
    For i = 1 To .rows - 1
       If .TextMatrix(i, 7) = "Cancelada" Then
         'If .TextMatrix(i, 15) <> "SIM" Then
-            contar = contar + 1
+            Contar = Contar + 1
             soma = soma + CCur(.TextMatrix(i, 6))
         'End If
       End If
@@ -6300,16 +6305,16 @@ With GridNotas
 End With
 
 Dim nCan As Long, tCan As Currency
-nCan = contar: tCan = soma
+nCan = Contar: tCan = soma
 
 'Somar as vendas
 soma = 0
-contar = 0
+Contar = 0
 With GridNotas
    For i = 1 To .rows - 1
       If .TextMatrix(i, 7) = "Em Digitação" Then
         'If .TextMatrix(i, 15) <> "SIM" Then
-            contar = contar + 1
+            Contar = Contar + 1
             soma = soma + CCur(.TextMatrix(i, 6))
         'End If
       End If
@@ -6317,16 +6322,16 @@ With GridNotas
 End With
 
 Dim nNao As Long, tNao As Currency
-nNao = contar: tNao = soma
+nNao = Contar: tNao = soma
 
 'Somar as vendas
 soma = 0
-contar = 0
+Contar = 0
 With GridNotas
    For i = 1 To .rows - 1
       If .TextMatrix(i, 7) = "Inutilizada" Then
         'If .TextMatrix(i, 15) <> "SIM" Then
-            contar = contar + 1
+            Contar = Contar + 1
             soma = soma + CCur(.TextMatrix(i, 6))
         'End If
       End If
@@ -6334,7 +6339,7 @@ With GridNotas
 End With
 
 Dim nInu As Long, tInu As Currency
-nInu = contar: tInu = soma
+nInu = Contar: tInu = soma
 
 Dim oLI As Object
 With lvwTotais
@@ -8282,8 +8287,8 @@ EncontroErroNFCe = False
     End If
      
      'ICMS CST..........
-     If rNFCeItens!CST <> Empty Then
-         If Len(rNFCeItens!CST) > 3 Or Len(rNFCeItens!CST) < 3 Then
+     If rNFCeItens!cSt <> Empty Then
+         If Len(rNFCeItens!cSt) > 3 Or Len(rNFCeItens!cSt) < 3 Then
              EncontroErroNFCe = True
          Else
              EncontroErroNFCe = False
@@ -9347,13 +9352,13 @@ End Sub
 Private Sub SomarGridItens()
 Dim Total As Currency
 Dim SUBTOTAL As Currency
-Dim Desc As Currency
+Dim desc As Currency
 Dim vICMS As Currency
 Dim vIPI As Currency
 Dim i As Integer
 
 SUBTOTAL = 0
-Desc = 0
+desc = 0
 Total = 0
 
 'Sub-Total
@@ -9364,7 +9369,7 @@ With GridNotasItens
       
          .Col = 6
          SUBTOTAL = SUBTOTAL + (CDbl(.TextMatrix(.Row, 11)) * CDbl(.TextMatrix(.Row, 12)))
-         Desc = Desc + .TextMatrix(.Row, 13)
+         desc = desc + .TextMatrix(.Row, 13)
          vICMS = vICMS + .TextMatrix(.Row, 10)
          vIPI = vIPI + .TextMatrix(.Row, 16)
          Total = Total + .TextMatrix(.Row, 14)
@@ -10098,11 +10103,11 @@ Dim nEscolha As Integer
 vChave = GridNotas.TextMatrix(GridNotas.Row, 8)
 vDataProt = GridNotas.TextMatrix(GridNotas.Row, 11)
 
-Dim objNFe As New snfe.Util
+Dim objNFe As New sNFE.Util
 
    On Error GoTo deuErro
    
-   Set objNFe = New snfe.Util
+   Set objNFe = New sNFE.Util
    
    i = Grid_Correcao.Row
       
@@ -10168,8 +10173,8 @@ mSaidaFornecedor = (UCase$(Trim$(GridNotas.TextMatrix(GridNotas.Row, 13))) = "FO
 End Sub
 
 'Gera o DANFE em PDF sem previa (somentePDF = True). Tenta de novo se a DLL der "Exception", como no imprimir.
-Private Function NFeGerarPDF(ByVal sXML As String, ByVal sPDF As String, ByVal bCancelada As Boolean, ByRef sErro As String) As Boolean
-Dim sistNFe As snfe.Util
+Private Function NFeGerarPDF(ByVal sXml As String, ByVal sPDF As String, ByVal bCancelada As Boolean, ByRef sErro As String) As Boolean
+Dim sistNFe As sNFE.Util
 Dim nTentativa As Integer
 Dim nErro As Long
 
@@ -10178,9 +10183,9 @@ Screen.MousePointer = vbHourglass
 On Error Resume Next
 For nTentativa = 1 To 2
     Err.Clear
-    Set sistNFe = New snfe.Util
+    Set sistNFe = New sNFE.Util
     Call ConfiguraDLLNFeNFCe(55, "1", sistNFe)
-    Call sistNFe.DANFeImprimir(sXML, False, "", True, sPDF, 4, bCancelada, True, "", True, False, False, False, True)
+    Call sistNFe.DANFeImprimir(sXml, False, "", True, sPDF, 4, bCancelada, True, "", True, False, False, False, True)
     nErro = Err.Number
     sErro = Err.Description
     Set sistNFe = Nothing
@@ -10191,26 +10196,26 @@ Err.Clear
 On Error GoTo 0
 Screen.MousePointer = vbDefault
 
-If sErro = "" And Not existe(sPDF) Then sErro = "O arquivo PDF não foi gerado."
+If sErro = "" And Not Existe(sPDF) Then sErro = "O arquivo PDF não foi gerado."
 NFeGerarPDF = (sErro = "")
 End Function
 
 'Saida 2, 3 ou 4 de um documento ja gerado. Sem PDF, vai so o XML (quando houver).
 Private Sub NFeSaidaDocumento(ByVal nEscolha As Integer, ByVal nTipoDoc As Integer, ByVal sPDF As String, _
-                              ByVal sXML As String, Optional ByVal sSeqCCe As String = "")
-If Not existe(sPDF) Then sPDF = ""
-If nTipoDoc = 2 Then sXML = ""
-If sXML <> "" Then If Not existe(sXML) Then sXML = ""
+                              ByVal sXml As String, Optional ByVal sSeqCCe As String = "")
+If Not Existe(sPDF) Then sPDF = ""
+If nTipoDoc = 2 Then sXml = ""
+If sXml <> "" Then If Not Existe(sXml) Then sXml = ""
 
-If sPDF = "" And (nEscolha = 2 Or sXML = "") Then
+If sPDF = "" And (nEscolha = 2 Or sXml = "") Then
     MsgBox "Não foi possível gerar o PDF do documento.", vbExclamation, "Aviso do Sistema"
     Exit Sub
 End If
 
 Select Case nEscolha
     Case 2: Shell "explorer.exe /select,""" & sPDF & """", vbNormalFocus
-    Case 3: NFeEnviarPorEmail nTipoDoc, sPDF, sXML, sSeqCCe
-    Case 4: NFeEnviarPorWhatsApp nTipoDoc, sPDF, sXML, sSeqCCe
+    Case 3: NFeEnviarPorEmail nTipoDoc, sPDF, sXml, sSeqCCe
+    Case 4: NFeEnviarPorWhatsApp nTipoDoc, sPDF, sXml, sSeqCCe
 End Select
 End Sub
 
@@ -10223,10 +10228,10 @@ NFeEmailDestinatario = Trim$(CStr(SQLExecutaRetorno("SELECT Correio_eletronico F
 Err.Clear
 End Function
 
-Private Sub NFeEnviarPorEmail(ByVal nTipoDoc As Integer, ByVal sPDF As String, ByVal sXML As String, ByVal sSeqCCe As String)
+Private Sub NFeEnviarPorEmail(ByVal nTipoDoc As Integer, ByVal sPDF As String, ByVal sXml As String, ByVal sSeqCCe As String)
 Dim sEmail As String, sAssunto As String, sCorpo As String
 Dim pathAnexo() As String, emailCC() As String
-Dim sistNFe As snfe.Util
+Dim sistNFe As sNFE.Util
 Dim vRet As Variant
 
 sEmail = Trim$(InputBox("Informe o e-mail do destinatário", "Envio de Email", NFeEmailDestinatario()))
@@ -10242,10 +10247,10 @@ Select Case nTipoDoc
         sCorpo = "Segue em anexo o espelho da NFe nº " & mSaidaNumNota & " para conferência. Este documento não tem valor fiscal. "
     Case 3
         sAssunto = "Carta de Correção referente a NFe nº " & mSaidaNumNota
-        sCorpo = IIf(sXML <> "" And sPDF <> "", "Seguem em anexo os arquivos XML e PDF", "Segue em anexo o arquivo " & IIf(sPDF <> "", "PDF", "XML")) & _
+        sCorpo = IIf(sXml <> "" And sPDF <> "", "Seguem em anexo os arquivos XML e PDF", "Segue em anexo o arquivo " & IIf(sPDF <> "", "PDF", "XML")) & _
                  " da Carta de Correção" & IIf(sSeqCCe <> "", " nº " & sSeqCCe, "") & " referente a NFe nº " & mSaidaNumNota & ". "
     Case Else
-        If sXML <> "" And sPDF <> "" Then
+        If sXml <> "" And sPDF <> "" Then
             sAssunto = "Arquivo XML e PDF referente a NFe emitida "
             sCorpo = "Seguem em anexo os arquivos XML e PDF da NFe emitida. "
         Else
@@ -10255,19 +10260,19 @@ Select Case nTipoDoc
 End Select
 sCorpo = sCorpo & "<br><br>Atenciosamente, <br><br>" & SQLExecutaRetorno("SELECT RAZAO FROM empresa", "RAZAO")
 
-If sXML <> "" And sPDF <> "" Then
+If sXml <> "" And sPDF <> "" Then
     ReDim pathAnexo(1)
-    pathAnexo(0) = sXML
+    pathAnexo(0) = sXml
     pathAnexo(1) = sPDF
 Else
     ReDim pathAnexo(0)
-    pathAnexo(0) = IIf(sPDF <> "", sPDF, sXML)
+    pathAnexo(0) = IIf(sPDF <> "", sPDF, sXml)
 End If
 ReDim emailCC(0)
 emailCC(0) = sEmail
 
 On Error GoTo deuErro
-Set sistNFe = New snfe.Util
+Set sistNFe = New sNFE.Util
 Call ConfiguraDLLNFeNFCe(55, "1", sistNFe)
 Screen.MousePointer = vbHourglass
 vRet = sistNFe.EmailEnviar(sEmail, sAssunto, sCorpo, pathAnexo, emailCC)
@@ -10284,7 +10289,7 @@ deuErro:
 End Sub
 
 'Envia pelo WhatsApp da empresa: o PDF com a mensagem e, logo depois, o XML (NF-e e CC-e)
-Private Sub NFeEnviarPorWhatsApp(ByVal nTipoDoc As Integer, ByVal sPDF As String, ByVal sXML As String, ByVal sSeqCCe As String)
+Private Sub NFeEnviarPorWhatsApp(ByVal nTipoDoc As Integer, ByVal sPDF As String, ByVal sXml As String, ByVal sSeqCCe As String)
 Const TITULO As String = "Enviar por WhatsApp"
 Dim sSit As String, sNumZap As String, sNomeZap As String, sMsg As String, sMsgXML As String
 Dim sCel As String, sCelCad As String, sNome As String, sTexto As String, sValor As String
@@ -10347,9 +10352,9 @@ Screen.MousePointer = vbHourglass
 If sEnvio <> "" Then
     bOk = ZapOnlineEnviar(sCel, sTexto, sEnvio, sMsg)
     bOkXML = True
-    If bOk And sXML <> "" Then bOkXML = ZapOnlineEnviar(sCel, "", sXML, sMsgXML)
+    If bOk And sXml <> "" Then bOkXML = ZapOnlineEnviar(sCel, "", sXml, sMsgXML)
 Else
-    bOk = ZapOnlineEnviar(sCel, sTexto, sXML, sMsg)
+    bOk = ZapOnlineEnviar(sCel, sTexto, sXml, sMsg)
     bOkXML = True
 End If
 Screen.MousePointer = vbDefault
@@ -10370,7 +10375,7 @@ If Not mSaidaFornecedor And Not PDFZap_MesmoNumero(sCel, sCelCad) Then
     If PDFZap_AtualizarCliente(mSaidaCodDest, sCel) Then sAtualizou = vbCrLf & "O celular do cliente foi atualizado no cadastro."
 End If
 
-If sEnvio <> "" And sXML <> "" Then sPrimeiro = "PDF e XML" Else sPrimeiro = IIf(sEnvio <> "", "PDF", "XML")
+If sEnvio <> "" And sXml <> "" Then sPrimeiro = "PDF e XML" Else sPrimeiro = IIf(sEnvio <> "", "PDF", "XML")
 If Not bOkXML Then
     MsgBox "O PDF foi enviado pelo WhatsApp para " & sCel & ", mas o XML não foi." & vbCrLf & vbCrLf & sMsgXML & sAtualizou, vbExclamation, TITULO
 Else
@@ -10432,7 +10437,7 @@ vChave = GridNotas.TextMatrix(GridNotas.Row, 8)
 
 Dim ComandoSQL As String, Parametros As New ADODB.Recordset, SeqEvento As Integer, textoCorrecao As String
 Dim idCartaCorrecao As Long
-Dim objNFe As New snfe.Util
+Dim objNFe As New sNFE.Util
 
    On Error GoTo deuErro
    
@@ -10446,7 +10451,7 @@ Dim objNFe As New snfe.Util
    
    'txtCodNota 'onde fica o codigo da nota
 
-   Set objNFe = New snfe.Util
+   Set objNFe = New sNFE.Util
 
    vsSQL = "SELECT * FROM Empresa"
    RsOpen Parametros, vsSQL
@@ -10457,7 +10462,7 @@ Dim objNFe As New snfe.Util
     
    textoCorrecao = Grid_Correcao.TextMatrix(i, 5)
     
-    iRetorno = objNFe.CartaCorrecao(Parametros!cnpj, CLng(vCodNota), SeqEvento, vChave, textoCorrecao, xCaminhoXMLAuxiliar)
+    iRetorno = objNFe.CartaCorrecao(Parametros!CNPJ, CLng(vCodNota), SeqEvento, vChave, textoCorrecao, xCaminhoXMLAuxiliar)
     
     If Not iRetorno Then GoTo Caifora
     cStat = objNFe.retEnvEvento.cStat
@@ -11090,14 +11095,14 @@ vNotaCancelada = (GridNotas.TextMatrix(GridNotas.Row, 7) = "Cancelada")
 Dim emailDestino As String
 
 On Error GoTo deuErro
-Dim sistNFe As snfe.Util
-Set sistNFe = New snfe.Util
+Dim sistNFe As sNFE.Util
+Set sistNFe = New sNFE.Util
 
 dirXML = SQLExecutaRetorno("SELECT DiretorioXML FROM empresa", "DiretorioXML", App.path)
 xCaminhoXML = dirXML & "\nfe\arquivos\procNFe\" & Format(vDataProt, "yyyymm") & "\" & vChave & "-procNFe.xml"
 xCaminhoPDF = dirXML & "\nfe\arquivos\PDF\NFe" & vChave & ".pdf"
 
-If Not existe(xCaminhoXML) Then
+If Not Existe(xCaminhoXML) Then
     Set sistNFe = Nothing
     Dim vMaquinaOrigem As String
     vMaquinaOrigem = SQLExecutaRetorno("SELECT MAQUINA FROM NotaFiscal WHERE CodigoNota = " & Val(GridNotas.TextMatrix(GridNotas.Row, 1)), "MAQUINA", "")
@@ -11134,11 +11139,11 @@ End Sub
 Private Sub EnviaEmailPDF(EmailPara As String, Anexo1 As String)
 Dim emailDest As String, pathAnexo() As String, NomeRemetente As String, corpoEmail As String, emailCC() As String
 Dim temParcelas As Boolean
-Dim sistNFe As snfe.Util
+Dim sistNFe As sNFE.Util
 
 On Error GoTo deuErro
 
-Set sistNFe = New snfe.Util
+Set sistNFe = New sNFE.Util
 
 emailDest = EmailPara
 
@@ -11180,11 +11185,11 @@ End Sub
 
 Private Sub EnviaEmailXMLPDF(EmailPara As String, Anexo1 As String, Anexo2 As String)
 Dim emailDest As String, pathAnexo() As String, corpoEmail As String, emailCC() As String
-Dim sistNFe As snfe.Util
+Dim sistNFe As sNFE.Util
 
 On Error GoTo deuErro
 
-Set sistNFe = New snfe.Util
+Set sistNFe = New sNFE.Util
 
 emailDest = EmailPara
 
@@ -11195,7 +11200,7 @@ If Vazio(emailDest) Then Exit Sub
 
 iRetorno = ConfiguraDLLNFeNFCe(55, "1", sistNFe)
 
-If Not Vazio(Anexo2) And existe(Anexo2) Then
+If Not Vazio(Anexo2) And Existe(Anexo2) Then
     ReDim pathAnexo(1)
     pathAnexo(0) = Anexo1
     pathAnexo(1) = Anexo2
@@ -11231,11 +11236,11 @@ End Sub
 Private Sub EnviaEmail(EmailPara As String, Anexo1 As String)
 Dim emailDest As String, pathAnexo() As String, NomeRemetente As String, corpoEmail As String, emailCC() As String
 Dim temParcelas As Boolean
-Dim sistNFe As snfe.Util
+Dim sistNFe As sNFE.Util
 
 On Error GoTo deuErro
 
-Set sistNFe = New snfe.Util
+Set sistNFe = New sNFE.Util
 
 emailDest = EmailPara
 
@@ -11309,14 +11314,14 @@ If vPossuiErro = False Then
     If iRetorno Then
         
         On Error GoTo deuErro
-          Dim sistNFe As snfe.Util
-          Set sistNFe = New snfe.Util
+          Dim sistNFe As sNFE.Util
+          Set sistNFe = New sNFE.Util
      
         dirXML = SQLExecutaRetorno("SELECT DiretorioXML FROM empresa", "DiretorioXML", App.path)
         xCaminhoXML = dirXML & "\nfe\arquivos\assinado\NFe" & NFeChaveAcesso & "-assinado.xml"
         xCaminhoPDF = dirXML & "\nfe\arquivos\PDF\NFe" & NFeChaveAcesso & ".pdf"
         
-        If Not existe(xCaminhoXML) Then
+        If Not Existe(xCaminhoXML) Then
            picAguarde.Visible = False
            Exit Sub
         End If
@@ -11447,17 +11452,17 @@ FormatarGridNotas TbConsulta
 'lblTotalEnviadaCanceladas.Caption = Format(SomaGrid(GridNotas, 6), ocMONEY)
 
 Dim soma As Currency
-Dim contar As Integer
+Dim Contar As Integer
 Dim i As Integer
 
 'Somar as vendas
 soma = 0
-contar = 0
+Contar = 0
 With GridNotas
    For i = 1 To .rows - 1
       If .TextMatrix(i, 7) = "Enviada" Then
         'If .TextMatrix(i, 15) <> "SIM" Then
-            contar = contar + 1
+            Contar = Contar + 1
             soma = soma + CCur(.TextMatrix(i, 6))
         'End If
       End If
@@ -11465,16 +11470,16 @@ With GridNotas
 End With
 
 Dim nEnv As Long, tEnv As Currency
-nEnv = contar: tEnv = soma
+nEnv = Contar: tEnv = soma
 
 'Somar as vendas
 soma = 0
-contar = 0
+Contar = 0
 With GridNotas
    For i = 1 To .rows - 1
       If .TextMatrix(i, 7) = "Cancelada" Then
         'If .TextMatrix(i, 15) <> "SIM" Then
-            contar = contar + 1
+            Contar = Contar + 1
             soma = soma + CCur(.TextMatrix(i, 6))
         'End If
       End If
@@ -11482,16 +11487,16 @@ With GridNotas
 End With
 
 Dim nCan As Long, tCan As Currency
-nCan = contar: tCan = soma
+nCan = Contar: tCan = soma
 
 'Somar as vendas
 soma = 0
-contar = 0
+Contar = 0
 With GridNotas
    For i = 1 To .rows - 1
       If .TextMatrix(i, 7) = "Inutilizada" Then
         'If .TextMatrix(i, 15) <> "SIM" Then
-            contar = contar + 1
+            Contar = Contar + 1
             soma = soma + CCur(.TextMatrix(i, 6))
         'End If
       End If
@@ -11499,15 +11504,15 @@ With GridNotas
 End With
 
 Dim nInu As Long, tInu As Currency
-nInu = contar: tInu = soma
+nInu = Contar: tInu = soma
 'Somar as vendas
 soma = 0
-contar = 0
+Contar = 0
 With GridNotas
    For i = 1 To .rows - 1
       If .TextMatrix(i, 7) = "Em Digitação" Then
         'If .TextMatrix(i, 15) <> "SIM" Then
-            contar = contar + 1
+            Contar = Contar + 1
             soma = soma + CCur(.TextMatrix(i, 6))
         'End If
       End If
@@ -11521,7 +11526,7 @@ With lvwTotais
     oLI.SubItems(1) = Format(nEnv, "000")
     oLI.SubItems(2) = Format(tEnv, ocMONEY)
     Set oLI = .ListItems.Add(, , "Não Enviadas")
-    oLI.SubItems(1) = Format(contar, "000")
+    oLI.SubItems(1) = Format(Contar, "000")
     oLI.SubItems(2) = Format(soma, ocMONEY)
     Set oLI = .ListItems.Add(, , "Canceladas")
     oLI.SubItems(1) = Format(nCan, "000")
@@ -11676,7 +11681,7 @@ Private Sub cmdInutilizar_Click()
 If GridNotas.Row = 0 Then MsgBox "Selecione uma nota fiscal na lista!", vbInformation, "Aviso do Sistema": Exit Sub
 If CertificadoImpedeAcao("inutilizar a numeração") Then Exit Sub
 
-Dim codPedido As String, nNota As String, cnpj As String, idInutilizacao As Long
+Dim codPedido As String, nNota As String, CNPJ As String, idInutilizacao As Long
 Dim sSQL As String, IdNFProd As Long
 
 vCodNota = (GridNotas.TextMatrix(GridNotas.Row, 1))
@@ -11684,7 +11689,7 @@ codPedido = (GridNotas.TextMatrix(GridNotas.Row, 1))
 
 dirXML = SQLExecutaRetorno("SELECT DiretorioXML FROM Empresa", "DiretorioXML", App.path)
 dirXML = IIf(Right(dirXML, 1) = "\", dirXML, dirXML & "\")
-cnpj = SQLExecutaRetorno("SELECT CNPJ FROM Empresa", "CNPJ", "")
+CNPJ = SQLExecutaRetorno("SELECT CNPJ FROM Empresa", "CNPJ", "")
 
 sSQL = "SELECT CodigoNota FROM NotaFiscal WHERE CodigoNota  = " & codPedido
 IdNFProd = SQLExecutaRetorno(sSQL, "CodigoNota", 0)
@@ -11700,10 +11705,10 @@ If IdNFProd > 0 Then
              "(" & idInutilizacao & ", " & Format(Date, "yy") & ", " & nNota & ", " & nNota & ", 'ERRO AO TRANSMITIR NOTA, PERDA DE SEQUENCIA')"
       vgDb.Execute sSQL
    End If
-   Dim sistNFe As snfe.Util
-   Set sistNFe = New snfe.Util
+   Dim sistNFe As sNFE.Util
+   Set sistNFe = New sNFE.Util
    iRetorno = ConfiguraDLLNFeNFCe(55, "1", sistNFe)
-   iRetorno = sistNFe.InutilizarNumeracao(Format(Date, "yyyy"), cnpj, "ERRO AO TRANSMITIR NOTA, PERDA DE SEQUENCIA", nNota, nNota, 1, xCaminhoXML)
+   iRetorno = sistNFe.InutilizarNumeracao(Format(Date, "yyyy"), CNPJ, "ERRO AO TRANSMITIR NOTA, PERDA DE SEQUENCIA", nNota, nNota, 1, xCaminhoXML)
    cStat = sistNFe.retInutilizacao.infInut.cStat
    NFeMotivo = sistNFe.retInutilizacao.infInut.xMotivo
    NFeDataHora = sistNFe.retInutilizacao.infInut.dhRecbto
@@ -12001,7 +12006,7 @@ AtualizarTotaisNota
 
 If vTipoEdicaoNFe = "Novo" Then
 
-    resp = MsgBox("Confirma inclusão ?", 36, Titulo)
+    resp = MsgBox("Confirma inclusão ?", 36, TITULO)
     flag = True
     If resp <> 6 Then Exit Sub
     
@@ -12016,11 +12021,11 @@ If vTipoEdicaoNFe = "Novo" Then
 ElseIf vTipoEdicaoNFe = "Edicao" Then
         
     If TbNotas.EditMode = 2 Then
-       resp = MsgBox("Confirma inclusão ?", 36, Titulo)
+       resp = MsgBox("Confirma inclusão ?", 36, TITULO)
        flag = True
        If resp <> 6 Then Exit Sub
     Else
-       resp = MsgBox("Confirma alteração ?", 36, Titulo)
+       resp = MsgBox("Confirma alteração ?", 36, TITULO)
        flag = False
        If resp <> 6 Then Exit Sub
     End If
@@ -12072,14 +12077,14 @@ Dim vNotaCancelada As Boolean
 vNotaCancelada = (GridNotas.TextMatrix(GridNotas.Row, 7) = "Cancelada")
 
    On Error GoTo deuErro
-     Dim sistNFe As snfe.Util
-     Set sistNFe = New snfe.Util
+     Dim sistNFe As sNFE.Util
+     Set sistNFe = New sNFE.Util
      
      dirXML = SQLExecutaRetorno("SELECT DiretorioXML FROM empresa", "DiretorioXML", App.path)
      xCaminhoXML = dirXML & "\nfe\arquivos\procNFe\" & Format(vDataProt, "yyyymm") & "\" & vChave & "-procNFe.xml"
      xCaminhoPDF = dirXML & "\nfe\arquivos\PDF\NFe" & vChave & ".pdf"
      
-     If Not existe(xCaminhoXML) Then
+     If Not Existe(xCaminhoXML) Then
          Dim vMaquinaOrigem As String
          vMaquinaOrigem = SQLExecutaRetorno("SELECT MAQUINA FROM NotaFiscal WHERE CodigoNota = " & Val(GridNotas.TextMatrix(GridNotas.Row, 1)), "MAQUINA", "")
          If Vazio(vMaquinaOrigem) Then
@@ -13186,7 +13191,6 @@ Me.Top = (Tela_Principal.ScaleHeight - Me.Height) / 2
 cboIndicadorPagamento.Clear
 cboIndicadorPagamento.AddItem "0 - Pagamento à vista", 0
 cboIndicadorPagamento.AddItem "1 - Pagamento à prazo", 1
-cboIndicadorPagamento.AddItem "2 - Outros", 2
 
 cboFormatoDANFe.Clear
 cboFormatoDANFe.AddItem "1 - Retrato", 0

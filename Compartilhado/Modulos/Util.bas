@@ -382,7 +382,7 @@ Dim uploader As Object
     If uploader Is Nothing Then Exit Function
     uploader.UseInternalDialog = True
     uploader.ApplicationName = "OnlineInfo"
-    uploader.CredentialsPath = App.path & "\NFE\backupclientes-488021-067a35f7c315.json"
+    uploader.CredentialsPath = CaminhoCredencialGoogle()
     uploader.AuthMode = "ServiceAccount"
     uploader.SharedDriveId = NomeSharedDriveId
     uploader.TokenPath = App.path & "\tokens"
@@ -413,7 +413,7 @@ Dim uploader As Object
     If uploader Is Nothing Then Exit Function
     uploader.UseInternalDialog = False
     uploader.ApplicationName = "OnlineInfo"
-    uploader.CredentialsPath = App.path & "\NFE\backupclientes-488021-067a35f7c315.json"
+    uploader.CredentialsPath = CaminhoCredencialGoogle()
     uploader.AuthMode = "ServiceAccount"
     uploader.SharedDriveId = NomeSharedDriveId
     uploader.TokenPath = App.path & "\tokens"
@@ -3365,4 +3365,13 @@ Public Function TemTabelasOS(Optional ByVal bAvisar As Boolean = False) As Boole
    End If
    TemTabelasOS = (vStatus = 1 And bConfigOS)
    If Not TemTabelasOS And bAvisar Then MsgBox "Este cliente não possui o módulo de Ordem de Serviço.", vbInformation, "Ordem de Serviço"
+End Function
+
+'Credencial do Google Drive (conta de servico): procura em Path\NFE e, se nao achar, em Path. Se nao existir
+'em nenhum dos dois, devolve o de Path\NFE (o padrao) para a mensagem de erro de quem chama.
+Private Function CaminhoCredencialGoogle() As String
+Dim sNFE As String, sRaiz As String
+sNFE = App.path & "\NFE\backupclientes-488021-067a35f7c315.json"
+sRaiz = App.path & "\backupclientes-488021-067a35f7c315.json"
+If Dir$(sNFE) = "" And Dir$(sRaiz) <> "" Then CaminhoCredencialGoogle = sRaiz Else CaminhoCredencialGoogle = sNFE
 End Function

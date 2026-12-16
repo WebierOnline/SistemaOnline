@@ -1509,12 +1509,21 @@ Print #nLog, Format(Now, "dd/mm/yyyy hh:nn:ss") & " - " & sMsg
 Close #nLog
 End Sub
 
+'Credencial do Google Drive (conta de servico): procura em Path\NFE e, se nao achar, em Path. Se nao existir
+'em nenhum dos dois, devolve o de Path\NFE (o padrao) para a mensagem de erro de quem chama.
+Private Function CaminhoCredencialGoogle() As String
+Dim sNFE As String, sRaiz As String
+sNFE = App.path & "\NFE\backupclientes-488021-067a35f7c315.json"
+sRaiz = App.path & "\backupclientes-488021-067a35f7c315.json"
+If Dir$(sNFE) = "" And Dir$(sRaiz) <> "" Then CaminhoCredencialGoogle = sRaiz Else CaminhoCredencialGoogle = sNFE
+End Function
+
 Private Function AliqNuvem_Baixar(ByVal sPastaDestino As String) As String
 Dim uploader As Object
 
 AliqNuvem_Baixar = ""
 On Error GoTo deuErro
-If Dir$(App.path & "\NFE\backupclientes-488021-067a35f7c315.json") = "" Then
+If Dir$(CaminhoCredencialGoogle()) = "" Then
    mensagemErro = "credencial do Google Drive nao encontrada nesta maquina"
    Exit Function
 End If
@@ -1522,7 +1531,7 @@ Set uploader = CreateObject("GoogleDriveUploader.Uploader")
 If uploader Is Nothing Then Exit Function
 uploader.UseInternalDialog = False
 uploader.ApplicationName = "OnlineInfo"
-uploader.CredentialsPath = App.path & "\NFE\backupclientes-488021-067a35f7c315.json"
+uploader.CredentialsPath = CaminhoCredencialGoogle()
 uploader.AuthMode = "ServiceAccount"
 uploader.SharedDriveId = "0AI0VAvFMSupDUk9PVA"   'Shared Drive "IBPT"
 uploader.TokenPath = App.path & "\tokens"

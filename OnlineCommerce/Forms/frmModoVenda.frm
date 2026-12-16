@@ -288,6 +288,9 @@ Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Public Escolha As Integer   ' 1=ATACADO  2=VAREJO  3=MANUAL  0=Cancelado
+'Por enquanto so o cadastro MANUAL esta liberado (ate o pessoal aprender a usar).
+'Para liberar de novo o ATACADO e o VAREJO numa atualizacao futura, troque para True.
+Private Const LIBERAR_ATACADO_VAREJO As Boolean = False
 
 Public Sub SetNome(sNome As String)
     lblNome.Caption = sNome
@@ -295,6 +298,10 @@ End Sub
 
 Private Sub Form_Load()
     Escolha = 0
+    cmdAtacado.Enabled = LIBERAR_ATACADO_VAREJO
+    cmdVarejo.Enabled = LIBERAR_ATACADO_VAREJO
+    Label3.Enabled = LIBERAR_ATACADO_VAREJO    '(Caixa Fechada)
+    Label4.Enabled = LIBERAR_ATACADO_VAREJO    '(Unidade individual)
 End Sub
 
 Private Sub cmdAtacado_Click()

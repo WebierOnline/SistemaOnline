@@ -6,6 +6,12 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 
+-- Cliente que nunca teve a procedure: o ALTER falhava com Msg 208 "Nome de objeto dbo.BackupBD invalido".
+-- Cria uma casca vazia so se faltar; o ALTER logo abaixo coloca o corpo certo. Idempotente.
+IF OBJECT_ID('dbo.BackupBD', 'P') IS NULL
+    EXEC('CREATE PROCEDURE [dbo].[BackupBD] @caminhoBK VARCHAR(MAX) AS RETURN');
+GO
+
 ALTER PROCEDURE [dbo].[BackupBD](@caminhoBK VARCHAR(MAX)) AS
 DECLARE @msg VARCHAR(200)
 DECLARE @nm_pasta VARCHAR(100) 

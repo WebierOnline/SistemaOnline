@@ -51,6 +51,19 @@ JOIN sys.columns c ON sc.object_id = c.object_id AND sc.column_id = c.column_id
 WHERE s.object_id = OBJECT_ID('pedidos') AND c.name IN ('SUBTOTAL','TOTAL','ENTRADA','VALOR_DESC','VALOR_ACRESCIMO','ValorDescReal','ValorAcrescReal');
 EXEC sp_executesql @dropStats_pedidos;
 
+-- Defaults (DF__pedidos__...) impedem o ALTER COLUMN (Msg 5074/4922): guarda a definicao,
+-- remove antes e recria depois com o mesmo nome.
+IF OBJECT_ID('tempdb..#df_pedidos') IS NOT NULL DROP TABLE #df_pedidos;
+SELECT dc.name AS dfname, c.name AS colname, dc.definition AS defdef
+INTO #df_pedidos
+FROM sys.default_constraints dc
+JOIN sys.columns c ON c.object_id = dc.parent_object_id AND c.column_id = dc.parent_column_id
+WHERE dc.parent_object_id = OBJECT_ID('pedidos')
+  AND c.name IN ('SUBTOTAL','TOTAL','ENTRADA','VALOR_DESC','VALOR_ACRESCIMO','ValorDescReal','ValorAcrescReal');
+DECLARE @sqlDropDf NVARCHAR(MAX) = N'';
+SELECT @sqlDropDf = @sqlDropDf + N'ALTER TABLE pedidos DROP CONSTRAINT ' + QUOTENAME(dfname) + N';' FROM #df_pedidos;
+EXEC sp_executesql @sqlDropDf;
+
 ALTER TABLE pedidos ALTER COLUMN SUBTOTAL decimal(16,2);
 ALTER TABLE pedidos ALTER COLUMN TOTAL decimal(16,2);
 ALTER TABLE pedidos ALTER COLUMN ENTRADA decimal(16,2);
@@ -58,6 +71,11 @@ ALTER TABLE pedidos ALTER COLUMN VALOR_DESC decimal(16,2);
 ALTER TABLE pedidos ALTER COLUMN VALOR_ACRESCIMO decimal(16,2);
 ALTER TABLE pedidos ALTER COLUMN ValorDescReal decimal(16,2);
 ALTER TABLE pedidos ALTER COLUMN ValorAcrescReal decimal(16,2);
+
+DECLARE @sqlAddDf NVARCHAR(MAX) = N'';
+SELECT @sqlAddDf = @sqlAddDf + N'ALTER TABLE pedidos ADD CONSTRAINT ' + QUOTENAME(dfname) + N' DEFAULT ' + defdef + N' FOR ' + QUOTENAME(colname) + N';' FROM #df_pedidos;
+EXEC sp_executesql @sqlAddDf;
+DROP TABLE #df_pedidos;
 
 UPDATE produtos SET quant_estoque = 0 WHERE quant_estoque >= 9999999999999.999 OR quant_estoque <= -9999999999999.999;
 UPDATE produtos SET quant_min = 0 WHERE quant_min >= 9999999999999.999 OR quant_min <= -9999999999999.999;

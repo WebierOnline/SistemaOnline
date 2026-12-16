@@ -1610,7 +1610,7 @@ Private Function Atualizar_Dados() As Boolean
    If txtNum.Text = "" Then txtNum.Text = 0
    If Trim(cboNFCeSerie.Text) = "" Then cboNFCeSerie.Text = "1"
    'CRT 3 (Regime Normal) guarda Presumido (3) ou Real (4); antes forçava sempre 3 e o Lucro Real não gravava.
-   If txtCRT.Text = "1" Or txtCRT.Text = "2" Then
+   If txtCRT.Text = "1" Or txtCRT.Text = "2" Or txtCRT.Text = "4" Then
       txtRegime.Text = "1"
    ElseIf Not (txtCRT.Text = "3" And Val(txtRegime.Text) = 4) Then
       txtRegime.Text = 3
@@ -1768,7 +1768,7 @@ Private Sub Mostrar_Dados(rTabela As ADODB.Recordset)
       txtPix.Text = ValidateNull(rTabela("Pix"))
     txtRegime = ValidateNull(rTabela("RegimeTributario"))
     cboDIFAL.Text = IIf(ValidateNull(rTabela("IPICompoeDIFAL")) = 1, "SIM", "NÃO")
-    If txtCRT.Text = 1 Or txtCRT.Text = 2 Then
+    If txtCRT.Text = 1 Or txtCRT.Text = 2 Or txtCRT.Text = 4 Then
         lblAliqSN.Visible = True
         txtpICMSSN.Visible = True
         lblDifal.Enabled = False
@@ -2100,8 +2100,14 @@ Private Sub txtRegime_Validate(Cancel As Boolean)
                 Cancel = True
             End If
             
+        Case 4 ' MEI: o regime e o Simples Nacional (1)
+            If nRegime <> 1 Then
+                MsgBox "Erro: Para CRT 4 (MEI), o Regime deve ser 1 (Simples Nacional).", vbCritical, "Validação Fiscal"
+                Cancel = True
+            End If
+            
         Case Else
-            MsgBox "Por favor, preencha primeiro um CRT válido (1, 2 ou 3).", vbExclamation
+            MsgBox "Por favor, preencha primeiro um CRT válido (1, 2, 3 ou 4).", vbExclamation
             txtCRT.SetFocus
             Cancel = True
     End Select
@@ -2507,8 +2513,14 @@ Private Function ValidarRegimeCRT() As Boolean
                 ValidarRegimeCRT = False
             End If
             
+        Case 4 ' MEI: o regime e o Simples Nacional (1)
+            If nRegime <> 1 Then
+                MsgBox "Inconsistência: Para CRT 4 (MEI), o Regime deve ser 1 (Simples Nacional).", vbCritical, "Erro Fiscal"
+                ValidarRegimeCRT = False
+            End If
+            
         Case Else
-            MsgBox "CRT Inválido! Use 1, 2 ou 3.", vbExclamation, "Aviso"
+            MsgBox "CRT Inválido! Use 1, 2, 3 ou 4.", vbExclamation, "Aviso"
             ValidarRegimeCRT = False
     End Select
 End Function
@@ -2781,7 +2793,7 @@ End Sub
 
 Private Sub txtCRT_LostFocus()
 lblCRTNome.Caption = CRT(txtCRT.Text)
-If txtCRT.Text = 1 Or txtCRT.Text = 2 Then
+If txtCRT.Text = 1 Or txtCRT.Text = 2 Or txtCRT.Text = 4 Then
     lblAliqSN.Visible = True
     txtpICMSSN.Visible = True
     cboDIFAL.Text = "NÃO"

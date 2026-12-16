@@ -143,7 +143,7 @@ Begin VB.Form OS_Recapadora
             Alignment       =   1
             Object.Width           =   1764
             MinWidth        =   1764
-            TextSave        =   "15:22"
+            TextSave        =   "14:20"
          EndProperty
       EndProperty
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
@@ -166,7 +166,6 @@ Begin VB.Form OS_Recapadora
       _ExtentY        =   15637
       _Version        =   393216
       Tabs            =   5
-      Tab             =   1
       TabsPerRow      =   5
       TabHeight       =   452
       TabMaxWidth     =   2646
@@ -181,35 +180,59 @@ Begin VB.Form OS_Recapadora
       EndProperty
       TabCaption(0)   =   "SITUAÇÃO"
       TabPicture(0)   =   "OS_Recapadora.frx":2441
-      Tab(0).ControlEnabled=   0   'False
+      Tab(0).ControlEnabled=   -1  'True
       Tab(0).Control(0)=   "lblPecasServicos"
+      Tab(0).Control(0).Enabled=   0   'False
       Tab(0).Control(1)=   "lblQuantOS"
+      Tab(0).Control(1).Enabled=   0   'False
       Tab(0).Control(2)=   "lblSomaDesconto"
+      Tab(0).Control(2).Enabled=   0   'False
       Tab(0).Control(3)=   "llblTotalSemDesconto"
+      Tab(0).Control(3).Enabled=   0   'False
       Tab(0).Control(4)=   "Label15"
+      Tab(0).Control(4).Enabled=   0   'False
       Tab(0).Control(5)=   "cmdEmitirNFe"
+      Tab(0).Control(5).Enabled=   0   'False
       Tab(0).Control(6)=   "cmdEmitirNFCe"
+      Tab(0).Control(6).Enabled=   0   'False
       Tab(0).Control(7)=   "cmdEmitirNFSe"
+      Tab(0).Control(7).Enabled=   0   'False
       Tab(0).Control(8)=   "cmdReabrir"
+      Tab(0).Control(8).Enabled=   0   'False
       Tab(0).Control(9)=   "cmdExcluir"
+      Tab(0).Control(9).Enabled=   0   'False
       Tab(0).Control(10)=   "cmdImpGarantia1"
+      Tab(0).Control(10).Enabled=   0   'False
       Tab(0).Control(11)=   "cmdImpPedido1"
+      Tab(0).Control(11).Enabled=   0   'False
       Tab(0).Control(12)=   "cmdImpOrcamento1"
+      Tab(0).Control(12).Enabled=   0   'False
       Tab(0).Control(13)=   "cmdImpEntrada1"
+      Tab(0).Control(13).Enabled=   0   'False
       Tab(0).Control(14)=   "cmdFinanceiroOS"
+      Tab(0).Control(14).Enabled=   0   'False
       Tab(0).Control(15)=   "cmdNovoOS"
+      Tab(0).Control(15).Enabled=   0   'False
       Tab(0).Control(16)=   "cmdEditarOS"
+      Tab(0).Control(16).Enabled=   0   'False
       Tab(0).Control(17)=   "GridPecasServicos"
+      Tab(0).Control(17).Enabled=   0   'False
       Tab(0).Control(18)=   "Grid_OS"
+      Tab(0).Control(18).Enabled=   0   'False
       Tab(0).Control(19)=   "Text2"
+      Tab(0).Control(19).Enabled=   0   'False
       Tab(0).Control(20)=   "optFinanceiroAberto"
+      Tab(0).Control(20).Enabled=   0   'False
       Tab(0).Control(21)=   "optFinanceiroFechado"
+      Tab(0).Control(21).Enabled=   0   'False
       Tab(0).Control(22)=   "Frame6"
+      Tab(0).Control(22).Enabled=   0   'False
       Tab(0).Control(23)=   "Text1"
+      Tab(0).Control(23).Enabled=   0   'False
       Tab(0).ControlCount=   24
       TabCaption(1)   =   "CADASTRO"
       TabPicture(1)   =   "OS_Recapadora.frx":245D
-      Tab(1).ControlEnabled=   -1  'True
+      Tab(1).ControlEnabled=   0   'False
       Tab(1).Control(0)=   "lblDataAberturaCaixa"
       Tab(1).Control(0).Enabled=   0   'False
       Tab(1).Control(1)=   "cmdImpPedido2"
@@ -240,9 +263,9 @@ Begin VB.Form OS_Recapadora
       TabCaption(2)   =   "FINANCEIRO"
       TabPicture(2)   =   "OS_Recapadora.frx":2479
       Tab(2).ControlEnabled=   0   'False
-      Tab(2).Control(0)=   "cmdFinalizarAP"
+      Tab(2).Control(0)=   "frmVendaFechamento"
       Tab(2).Control(1)=   "cmdFinalizarAV"
-      Tab(2).Control(2)=   "frmVendaFechamento"
+      Tab(2).Control(2)=   "cmdFinalizarAP"
       Tab(2).ControlCount=   3
       TabCaption(3)   =   " "
       TabPicture(3)   =   "OS_Recapadora.frx":2495
@@ -266,7 +289,7 @@ Begin VB.Form OS_Recapadora
             Strikethrough   =   0   'False
          EndProperty
          Height          =   2955
-         Left            =   2940
+         Left            =   -72060
          TabIndex        =   226
          Top             =   3180
          Visible         =   0   'False
@@ -372,7 +395,7 @@ Begin VB.Form OS_Recapadora
          EndProperty
          ForeColor       =   &H80000005&
          Height          =   420
-         Left            =   -74940
+         Left            =   60
          TabIndex        =   111
          Text            =   "ORDEM DE SERVIÇO"
          Top             =   600
@@ -384,7 +407,7 @@ Begin VB.Form OS_Recapadora
          ClipControls    =   0   'False
          ForeColor       =   &H80000008&
          Height          =   375
-         Left            =   -74880
+         Left            =   120
          TabIndex        =   215
          Top             =   270
          Width           =   4335
@@ -1508,7 +1531,7 @@ Begin VB.Form OS_Recapadora
       Begin VB.OptionButton optFinanceiroFechado 
          Caption         =   "Fechado"
          Height          =   195
-         Left            =   -63480
+         Left            =   11520
          TabIndex        =   139
          Top             =   390
          Width           =   975
@@ -1516,7 +1539,7 @@ Begin VB.Form OS_Recapadora
       Begin VB.OptionButton optFinanceiroAberto 
          Caption         =   "Aberto"
          Height          =   195
-         Left            =   -64320
+         Left            =   10680
          TabIndex        =   138
          Top             =   390
          Value           =   -1  'True
@@ -1537,7 +1560,7 @@ Begin VB.Form OS_Recapadora
          EndProperty
          ForeColor       =   &H00000080&
          Height          =   360
-         Left            =   11160
+         Left            =   -63840
          TabIndex        =   128
          TabStop         =   0   'False
          Top             =   7800
@@ -1548,7 +1571,7 @@ Begin VB.Form OS_Recapadora
          Enabled         =   0   'False
          ForeColor       =   &H80000008&
          Height          =   7515
-         Left            =   120
+         Left            =   -74880
          ScaleHeight     =   7485
          ScaleWidth      =   10305
          TabIndex        =   114
@@ -3267,7 +3290,7 @@ Begin VB.Form OS_Recapadora
          Appearance      =   0  'Flat
          ForeColor       =   &H80000008&
          Height          =   795
-         Left            =   120
+         Left            =   -74880
          ScaleHeight     =   765
          ScaleWidth      =   10305
          TabIndex        =   30
@@ -3527,7 +3550,7 @@ Begin VB.Form OS_Recapadora
          EndProperty
          ForeColor       =   &H80000005&
          Height          =   420
-         Left            =   -74880
+         Left            =   120
          TabIndex        =   110
          Text            =   "PEÇAS / SERVIÇOS"
          Top             =   5700
@@ -3535,7 +3558,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin MSFlexGridLib.MSFlexGrid Grid_OS 
          Height          =   3915
-         Left            =   -74940
+         Left            =   60
          TabIndex        =   0
          Top             =   1020
          Width           =   12495
@@ -3556,7 +3579,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdCancelarEntrada 
          Height          =   615
-         Left            =   10515
+         Left            =   -64485
          TabIndex        =   66
          Top             =   1740
          Width           =   1995
@@ -3595,7 +3618,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdAlterar 
          Height          =   615
-         Left            =   10515
+         Left            =   -64485
          TabIndex        =   67
          Top             =   2400
          Width           =   1995
@@ -3634,7 +3657,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdApagar 
          Height          =   615
-         Left            =   10515
+         Left            =   -64485
          TabIndex        =   68
          Top             =   3060
          Width           =   1995
@@ -3673,7 +3696,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdGerarEntrada 
          Height          =   615
-         Left            =   10500
+         Left            =   -64500
          TabIndex        =   65
          Top             =   1080
          Width           =   1995
@@ -3712,7 +3735,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdNovo 
          Height          =   615
-         Left            =   10500
+         Left            =   -64500
          TabIndex        =   10
          Top             =   360
          Width           =   1995
@@ -3751,7 +3774,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin MSFlexGridLib.MSFlexGrid GridPecasServicos 
          Height          =   2415
-         Left            =   -74880
+         Left            =   120
          TabIndex        =   123
          TabStop         =   0   'False
          Top             =   6120
@@ -3765,7 +3788,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdEditarOS 
          Height          =   375
-         Left            =   -73980
+         Left            =   1020
          TabIndex        =   2
          Top             =   5100
          Width           =   795
@@ -3803,7 +3826,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdNovoOS 
          Height          =   375
-         Left            =   -74880
+         Left            =   120
          TabIndex        =   1
          Top             =   5100
          Width           =   855
@@ -3841,7 +3864,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdFinanceiroOS 
          Height          =   375
-         Left            =   -73140
+         Left            =   1860
          TabIndex        =   3
          Top             =   5100
          Width           =   975
@@ -3879,7 +3902,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdImpEntrada2 
          Height          =   615
-         Left            =   10500
+         Left            =   -64500
          TabIndex        =   69
          Top             =   4260
          Width           =   1995
@@ -3918,7 +3941,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdImpOrcamento2 
          Height          =   615
-         Left            =   10500
+         Left            =   -64500
          TabIndex        =   70
          Top             =   4920
          Width           =   1995
@@ -3957,7 +3980,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdImpEntrada1 
          Height          =   375
-         Left            =   -72120
+         Left            =   2880
          TabIndex        =   4
          Top             =   5100
          Width           =   1455
@@ -3995,7 +4018,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdImpOrcamento1 
          Height          =   375
-         Left            =   -70620
+         Left            =   4380
          TabIndex        =   5
          Top             =   5100
          Width           =   1095
@@ -4033,7 +4056,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdImpPedido1 
          Height          =   375
-         Left            =   -69480
+         Left            =   5520
          TabIndex        =   7
          Top             =   5100
          Width           =   1275
@@ -4071,7 +4094,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdImpPedido2 
          Height          =   615
-         Left            =   10500
+         Left            =   -64500
          TabIndex        =   71
          Top             =   5580
          Width           =   1995
@@ -4110,7 +4133,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdImpGarantia1 
          Height          =   375
-         Left            =   -68160
+         Left            =   6840
          TabIndex        =   9
          Top             =   5100
          Width           =   855
@@ -4226,7 +4249,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdExcluir 
          Height          =   375
-         Left            =   -67260
+         Left            =   7740
          TabIndex        =   214
          Top             =   5100
          Width           =   855
@@ -4264,7 +4287,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdReabrir 
          Height          =   375
-         Left            =   -66360
+         Left            =   8640
          TabIndex        =   241
          Top             =   5100
          Width           =   855
@@ -4302,7 +4325,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdEmitirNFSe 
          Height          =   375
-         Left            =   -65460
+         Left            =   9540
          TabIndex        =   247
          Top             =   5100
          Width           =   855
@@ -4340,7 +4363,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdEmitirNFCe 
          Height          =   375
-         Left            =   -64560
+         Left            =   10440
          TabIndex        =   6
          Top             =   5100
          Width           =   855
@@ -4378,7 +4401,7 @@ Begin VB.Form OS_Recapadora
       End
       Begin ChamaleonBtn.chameleonButton cmdEmitirNFe 
          Height          =   375
-         Left            =   -63660
+         Left            =   11340
          TabIndex        =   8
          Top             =   5100
          Width           =   855
@@ -4430,7 +4453,7 @@ Begin VB.Form OS_Recapadora
          EndProperty
          ForeColor       =   &H000000FF&
          Height          =   195
-         Left            =   11040
+         Left            =   -63960
          TabIndex        =   141
          Top             =   6600
          Width           =   1035
@@ -4439,7 +4462,7 @@ Begin VB.Form OS_Recapadora
          AutoSize        =   -1  'True
          Caption         =   "Financeiro:"
          Height          =   195
-         Left            =   -65220
+         Left            =   9780
          TabIndex        =   140
          Top             =   390
          Width           =   780
@@ -4459,7 +4482,7 @@ Begin VB.Form OS_Recapadora
             Strikethrough   =   0   'False
          EndProperty
          Height          =   195
-         Left            =   -64800
+         Left            =   10200
          TabIndex        =   134
          Top             =   8595
          Width           =   225
@@ -4479,7 +4502,7 @@ Begin VB.Form OS_Recapadora
             Strikethrough   =   0   'False
          EndProperty
          Height          =   195
-         Left            =   -63840
+         Left            =   11160
          TabIndex        =   133
          Top             =   8595
          Width           =   225
@@ -4515,7 +4538,7 @@ Begin VB.Form OS_Recapadora
             Strikethrough   =   0   'False
          EndProperty
          Height          =   195
-         Left            =   -62700
+         Left            =   12300
          TabIndex        =   125
          Top             =   4920
          Width           =   225
@@ -4535,7 +4558,7 @@ Begin VB.Form OS_Recapadora
             Strikethrough   =   0   'False
          EndProperty
          Height          =   195
-         Left            =   -62700
+         Left            =   12300
          TabIndex        =   124
          Top             =   8580
          Width           =   225
@@ -4653,6 +4676,7 @@ Public vTecnicoConv As Long
 Public vProblemaConv As String
 Private vVisitaAtiva As Long    'visita cuja OS esta sendo digitada; o vinculo so e gravado em cmdGerarEntrada
 Private WithEvents tmrAvisoVisita As VB.Timer   'criado por codigo (IniciarAvisoVisitas): avisa o tecnico pelo WhatsApp 15 min antes da visita
+Attribute tmrAvisoVisita.VB_VarHelpID = -1
 Private mAvisoProxTentativa As Date            'depois de uma falha de envio so tenta de novo apos alguns minutos
 Dim rFunc As ADODB.Recordset
 Dim rTecnico As ADODB.Recordset
@@ -5111,7 +5135,7 @@ Private Function FormaRapidaCombo() As ComboBox
 Select Case FormaRapidaSlotAtivo()
     Case 1: Set FormaRapidaCombo = cboFormaPgtoEntrada
     Case 3: Set FormaRapidaCombo = cboformaPgtoTerceira
-    Case Else: Set FormaRapidaCombo = cboformaPgto
+    Case Else: Set FormaRapidaCombo = cboFormaPgto
 End Select
 End Function
 
@@ -5197,7 +5221,7 @@ If bDuas <> vFormaRapida2Ant Then
 End If
 If vSlotForma < 1 Then vSlotForma = 2
 If vSlotForma = 3 And Not FormaRapidaTresFormas() Then vSlotForma = 2
-If vOutros2 Then sSel2 = "OUT" Else sSel2 = FormaRapidaCodigo(cboformaPgto.Text)
+If vOutros2 Then sSel2 = "OUT" Else sSel2 = FormaRapidaCodigo(cboFormaPgto.Text)
 sSel1 = ""
 If bDuas Then
     If vOutros1 Then sSel1 = "OUT" Else sSel1 = FormaRapidaCodigo(cboFormaPgtoEntrada.Text)
@@ -5229,7 +5253,7 @@ End Sub
 Private Sub AtualizarRotulosForma()
 On Error Resume Next
 FormaRapidaRotulo lblPrimeiroPGTO, txtEntrada, cboFormaPgtoEntrada, vOutros1
-FormaRapidaRotulo lblSegundoPGTO, txtValorRest, cboformaPgto, vOutros2
+FormaRapidaRotulo lblSegundoPGTO, txtValorRest, cboFormaPgto, vOutros2
 FormaRapidaRotulo lblTerceiroPGTO, txtValorTerceira, cboformaPgtoTerceira, vOutros3
 'sublinha o rotulo da forma que esta sendo definida agora (slot ativo)
 lblPrimeiroPGTO.Font.Underline = (FormaRapidaSlotAtivo() = 1)
@@ -7217,7 +7241,7 @@ Private Sub cboQuantForma_LostFocus()
 If cboQuantForma.Text = "1 - FORMA" Then
     txtEntrada.Enabled = False
     cboFormaPgtoEntrada.Enabled = False
-    cboformaPgto.Enabled = True
+    cboFormaPgto.Enabled = True
     lblFormaParcelas.Enabled = True
     lblValorParc.Enabled = True
     txtValorRest.Enabled = True
@@ -7225,14 +7249,14 @@ If cboQuantForma.Text = "1 - FORMA" Then
 ElseIf cboQuantForma.Text = "2 - FORMAS" Then
     txtEntrada.Enabled = True
     cboFormaPgtoEntrada.Enabled = True
-    cboformaPgto.Enabled = True
+    cboFormaPgto.Enabled = True
     lblFormaParcelas.Enabled = True
     lblValorParc.Enabled = True
     txtValorRest.Enabled = True
 ElseIf cboQuantForma.Text = "3 - FORMAS" Then
     txtEntrada.Enabled = True
     cboFormaPgtoEntrada.Enabled = True
-    cboformaPgto.Enabled = True
+    cboFormaPgto.Enabled = True
     lblFormaParcelas.Enabled = True
     lblValorParc.Enabled = True
     txtValorRest.Enabled = True
@@ -7240,7 +7264,7 @@ ElseIf cboQuantForma.Text = "3 - FORMAS" Then
 ElseIf cboQuantForma.Text = "1 - SEM ENTRADA" Then
     txtEntrada.Enabled = False
     cboFormaPgtoEntrada.Enabled = False
-    cboformaPgto.Enabled = True
+    cboFormaPgto.Enabled = True
     lblFormaParcelas.Enabled = True
     lblValorParc.Enabled = True
     txtValorRest.Enabled = True
@@ -7248,7 +7272,7 @@ ElseIf cboQuantForma.Text = "1 - SEM ENTRADA" Then
 ElseIf cboQuantForma.Text = "2 - COM ENTRADA" Then
     txtEntrada.Enabled = True
     cboFormaPgtoEntrada.Enabled = True
-    cboformaPgto.Enabled = True
+    cboFormaPgto.Enabled = True
     lblFormaParcelas.Enabled = True
     lblValorParc.Enabled = True
     txtValorRest.Enabled = True
@@ -7631,7 +7655,7 @@ If cboTipoPgto.Text = "À VISTA" Then
     Label17.Enabled = False
     cboFormaPgtoEntrada.Enabled = False
     'BuscarClienteConsumidor
-    cboformaPgto.Text = "1 - DINHEIRO"
+    cboFormaPgto.Text = "1 - DINHEIRO"
     cboFormaPgtoEntrada.Text = "1 - DINHEIRO"
 ElseIf cboTipoPgto.Text = "À PRAZO" Then
     txtEntrada.Enabled = True
@@ -7648,7 +7672,7 @@ ElseIf cboTipoPgto.Text = "À PRAZO" Then
     lblInicio.Enabled = True
     Label17.Enabled = True
     cboFormaPgtoEntrada.Enabled = True
-    cboformaPgto.Text = "1 - PROMISSÓRIA"
+    cboFormaPgto.Text = "1 - PROMISSÓRIA"
     cboFormaPgtoEntrada.Text = "1 - DINHEIRO"
     
 ElseIf cboTipoPgto.Text = "ORÇAMENTO" Then
@@ -7667,7 +7691,7 @@ ElseIf cboTipoPgto.Text = "ORÇAMENTO" Then
     Label17.Enabled = False
     'BuscarClienteConsumidor
     cboFormaPgtoEntrada.Enabled = True
-    cboformaPgto.Text = "1 - DINHEIRO"
+    cboFormaPgto.Text = "1 - DINHEIRO"
     cboFormaPgtoEntrada.Text = "1 - DINHEIRO"
 End If
 vOutros1 = False: vOutros2 = False: vOutros3 = False
@@ -9561,7 +9585,7 @@ If cboQuantForma.Text = "3 - FORMAS" Then
     If txtValorTerceira.Text = "" Or txtValorTerceira.Text = "0,00" Then
         ShowMsg "Você esqueceu de colocar um dos valores!", vbInformation: txtValorTerceira.SetFocus: Exit Sub
     End If
-    If cboformaPgtoTerceira.Text = "" Or cboformaPgto.Text = "" Or cboFormaPgtoEntrada.Text = "" Then
+    If cboformaPgtoTerceira.Text = "" Or cboFormaPgto.Text = "" Or cboFormaPgtoEntrada.Text = "" Then
         ShowMsg "Escolha a forma de pagamento das três formas!", vbInformation: Exit Sub
     End If
     If CCur(txtValorRest.Text) <= 0 Then
@@ -9685,9 +9709,9 @@ End If
 'TIPO DE CARTAO PARCELAS===========================================
 Dim varTipoCartao As String
 varTipoCartao = "NULL"
-If cboformaPgto.Text = "3 - CARTÃO - DÉBITO" Then
+If cboFormaPgto.Text = "3 - CARTÃO - DÉBITO" Then
    varTipoCartao = "'D'"
-ElseIf cboformaPgto.Text = "4 - CARTÃO - CRÉDITO" Then
+ElseIf cboFormaPgto.Text = "4 - CARTÃO - CRÉDITO" Then
    varTipoCartao = "'C'"
 Else
     varTipoCartao = "NULL"
@@ -9695,25 +9719,25 @@ End If
 
 'FORMA DE PAGAMENTO RESTANTE============================================
 Dim var_PAGAMENTO As String
-If cboformaPgto.Text = "1 - DINHEIRO" Then
+If cboFormaPgto.Text = "1 - DINHEIRO" Then
    var_PAGAMENTO = "DINHEIRO"
-ElseIf cboformaPgto.Text = "2 - PROMISSÓRIA" Then
+ElseIf cboFormaPgto.Text = "2 - PROMISSÓRIA" Then
    var_PAGAMENTO = "PROMISSORIA"
-ElseIf cboformaPgto.Text = "3 - CARTÃO - DÉBITO" Then
+ElseIf cboFormaPgto.Text = "3 - CARTÃO - DÉBITO" Then
    var_PAGAMENTO = "CARTAO"
-ElseIf cboformaPgto.Text = "4 - CARTÃO - CRÉDITO" Then
+ElseIf cboFormaPgto.Text = "4 - CARTÃO - CRÉDITO" Then
    var_PAGAMENTO = "CARTAO"
-ElseIf cboformaPgto.Text = "5 - CHEQUE" Then
+ElseIf cboFormaPgto.Text = "5 - CHEQUE" Then
    var_PAGAMENTO = "CHEQUE"
-ElseIf cboformaPgto.Text = "6 - BOLETO" Then
+ElseIf cboFormaPgto.Text = "6 - BOLETO" Then
    var_PAGAMENTO = "BOLETO"
-ElseIf cboformaPgto.Text = "7 - TRANSFERÊNCIA" Then
+ElseIf cboFormaPgto.Text = "7 - TRANSFERÊNCIA" Then
    var_PAGAMENTO = "TRANSFERENCIA"
-ElseIf cboformaPgto.Text = "8 - DEPOSITO" Then
+ElseIf cboFormaPgto.Text = "8 - DEPOSITO" Then
    var_PAGAMENTO = "DEPOSITO"
-ElseIf cboformaPgto.Text = "9 - FINANCEIRA" Then
+ElseIf cboFormaPgto.Text = "9 - FINANCEIRA" Then
    var_PAGAMENTO = "FINANCEIRA"
-ElseIf cboformaPgto.Text = "10 - PIX" Then
+ElseIf cboFormaPgto.Text = "10 - PIX" Then
    var_PAGAMENTO = "PIX"
 End If
 
@@ -10010,7 +10034,7 @@ If cboTipoPgto.Text = "À PRAZO" Then
                 End If
                 
                 'dar baixa nas parcelas de de cartão
-                If cboformaPgto.Text = "3 - CARTÃO - DÉBITO" Or cboformaPgto.Text = "4 - CARTÃO - CRÉDITO" Then
+                If cboFormaPgto.Text = "3 - CARTÃO - DÉBITO" Or cboFormaPgto.Text = "4 - CARTÃO - CRÉDITO" Then
                    dbData.Execute "update parcelas set pagamento = '" & Format$(Date, "yyyy-dd-MM") & "', Status = 1, valor_final = VALOR, hora = '" & Format(Now, ocHORA) & "', forma_pgto = 'CARTAO', caixa = '" & IIf(StatusBar1.Panels(2).Text = "", "CAIXA01", StatusBar1.Panels(2).Text) & "', CODCAIXA = " & varCodCaixa & " WHERE (cod_pedido = " & txtCodPedido.Text & ")"
                 End If
            'End If
@@ -10467,7 +10491,7 @@ txtAcresc.Text = FormatNumber(0, 2)
 '        'Calcular_Prazo
 'Else
     
-    cboformaPgto.Text = "2 - PROMISSÓRIA"
+    cboFormaPgto.Text = "2 - PROMISSÓRIA"
     cboQuantForma.Text = "1 - SEM ENTRADA"
     optDescPorc.Value = False
     optDescPorc.Value = True
@@ -10629,7 +10653,7 @@ txtAcresc.Text = FormatNumber(0, 2)
 '        'Calcular_Prazo
 'Else
     
-    cboformaPgto.Text = "1 - DINHEIRO"
+    cboFormaPgto.Text = "1 - DINHEIRO"
     cboQuantForma.Text = "1 - FORMA"
     optDescPorc.Value = False
     optDescPorc.Value = True
@@ -10999,14 +11023,17 @@ semSoma:
 Err.Clear
 End Function
 
-'Subtotal do documento = soma dos subtotais dos itens da OS selecionada (antes dos descontos), igual ao Subtotal da tela.
+'Subtotal do documento = soma dos subtotais dos itens da OS que esta sendo impressa (antes dos descontos), igual ao Subtotal da tela.
+'A OS e o pedido vem de vCodOS/codPedido (os mesmos que a rotina de impressao usou para montar o relatorio). Antes
+'olhava a linha selecionada do Grid_OS: ao imprimir a OS recem-finalizada (ou pelo cmdImpOrcamento2/cmdImpPedido2,
+'que usam a OS da tela) a linha do grid era de outra OS e o Subtotal saia somado com os itens dela.
 'vFallback = OS.SUBTOTAL, usado se nao for possivel somar os itens (OS antigas gravaram o subtotal ja com desconto).
 Private Function SubtotalItensDocumento(ByVal vFallback As Variant) As Currency
 Dim cSoma As Currency
 
 If IsNull(vFallback) Then vFallback = 0
 SubtotalItensDocumento = CCur(vFallback)
-cSoma = SomaSubtotalItens(Val(Grid_OS.TextMatrix(Grid_OS.Row, 0)), Val(codPedido))
+cSoma = SomaSubtotalItens(Val(vCodOS), Val(codPedido))
 If cSoma > 0 Then SubtotalItensDocumento = cSoma
 End Function
 
@@ -16258,7 +16285,7 @@ End Sub
 
 Private Sub cboformaPgto_Click()
 Calcular_Desconto
-If FormaRapidaCodigo(cboformaPgto.Text) <> "OUT" Then vOutros2 = False
+If FormaRapidaCodigo(cboFormaPgto.Text) <> "OUT" Then vOutros2 = False
 AtualizarFormaRapida
 End Sub
 
@@ -16266,12 +16293,12 @@ End Sub
 Private Sub cboFormaPgto_GotFocus()
 Dim varTexto As String
 vSlotForma = 2
-varTexto = cboformaPgto.Text
-    cboformaPgto.Clear
+varTexto = cboFormaPgto.Text
+    cboFormaPgto.Clear
     Preencher_FormaPgto
-cboformaPgto.Text = varTexto
-SelectControl cboformaPgto
-moCombo.AttachTo cboformaPgto
+cboFormaPgto.Text = varTexto
+SelectControl cboFormaPgto
+moCombo.AttachTo cboFormaPgto
 AtualizarFormaRapida
 End Sub
 Private Sub cboQuantParc_Change()
@@ -16280,18 +16307,18 @@ Calcular_Prazo
 End Sub
 Private Sub Preencher_FormaPgto()
 If cboTipoPgto.Text = "À VISTA" Then
-    cboformaPgto.AddItem "1 - DINHEIRO"
-    cboformaPgto.AddItem "3 - CARTÃO - DÉBITO"
-    cboformaPgto.AddItem "4 - CARTÃO - CRÉDITO"
-    cboformaPgto.AddItem "5 - CHEQUE"
-    cboformaPgto.AddItem "7 - TRANSFERÊNCIA"
-    cboformaPgto.AddItem "8 - DEPOSITO"
-    cboformaPgto.AddItem "9 - FINANCEIRA"
-    cboformaPgto.AddItem "10 - PIX"
+    cboFormaPgto.AddItem "1 - DINHEIRO"
+    cboFormaPgto.AddItem "3 - CARTÃO - DÉBITO"
+    cboFormaPgto.AddItem "4 - CARTÃO - CRÉDITO"
+    cboFormaPgto.AddItem "5 - CHEQUE"
+    cboFormaPgto.AddItem "7 - TRANSFERÊNCIA"
+    cboFormaPgto.AddItem "8 - DEPOSITO"
+    cboFormaPgto.AddItem "9 - FINANCEIRA"
+    cboFormaPgto.AddItem "10 - PIX"
 Else
-    cboformaPgto.AddItem "2 - PROMISSÓRIA"
-    cboformaPgto.AddItem "5 - CHEQUE"
-    cboformaPgto.AddItem "6 - BOLETO"
+    cboFormaPgto.AddItem "2 - PROMISSÓRIA"
+    cboFormaPgto.AddItem "5 - CHEQUE"
+    cboFormaPgto.AddItem "6 - BOLETO"
 End If
 End Sub
 
