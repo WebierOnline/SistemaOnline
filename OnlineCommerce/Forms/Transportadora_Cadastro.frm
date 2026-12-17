@@ -1192,7 +1192,8 @@ Private Sub mskCep_LostFocus()
 End Sub
 
 Private Sub mskCNPJ_KeyPress(KeyAscii As Integer)
-   mskCNPJ.Mask = "##.###.###/####-##"
+If KeyAscii >= 97 And KeyAscii <= 122 Then KeyAscii = KeyAscii - 32   'CNPJ alfanumérico: letras sempre maiúsculas
+   mskCNPJ.Mask = "AA.AAA.AAA/AAAA-##"
 End Sub
 
 Private Sub mskFax_KeyPress(KeyAscii As Integer)

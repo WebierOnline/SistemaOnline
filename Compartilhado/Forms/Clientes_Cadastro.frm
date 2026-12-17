@@ -3041,10 +3041,11 @@ Set r = Nothing
 End Sub
 
 Private Sub mskConsCPF_KeyPress(KeyAscii As Integer)
+If KeyAscii >= 97 And KeyAscii <= 122 Then KeyAscii = KeyAscii - 32   'CNPJ alfanumérico: letras sempre maiúsculas
 If chkCPF.Value = True Then
     mskConsCPF.Mask = "###.###.###-##"
 ElseIf chkCNPJ.Value = True Then
-    mskConsCPF.Mask = "##.###.###/####-##"
+    mskConsCPF.Mask = "AA.AAA.AAA/AAAA-##"
 End If
 End Sub
 
@@ -3054,17 +3055,18 @@ SelectControl mskCPF
 End Sub
 
 Private Sub mskCPF_KeyPress(KeyAscii As Integer)
+If KeyAscii >= 97 And KeyAscii <= 122 Then KeyAscii = KeyAscii - 32   'CNPJ alfanumérico: letras sempre maiúsculas
 If cboTipo.Text = "1 - CONTRIBUINTE ICMS" Then
     If cboTipoPessoa.Text = "FÍSICA" Then
         mskCPF.Mask = "###.###.###-##"
     ElseIf cboTipoPessoa.Text = "JURÍDICA" Then
-        mskCPF.Mask = "##.###.###/####-##"
+        mskCPF.Mask = "AA.AAA.AAA/AAAA-##"
     End If
 ElseIf cboTipo.Text = "2 - CONTRIBUINTE ISENTO" Then
     If cboTipoPessoa.Text = "FÍSICA" Then
         mskCPF.Mask = "###.###.###-##"
     ElseIf cboTipoPessoa.Text = "JURÍDICA" Then
-        mskCPF.Mask = "##.###.###/####-##"
+        mskCPF.Mask = "AA.AAA.AAA/AAAA-##"
     End If
 ElseIf cboTipo.Text = "9 - NÃO CONTRIBUINTE" Then
     mskCPF.Mask = "###.###.###-##"

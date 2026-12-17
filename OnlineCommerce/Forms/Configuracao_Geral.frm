@@ -6470,7 +6470,8 @@ End Sub
 
 
 Private Sub mskCPF_KeyPress(KeyAscii As Integer)
-mskCPF.Mask = "##.###.###/####-##"
+If KeyAscii >= 97 And KeyAscii <= 122 Then KeyAscii = KeyAscii - 32   'CNPJ alfanumérico: letras sempre maiúsculas
+mskCPF.Mask = "AA.AAA.AAA/AAAA-##"
 End Sub
 
 

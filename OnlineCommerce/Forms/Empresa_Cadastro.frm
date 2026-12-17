@@ -2645,8 +2645,9 @@ Private Sub mskCep_LostFocus()
 End Sub
 
 Private Sub mskCNPJ_KeyPress(KeyAscii As Integer)
+If KeyAscii >= 97 And KeyAscii <= 122 Then KeyAscii = KeyAscii - 32   'CNPJ alfanumérico: letras sempre maiúsculas
 If optJuridico.Value = True Then
-   mskCNPJ.Mask = "##.###.###/####-##"
+   mskCNPJ.Mask = "AA.AAA.AAA/AAAA-##"
 Else
     mskCNPJ.Mask = "###.###.###-##"
 End If

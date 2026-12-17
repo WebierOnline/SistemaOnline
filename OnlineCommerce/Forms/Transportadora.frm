@@ -1312,10 +1312,11 @@ SelectControl mskCNPJ
 End Sub
 
 Private Sub mskCNPJ_KeyPress(KeyAscii As Integer)
+If KeyAscii >= 97 And KeyAscii <= 122 Then KeyAscii = KeyAscii - 32   'CNPJ alfanumérico: letras sempre maiúsculas
 If cboTipoPessoa.Text = "FÍSICA" Then
     mskCNPJ.Mask = "###.###.###-##"
 ElseIf cboTipoPessoa.Text = "JURÍDICA" Then
-    mskCNPJ.Mask = "##.###.###/####-##"
+    mskCNPJ.Mask = "AA.AAA.AAA/AAAA-##"
 End If
 End Sub
 

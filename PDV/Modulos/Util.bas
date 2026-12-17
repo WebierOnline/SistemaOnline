@@ -299,58 +299,35 @@ Public Sub ApplyDropShadow(ByVal hwnd As Long)
 End Sub
 
 Public Function Validar_CNPJ(ByVal CNPJ As String) As Boolean
-Dim bolRetorno As Boolean
-bolRetorno = False
-    If Len(CNPJ) > 0 Then
-        'Retiramos possíveis máscaras
-        CNPJ = RetirarMascaras(CNPJ)
-        '
-        If Len(CNPJ) = 14 Then
-            If IsNumeric(CNPJ) Then
-                Dim strNumeros As String, strMultiplicador As String
-                Dim intPosiçao As Integer, intDV1 As Integer, intDV2 As Integer, intResto As Integer
-                '
-                strNumeros = Left(CNPJ, 12)
-                strMultiplicador = "543298765432"
-                intDV1 = 0
-                intDV2 = 0
-                intPosiçao = 12
-                '
-                While intPosiçao > 0
-                    intDV1 = intDV1 + (Val(Mid(strNumeros, intPosiçao, 1)) * Val(Mid(strMultiplicador, intPosiçao, 1)))
-                    intPosiçao = intPosiçao - 1
-                Wend
-                '
-                intResto = intDV1 Mod 11
-                    If intResto < 2 Then
-                    intDV1 = 0
-                Else
-                    intDV1 = 11 - intResto
-                End If
-                '
-                strNumeros = strNumeros & Right(CStr(intDV1), 1)
-                strMultiplicador = "6" & strMultiplicador
-                intPosiçao = 13
-                '
-                While intPosiçao > 0
-                    intDV2 = intDV2 + (Val(Mid(strNumeros, intPosiçao, 1)) * Val(Mid(strMultiplicador, intPosiçao, 1)))
-                    intPosiçao = intPosiçao - 1
-                Wend
-                '
-                intResto = intDV2 Mod 11
-                    If intResto < 2 Then
-                    intDV2 = 0
-                Else
-                    intDV2 = 11 - intResto
-                End If
-                '
-                bolRetorno = ((intDV1 = Val(Mid(CNPJ, 13, 1))) And (intDV2 = Val(Right(CNPJ, 1))))
-            End If
-        End If
-    End If
-'---Retornar
-    Validar_CNPJ = bolRetorno
-
+'CNPJ numérico ou alfanumérico (IN RFB 2.229/2024: CNPJs novos a partir de 07/2026).
+'12 primeiras posições 0-9 ou A-Z e 2 dígitos verificadores numéricos.
+'Cada caractere vale Asc - 48 (0-9 = 0 a 9, A = 17 ... Z = 42); pesos e módulo 11 iguais aos do CNPJ numérico.
+Dim i As Integer, iAsc As Integer, lSoma As Long, iDV1 As Integer, iDV2 As Integer
+Const PESOS_CNPJ As String = "6543298765432"
+Validar_CNPJ = False
+CNPJ = UCase$(RetirarMascaras(CNPJ))
+If Len(CNPJ) <> 14 Then Exit Function
+For i = 1 To 14
+   iAsc = Asc(Mid$(CNPJ, i, 1))
+   If i <= 12 Then
+      If Not ((iAsc >= 48 And iAsc <= 57) Or (iAsc >= 65 And iAsc <= 90)) Then Exit Function
+   ElseIf iAsc < 48 Or iAsc > 57 Then
+      Exit Function
+   End If
+Next
+lSoma = 0
+For i = 1 To 12
+   lSoma = lSoma + (Asc(Mid$(CNPJ, i, 1)) - 48) * Val(Mid$(PESOS_CNPJ, i + 1, 1))
+Next
+iDV1 = lSoma Mod 11
+If iDV1 < 2 Then iDV1 = 0 Else iDV1 = 11 - iDV1
+lSoma = iDV1 * 2
+For i = 1 To 12
+   lSoma = lSoma + (Asc(Mid$(CNPJ, i, 1)) - 48) * Val(Mid$(PESOS_CNPJ, i, 1))
+Next
+iDV2 = lSoma Mod 11
+If iDV2 < 2 Then iDV2 = 0 Else iDV2 = 11 - iDV2
+Validar_CNPJ = (iDV1 = Val(Mid$(CNPJ, 13, 1))) And (iDV2 = Val(Mid$(CNPJ, 14, 1)))
 End Function
 
 Public Function RetirarMascaras(ByVal Texto As String) As String
