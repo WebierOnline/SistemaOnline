@@ -1649,7 +1649,7 @@ Begin VB.Form Clientes_Cadastro
          _ExtentX        =   3836
          _ExtentY        =   1085
          BTYPE           =   3
-         TX              =   "Consultar Cadastro"
+         TX              =   "Preencher pelo CNPJ"
          ENAB            =   -1  'True
          BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "MS Sans Serif"
@@ -2631,7 +2631,59 @@ cboStatus.Text = "ATIVO"
 End Sub
 
 Private Sub cmdConsultarCNPJ_Click()
-ShellExecute hwnd, "open", "http://servicos.receita.fazenda.gov.br/Servicos/cnpjreva/Cnpjreva_Solicitacao.asp", vbNullString, vbNullString, conSwNormal
+Dim sJson As String, bSite As Boolean, sCortes As String, sAviso As String
+Dim sNum As String, sIBGE As String, lCid As Long, lUF As Long, sCid As String, sCEP As String, sFone As String
+
+sJson = RfPerguntarEBuscar(mskCPF.Text, Frame1.Enabled, bSite)
+If bSite Then ShellExecute hwnd, "open", "http://servicos.receita.fazenda.gov.br/Servicos/cnpjreva/Cnpjreva_Solicitacao.asp", vbNullString, vbNullString, conSwNormal
+If sJson = "" Then Exit Sub
+
+txtNome.Text = RfCorta(RfCampo(sJson, "razao_social"), 60, "Razão social", sCortes)
+If cboTipoPessoa.Text <> "JURÍDICA" Then
+   cboTipoPessoa.Text = "JURÍDICA"
+   cboTipoPessoa_LostFocus
+End If
+txtEndereco.Text = RfCorta(RfLogradouro(sJson), 50, "Endereço", sCortes)
+sNum = UCase$(RfCampo(sJson, "numero"))
+If IsNumeric(sNum) And InStr(sNum, ",") = 0 And InStr(sNum, ".") = 0 And Val(sNum) > 0 Then
+   chkSN.Value = vbUnchecked
+   AtualizarEstadoNumero
+   txtNum.Text = CStr(Val(sNum))
+Else
+   chkSN.Value = vbChecked
+   AtualizarEstadoNumero
+   If sNum <> "" And sNum <> "SN" And sNum <> "S/N" And sNum <> "0" Then sAviso = sAviso & vbCrLf & "  - Número na Receita: " & sNum & " (marcado ""Sem"" número)"
+End If
+txtComplemento.Text = RfCorta(RfCampo(sJson, "complemento"), 10, "Complemento", sCortes)
+cboCadBairro.Text = RfCorta(RfCampo(sJson, "bairro"), 20, "Bairro", sCortes)
+
+sIBGE = RfCampo(sJson, "codigo_municipio_ibge")
+If RfCidade(sIBGE, lCid, lUF, sCid) Then
+   cboEstado.Text = UCase$(RfCampo(sJson, "uf"))
+   txtCodUF.Text = CStr(lUF)
+   cboCidade.Text = sCid
+   txtCodCid.Text = CStr(lCid)          'preenche o IBGE (e o CEP da cidade)
+   txtCodigoIBGE.Text = sIBGE
+Else
+   sAviso = sAviso & vbCrLf & "  - Cidade " & RfCampo(sJson, "municipio") & "/" & RfCampo(sJson, "uf") & " (IBGE " & sIBGE & ") não está na lista de cidades: escolha a UF e a cidade"
+End If
+sCEP = RemoverFormato(RfCampo(sJson, "cep"))
+If Len(sCEP) = 8 Then
+   mskCEP.Mask = ""
+   mskCEP.Text = Left$(sCEP, 2) & "." & Mid$(sCEP, 3, 3) & "-" & Right$(sCEP, 3)
+End If
+
+sFone = RfTelefone(RfCampo(sJson, "ddd_telefone_1"))
+If sFone <> "" And RemoverFormato(mskTelefone1.Text) = "" And Len(RemoverFormato(sFone)) = 10 Then
+   mskTelefone1.Mask = ""
+   mskTelefone1.Text = sFone
+End If
+If Trim$(txtEmail.Text) = "" And RfCampo(sJson, "email") <> "" Then txtEmail.Text = LCase$(Left$(RfCampo(sJson, "email"), 30))
+
+MsgBox "Dados preenchidos com o cadastro da Receita." & vbCrLf & _
+       "Confira a INSCRIÇÃO ESTADUAL e o TIPO DE CONTRIBUINTE e grave em SALVAR (novo) ou ALTERAR (já cadastrado)." & _
+       IIf(sAviso <> "", vbCrLf & vbCrLf & "Atenção:" & sAviso, "") & _
+       IIf(sCortes <> "", vbCrLf & vbCrLf & "Cortados para caber no campo:" & sCortes, ""), vbInformation, "Consultar Cadastro"
 End Sub
 
 Private Sub cmdConsultarIE_Click()
@@ -3867,3 +3919,147 @@ Private Sub cmdImportar_Click()
 'Atualizar a lista pela planilha ou importar clientes de outro sistema (só usuário 1)
 ImportarClientes
 End Sub
+
+'==========================================================================================
+' Preencher pelo CNPJ: busca o cadastro público da Receita na BrasilAPI (brasilapi.com.br)
+' e só preenche a tela (grava quando o usuário clicar em SALVAR). Sem referência nova:
+' MSXML2.ServerXMLHTTP por CreateObject; o JSON é lido aqui mesmo.
+'==========================================================================================
+Private Function RfBuscarCnpj(ByVal sCnpj As String, ByRef sErro As String) As String
+   Dim x As Object, inicio As Single, decorrido As Single
+   On Error Resume Next
+   Set x = CreateObject("MSXML2.ServerXMLHTTP.6.0")
+   If x Is Nothing Then Set x = CreateObject("MSXML2.ServerXMLHTTP")
+   On Error GoTo Falha
+   If x Is Nothing Then sErro = "Componente de internet do Windows (MSXML2) indisponível.": Exit Function
+   x.setTimeouts 5000, 10000, 20000, 20000
+   x.Open "GET", "https://brasilapi.com.br/api/cnpj/v1/" & sCnpj, True
+   x.setRequestHeader "User-Agent", "OnlineCommerce"
+   x.send ""
+   inicio = Timer
+   Do Until x.readyState = 4
+      DoEvents
+      decorrido = Timer - inicio
+      If decorrido < 0 Then decorrido = decorrido + 86400
+      If decorrido > 25 Then x.abort: sErro = "A BrasilAPI não respondeu em 25 segundos. Tente mais tarde.": Exit Function
+   Loop
+   Select Case x.Status
+      Case 200: RfBuscarCnpj = x.responseText
+      Case 400, 404: sErro = "CNPJ inválido ou não encontrado na Receita."
+      Case 429: sErro = "Muitas consultas seguidas. Aguarde um minuto e tente de novo."
+      Case Else: sErro = "BrasilAPI indisponível (HTTP " & x.Status & "). Tente mais tarde."
+   End Select
+   Exit Function
+Falha:
+   sErro = "Não foi possível falar com a BrasilAPI: " & Err.Description
+End Function
+
+'Valor de "nome": texto, número, true/false (null = vazio) do JSON da BrasilAPI
+Private Function RfCampo(ByRef sJson As String, ByVal sNome As String) As String
+   Dim p As Long, i As Long, c As String, s As String
+   p = InStr(1, sJson, """" & sNome & """:", vbBinaryCompare)
+   If p = 0 Then Exit Function
+   i = p + Len(sNome) + 3
+   Do While Mid$(sJson, i, 1) = " ": i = i + 1: Loop
+   If Mid$(sJson, i, 1) = """" Then
+      i = i + 1
+      Do While i <= Len(sJson)
+         c = Mid$(sJson, i, 1)
+         If c = "\" Then
+            i = i + 1
+            c = Mid$(sJson, i, 1)
+            Select Case c
+               Case "n", "r", "t": s = s & " "
+               Case "u": s = s & ChrW$(CLng("&H" & Mid$(sJson, i + 1, 4))): i = i + 4
+               Case Else: s = s & c
+            End Select
+         ElseIf c = """" Then
+            Exit Do
+         Else
+            s = s & c
+         End If
+         i = i + 1
+      Loop
+   Else
+      Do While i <= Len(sJson)
+         c = Mid$(sJson, i, 1)
+         If c = "," Or c = "}" Or c = "]" Then Exit Do
+         s = s & c
+         i = i + 1
+      Loop
+      s = Trim$(s)
+      If s = "null" Then s = ""
+   End If
+   Do While InStr(s, "  ") > 0: s = Replace(s, "  ", " "): Loop
+   RfCampo = Trim$(s)
+End Function
+
+'Corta no tamanho do campo e anota o que foi cortado
+Private Function RfCorta(ByVal s As String, ByVal iMax As Integer, ByVal sCampo As String, ByRef sCortes As String) As String
+   s = UCase$(Trim$(s))
+   If Len(s) > iMax Then
+      sCortes = sCortes & vbCrLf & "  - " & sCampo & " (cabem " & iMax & " letras): " & s
+      s = Trim$(Left$(s, iMax))
+   End If
+   RfCorta = s
+End Function
+
+'"RUA" + "DAS FLORES" = "RUA DAS FLORES" (sem repetir o tipo)
+Private Function RfLogradouro(ByRef sJson As String) As String
+   Dim sTipo As String, sLgr As String
+   sTipo = RfCampo(sJson, "descricao_tipo_de_logradouro")
+   sLgr = RfCampo(sJson, "logradouro")
+   If sTipo = "" Or UCase$(Left$(sLgr, Len(sTipo) + 1)) = UCase$(sTipo) & " " Then RfLogradouro = sLgr Else RfLogradouro = sTipo & " " & sLgr
+End Function
+
+'"(89) 3544-1234" / "(89) 99999-1234" a partir de "8935441234"
+Private Function RfTelefone(ByVal s As String) As String
+   s = RemoverFormato(s)
+   If Len(s) = 10 Then RfTelefone = "(" & Left$(s, 2) & ") " & Mid$(s, 3, 4) & "-" & Right$(s, 4)
+   If Len(s) = 11 Then RfTelefone = "(" & Left$(s, 2) & ") " & Mid$(s, 3, 5) & "-" & Right$(s, 4)
+End Function
+
+'Pergunta e busca. Devolve o JSON (vazio = não preencher). bAbrirSite: o usuário preferiu o site da Receita.
+Private Function RfPerguntarEBuscar(ByVal sDoc As String, ByVal bEditando As Boolean, ByRef bAbrirSite As Boolean) As String
+   Dim sJson As String, sErro As String, sSit As String, resp As VbMsgBoxResult
+   sDoc = RemoverFormato(sDoc)
+   If Len(sDoc) <> 14 Then
+      If MsgBox("Para auto-preencher, digite o CNPJ (14 números) no campo CNPJ." & vbCrLf & vbCrLf & _
+                "Deseja abrir o site de consulta da Receita?", vbQuestion + vbYesNo, "Consultar Cadastro") = vbYes Then bAbrirSite = True
+      Exit Function
+   End If
+   If Not bEditando Then
+      MsgBox "Clique em NOVO (ou abra o cadastro pela consulta) antes de auto-preencher os dados.", vbInformation, "Consultar Cadastro"
+      Exit Function
+   End If
+   resp = MsgBox("Deseja auto-preencher os dados da empresa com o cadastro da Receita (BrasilAPI)?" & vbCrLf & vbCrLf & _
+                 "Sim = preencher a tela (confira e grave em SALVAR ou ALTERAR)" & vbCrLf & "Não = abrir o site de consulta da Receita", _
+                 vbQuestion + vbYesNoCancel, "Consultar Cadastro")
+   If resp = vbNo Then bAbrirSite = True: Exit Function
+   If resp <> vbYes Then Exit Function
+
+   Screen.MousePointer = vbHourglass
+   sJson = RfBuscarCnpj(sDoc, sErro)
+   Screen.MousePointer = vbDefault
+   If sJson = "" Then MsgBox sErro, vbExclamation, "Consultar Cadastro": Exit Function
+   If RfCampo(sJson, "razao_social") = "" Then MsgBox "A BrasilAPI não trouxe os dados deste CNPJ.", vbExclamation, "Consultar Cadastro": Exit Function
+   sSit = UCase$(RfCampo(sJson, "descricao_situacao_cadastral"))
+   If sSit <> "ATIVA" Then
+      If MsgBox("Atenção: a situação deste CNPJ na Receita é " & IIf(sSit = "", "desconhecida", sSit) & "." & vbCrLf & _
+                "Deseja preencher assim mesmo?", vbExclamation + vbYesNo + vbDefaultButton2, "Consultar Cadastro") = vbNo Then Exit Function
+   End If
+   RfPerguntarEBuscar = sJson
+End Function
+
+'Cidade do cadastro (tabela Cidade) pelo código IBGE: devolve ID, IdEstado e o nome
+Private Function RfCidade(ByVal sIBGE As String, ByRef lId As Long, ByRef lIdEstado As Long, ByRef sNome As String) As Boolean
+   Dim r As ADODB.Recordset
+   If Len(sIBGE) <> 7 Or Not IsNumeric(sIBGE) Then Exit Function
+   Set r = dbData.OpenRecordset("SELECT TOP 1 ID, IdEstado, NOME FROM Cidade WHERE CodigoMunicipio = " & sIBGE)
+   If Not r.EOF Then
+      lId = r("ID"): lIdEstado = r("IdEstado"): sNome = ValidateNull(r("NOME"))
+      RfCidade = True
+   End If
+   If r.State <> 0 Then r.Close
+   Set r = Nothing
+End Function
