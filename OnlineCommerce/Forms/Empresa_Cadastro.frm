@@ -936,16 +936,16 @@ Begin VB.Form Empresa_Cadastro
          Top             =   30
          Width           =   795
       End
-      Begin ChamaleonBtn.chameleonButton cmdCopiar 
+      Begin ChamaleonBtn.chameleonButton cmdPreencherCNPJ 
          Height          =   285
-         Left            =   3180
+         Left            =   3000
          TabIndex        =   89
          Top             =   840
-         Width           =   255
-         _ExtentX        =   450
+         Width           =   1335
+         _ExtentX        =   2355
          _ExtentY        =   503
          BTYPE           =   3
-         TX              =   "C"
+         TX              =   "Preencher CNPJ"
          ENAB            =   -1  'True
          BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "MS Sans Serif"
@@ -1138,8 +1138,8 @@ Begin VB.Form Empresa_Cadastro
          Left            =   1320
          TabIndex        =   2
          Top             =   840
-         Width           =   1875
-         _ExtentX        =   3307
+         Width           =   1635
+         _ExtentX        =   2884
          _ExtentY        =   503
          _Version        =   393216
          Appearance      =   0
@@ -1168,44 +1168,6 @@ Begin VB.Form Empresa_Cadastro
          _Version        =   393216
          Appearance      =   0
          PromptChar      =   "_"
-      End
-      Begin ChamaleonBtn.chameleonButton cmdSped 
-         Height          =   285
-         Left            =   3420
-         TabIndex        =   92
-         Top             =   840
-         Width           =   255
-         _ExtentX        =   450
-         _ExtentY        =   503
-         BTYPE           =   3
-         TX              =   "S"
-         ENAB            =   -1  'True
-         BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         COLTYPE         =   1
-         FOCUSR          =   -1  'True
-         BCOL            =   12632256
-         BCOLO           =   12632256
-         FCOL            =   0
-         FCOLO           =   0
-         MCOL            =   12632256
-         MPTR            =   1
-         MICON           =   "Empresa_Cadastro.frx":31A0
-         UMCOL           =   -1  'True
-         SOFT            =   0   'False
-         PICPOS          =   0
-         NGREY           =   0   'False
-         FX              =   0
-         HAND            =   0   'False
-         CHECK           =   0   'False
-         VALUE           =   0   'False
       End
       Begin VB.Label Label22 
          AutoSize        =   -1  'True
@@ -2041,6 +2003,11 @@ If mskCNPJ.Text = "" Or InStr(mskCNPJ.Text, "_") > 0 Then
    ShowMsg "Informe um CNPJ/CPF válido e completo!", vbExclamation
    Exit Sub
 End If
+If optJuridico.Value And Not Validar_CNPJ(mskCNPJ.Text) Then
+   ShowMsg "CNPJ inválido: confira a digitação.", vbExclamation
+   mskCNPJ.SetFocus
+   Exit Sub
+End If
 
 If Not ValidarRegimeCRT() Then
     txtRegime.SetFocus
@@ -2156,13 +2123,70 @@ Private Sub cmdConsultarIE_Click()
 ShellExecute hwnd, "open", "https://dfe-portal.svrs.rs.gov.br/Nfe/Ccc", vbNullString, vbNullString, conSwNormal
 End Sub
 
-Private Sub cmdCopiar_Click()
-txtFantasia.Text = UCase(txtFantasia.Text)
-txtRazao.Text = UCase(txtRazao.Text)
-txtFantasia.Text = TirarEspaco(txtFantasia.Text)
-txtRazao.Text = TirarEspaco(txtRazao.Text)
-Clipboard.Clear
-Clipboard.SetText txtRazao.Text & mskCNPJ.Text
+Private Sub cmdPreencherCNPJ_Click()
+Dim sJson As String, bSite As Boolean, sCortes As String, sAviso As String
+Dim sNum As String, sIBGE As String, lCid As Long, lUF As Long, sCid As String, sCEP As String, sFone As String
+
+If Not optJuridico.Value Then
+   MsgBox "Marque ""Jurídica"" e digite o CNPJ para auto-preencher os dados da empresa.", vbInformation, "Consultar Cadastro"
+   Exit Sub
+End If
+If Len(RemoverFormato(mskCNPJ.Text)) = 14 And Not Validar_CNPJ(mskCNPJ.Text) Then
+   MsgBox "CNPJ inválido: confira a digitação.", vbExclamation, "Consultar Cadastro"
+   mskCNPJ.SetFocus
+   Exit Sub
+End If
+
+sJson = RfPerguntarEBuscar(mskCNPJ.Text, True, bSite)
+If bSite Then ShellExecute hwnd, "open", "http://servicos.receita.fazenda.gov.br/Servicos/cnpjreva/Cnpjreva_Solicitacao.asp", vbNullString, vbNullString, conSwNormal
+If sJson = "" Then Exit Sub
+
+txtRazao.Text = RfCorta(RfCampo(sJson, "razao_social"), 50, "Razão social", sCortes)
+If Trim$(txtFantasia.Text) = "" Then
+   If RfCampo(sJson, "nome_fantasia") <> "" Then
+      txtFantasia.Text = RfCorta(RfCampo(sJson, "nome_fantasia"), 50, "Fantasia", sCortes)
+   Else
+      txtFantasia.Text = Left$(txtRazao.Text, 50)
+   End If
+End If
+txtEndereco.Text = RfCorta(RfLogradouro(sJson), 50, "Endereço", sCortes)
+sNum = UCase$(RfCampo(sJson, "numero"))
+If IsNumeric(sNum) And InStr(sNum, ",") = 0 And InStr(sNum, ".") = 0 And Val(sNum) > 0 Then
+   txtNum.Text = CStr(Val(sNum))
+Else
+   txtNum.Text = ""
+   If sNum <> "" And sNum <> "SN" And sNum <> "S/N" And sNum <> "0" Then sAviso = sAviso & vbCrLf & "  - Número na Receita: " & sNum & " (o campo Número só aceita números: ficou em branco)"
+End If
+If RfCampo(sJson, "complemento") <> "" Then sAviso = sAviso & vbCrLf & "  - Complemento na Receita: " & UCase$(RfCampo(sJson, "complemento")) & " (a tela não tem campo de complemento)"
+txtBairro.Text = RfCorta(RfCampo(sJson, "bairro"), 40, "Bairro", sCortes)
+
+sIBGE = RfCampo(sJson, "codigo_municipio_ibge")
+If RfCidade(sIBGE, lCid, lUF, sCid) Then
+   cboEstado.Text = UCase$(RfCampo(sJson, "uf"))
+   txtCodUF.Text = CStr(lUF)
+   cboCidade.Text = Left$(sCid, 50)
+   txtCodCid.Text = CStr(lCid)          'preenche o código IBGE
+   txtCodigoIBGE.Text = sIBGE
+Else
+   sAviso = sAviso & vbCrLf & "  - Cidade " & RfCampo(sJson, "municipio") & "/" & RfCampo(sJson, "uf") & " (IBGE " & sIBGE & ") não está na lista de cidades: escolha a UF e a cidade"
+End If
+sCEP = RemoverFormato(RfCampo(sJson, "cep"))
+If Len(sCEP) = 8 Then
+   mskCep.Mask = ""
+   mskCep.Text = Left$(sCEP, 2) & "." & Mid$(sCEP, 3, 3) & "-" & Right$(sCEP, 3)
+End If
+
+sFone = RfTelefone(RfCampo(sJson, "ddd_telefone_1"))
+If sFone <> "" And RemoverFormato(mskTelefone.Text) = "" And Len(RemoverFormato(sFone)) = 10 Then
+   mskTelefone.Mask = ""
+   mskTelefone.Text = sFone
+End If
+If Trim$(txtEmail.Text) = "" And RfCampo(sJson, "email") <> "" Then txtEmail.Text = LCase$(Left$(RfCampo(sJson, "email"), 50))
+
+MsgBox "Dados preenchidos com o cadastro da Receita." & vbCrLf & _
+       "Confira a INSCRIÇÃO ESTADUAL, a INSCRIÇÃO MUNICIPAL e o CRT/REGIME e grave em SALVAR (novo) ou ALTERAR (já cadastrado)." & _
+       IIf(sAviso <> "", vbCrLf & vbCrLf & "Atenção:" & sAviso, "") & _
+       IIf(sCortes <> "", vbCrLf & vbCrLf & "Cortados para caber no campo:" & sCortes, ""), vbInformation, "Consultar Cadastro"
 End Sub
 
 Private Sub cmdDesbroquear_Click()
@@ -2466,6 +2490,11 @@ If mskCNPJ.Text = "" Or InStr(mskCNPJ.Text, "_") > 0 Then
    ShowMsg "Informe um CNPJ/CPF válido e completo!", vbExclamation
    Exit Sub
 End If
+If optJuridico.Value And Not Validar_CNPJ(mskCNPJ.Text) Then
+   ShowMsg "CNPJ inválido: confira a digitação.", vbExclamation
+   mskCNPJ.SetFocus
+   Exit Sub
+End If
 If txtAliqUF.Text = "" Then txtAliqUF.Text = "12"
 
 If Not ValidarRegimeCRT() Then
@@ -2524,21 +2553,6 @@ Private Function ValidarRegimeCRT() As Boolean
             ValidarRegimeCRT = False
     End Select
 End Function
-Private Sub cmdSped_Click()
-txtFantasia.Text = UCase(txtFantasia.Text)
-txtRazao.Text = UCase(txtRazao.Text)
-txtFantasia.Text = TirarEspaco(txtFantasia.Text)
-txtRazao.Text = TirarEspaco(txtRazao.Text)
-Dim vCPF As String
-vCPF = "000,000,000-00"
-
-Clipboard.Clear
-'Clipboard.SetText txtRazao.Text & mskCNPJ.Text
-
-Clipboard.SetText "<ConfiguracaoEmpresa><CNPJ>" & mskCNPJ.Text & "</CNPJ><RazaoSocial>" & txtRazao.Text & "</RazaoSocial><CPF>" & vCPF & "</CPF><Endereco>" & txtEndereco & ", " & txtNum & ", " & txtBairro & "</Endereco><UF>PI</UF><CodigoSiafi>0</CodigoSiafi><CodigoIBGE>" & txtCodigoIBGE & "</CodigoIBGE></ConfiguracaoEmpresa>"
-'"Cliente = " & cboNome.Text & ""
-End Sub
-
 Private Sub Form_Load()
 Dim sSQL As String
 Dim r As ADODB.Recordset
@@ -2657,6 +2671,9 @@ Private Sub mskCNPJ_LostFocus()
 If mskCNPJ.Text = "__.___.___/____-__" Then
    mskCNPJ.Mask = ""
    mskCNPJ.Text = ""
+End If
+If optJuridico.Value And Len(RemoverFormato(mskCNPJ.Text)) = 14 Then
+   If Not Validar_CNPJ(mskCNPJ.Text) Then MsgBox "CNPJ inválido: confira a digitação.", vbExclamation, "ATENÇÃO": mskCNPJ.SetFocus
 End If
 End Sub
 
@@ -2905,3 +2922,147 @@ End If
 End Sub
 
 
+
+'==========================================================================================
+' Preencher pelo CNPJ: busca o cadastro público da Receita na BrasilAPI (brasilapi.com.br)
+' e só preenche a tela (grava quando o usuário clicar em SALVAR). Sem referência nova:
+' MSXML2.ServerXMLHTTP por CreateObject; o JSON é lido aqui mesmo.
+'==========================================================================================
+Private Function RfBuscarCnpj(ByVal sCnpj As String, ByRef sErro As String) As String
+   Dim x As Object, inicio As Single, decorrido As Single
+   On Error Resume Next
+   Set x = CreateObject("MSXML2.ServerXMLHTTP.6.0")
+   If x Is Nothing Then Set x = CreateObject("MSXML2.ServerXMLHTTP")
+   On Error GoTo Falha
+   If x Is Nothing Then sErro = "Componente de internet do Windows (MSXML2) indisponível.": Exit Function
+   x.setTimeouts 5000, 10000, 20000, 20000
+   x.Open "GET", "https://brasilapi.com.br/api/cnpj/v1/" & sCnpj, True
+   x.setRequestHeader "User-Agent", "OnlineCommerce"
+   x.send ""
+   inicio = Timer
+   Do Until x.readyState = 4
+      DoEvents
+      decorrido = Timer - inicio
+      If decorrido < 0 Then decorrido = decorrido + 86400
+      If decorrido > 25 Then x.abort: sErro = "A BrasilAPI não respondeu em 25 segundos. Tente mais tarde.": Exit Function
+   Loop
+   Select Case x.Status
+      Case 200: RfBuscarCnpj = x.responseText
+      Case 400, 404: sErro = "CNPJ inválido ou não encontrado na Receita."
+      Case 429: sErro = "Muitas consultas seguidas. Aguarde um minuto e tente de novo."
+      Case Else: sErro = "BrasilAPI indisponível (HTTP " & x.Status & "). Tente mais tarde."
+   End Select
+   Exit Function
+Falha:
+   sErro = "Não foi possível falar com a BrasilAPI: " & Err.Description
+End Function
+
+'Valor de "nome": texto, número, true/false (null = vazio) do JSON da BrasilAPI
+Private Function RfCampo(ByRef sJson As String, ByVal sNome As String) As String
+   Dim p As Long, i As Long, c As String, s As String
+   p = InStr(1, sJson, """" & sNome & """:", vbBinaryCompare)
+   If p = 0 Then Exit Function
+   i = p + Len(sNome) + 3
+   Do While Mid$(sJson, i, 1) = " ": i = i + 1: Loop
+   If Mid$(sJson, i, 1) = """" Then
+      i = i + 1
+      Do While i <= Len(sJson)
+         c = Mid$(sJson, i, 1)
+         If c = "\" Then
+            i = i + 1
+            c = Mid$(sJson, i, 1)
+            Select Case c
+               Case "n", "r", "t": s = s & " "
+               Case "u": s = s & ChrW$(CLng("&H" & Mid$(sJson, i + 1, 4))): i = i + 4
+               Case Else: s = s & c
+            End Select
+         ElseIf c = """" Then
+            Exit Do
+         Else
+            s = s & c
+         End If
+         i = i + 1
+      Loop
+   Else
+      Do While i <= Len(sJson)
+         c = Mid$(sJson, i, 1)
+         If c = "," Or c = "}" Or c = "]" Then Exit Do
+         s = s & c
+         i = i + 1
+      Loop
+      s = Trim$(s)
+      If s = "null" Then s = ""
+   End If
+   Do While InStr(s, "  ") > 0: s = Replace(s, "  ", " "): Loop
+   RfCampo = Trim$(s)
+End Function
+
+'Corta no tamanho do campo e anota o que foi cortado
+Private Function RfCorta(ByVal s As String, ByVal iMax As Integer, ByVal sCampo As String, ByRef sCortes As String) As String
+   s = UCase$(Trim$(s))
+   If Len(s) > iMax Then
+      sCortes = sCortes & vbCrLf & "  - " & sCampo & " (cabem " & iMax & " letras): " & s
+      s = Trim$(Left$(s, iMax))
+   End If
+   RfCorta = s
+End Function
+
+'"RUA" + "DAS FLORES" = "RUA DAS FLORES" (sem repetir o tipo)
+Private Function RfLogradouro(ByRef sJson As String) As String
+   Dim sTipo As String, sLgr As String
+   sTipo = RfCampo(sJson, "descricao_tipo_de_logradouro")
+   sLgr = RfCampo(sJson, "logradouro")
+   If sTipo = "" Or UCase$(Left$(sLgr, Len(sTipo) + 1)) = UCase$(sTipo) & " " Then RfLogradouro = sLgr Else RfLogradouro = sTipo & " " & sLgr
+End Function
+
+'"(89) 3544-1234" / "(89) 99999-1234" a partir de "8935441234"
+Private Function RfTelefone(ByVal s As String) As String
+   s = RemoverFormato(s)
+   If Len(s) = 10 Then RfTelefone = "(" & Left$(s, 2) & ") " & Mid$(s, 3, 4) & "-" & Right$(s, 4)
+   If Len(s) = 11 Then RfTelefone = "(" & Left$(s, 2) & ") " & Mid$(s, 3, 5) & "-" & Right$(s, 4)
+End Function
+
+'Pergunta e busca. Devolve o JSON (vazio = não preencher). bAbrirSite: o usuário preferiu o site da Receita.
+Private Function RfPerguntarEBuscar(ByVal sDoc As String, ByVal bEditando As Boolean, ByRef bAbrirSite As Boolean) As String
+   Dim sJson As String, sErro As String, sSit As String, resp As VbMsgBoxResult
+   sDoc = RemoverFormato(sDoc)
+   If Len(sDoc) <> 14 Then
+      If MsgBox("Para auto-preencher, digite o CNPJ (14 números) no campo CNPJ." & vbCrLf & vbCrLf & _
+                "Deseja abrir o site de consulta da Receita?", vbQuestion + vbYesNo, "Consultar Cadastro") = vbYes Then bAbrirSite = True
+      Exit Function
+   End If
+   If Not bEditando Then
+      MsgBox "Clique em NOVO (ou abra o cadastro pela consulta) antes de auto-preencher os dados.", vbInformation, "Consultar Cadastro"
+      Exit Function
+   End If
+   resp = MsgBox("Deseja auto-preencher os dados da empresa com o cadastro da Receita (BrasilAPI)?" & vbCrLf & vbCrLf & _
+                 "Sim = preencher a tela (confira e grave em SALVAR ou ALTERAR)" & vbCrLf & "Não = abrir o site de consulta da Receita", _
+                 vbQuestion + vbYesNoCancel, "Consultar Cadastro")
+   If resp = vbNo Then bAbrirSite = True: Exit Function
+   If resp <> vbYes Then Exit Function
+
+   Screen.MousePointer = vbHourglass
+   sJson = RfBuscarCnpj(sDoc, sErro)
+   Screen.MousePointer = vbDefault
+   If sJson = "" Then MsgBox sErro, vbExclamation, "Consultar Cadastro": Exit Function
+   If RfCampo(sJson, "razao_social") = "" Then MsgBox "A BrasilAPI não trouxe os dados deste CNPJ.", vbExclamation, "Consultar Cadastro": Exit Function
+   sSit = UCase$(RfCampo(sJson, "descricao_situacao_cadastral"))
+   If sSit <> "ATIVA" Then
+      If MsgBox("Atenção: a situação deste CNPJ na Receita é " & IIf(sSit = "", "desconhecida", sSit) & "." & vbCrLf & _
+                "Deseja preencher assim mesmo?", vbExclamation + vbYesNo + vbDefaultButton2, "Consultar Cadastro") = vbNo Then Exit Function
+   End If
+   RfPerguntarEBuscar = sJson
+End Function
+
+'Cidade do cadastro (tabela Cidade) pelo código IBGE: devolve ID, IdEstado e o nome
+Private Function RfCidade(ByVal sIBGE As String, ByRef lId As Long, ByRef lIdEstado As Long, ByRef sNome As String) As Boolean
+   Dim r As ADODB.Recordset
+   If Len(sIBGE) <> 7 Or Not IsNumeric(sIBGE) Then Exit Function
+   Set r = dbData.OpenRecordset("SELECT TOP 1 ID, IdEstado, NOME FROM Cidade WHERE CodigoMunicipio = " & sIBGE)
+   If Not r.EOF Then
+      lId = r("ID"): lIdEstado = r("IdEstado"): sNome = ValidateNull(r("NOME"))
+      RfCidade = True
+   End If
+   If r.State <> 0 Then r.Close
+   Set r = Nothing
+End Function
