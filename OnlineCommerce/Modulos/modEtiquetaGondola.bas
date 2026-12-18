@@ -78,6 +78,25 @@ Public Function EtqTabelaModelosExiste() As Boolean
 Fim:
 End Function
 
+'Cria a tabela Etiquetas_Modelos (igual ao script 209) com o modelo 108 x 25 quando ela ainda não existe.
+'Usada pelo cadastro de modelos, que precisa da tabela para gravar. True se a tabela existe no fim.
+Public Function EtqGarantirTabelaModelos() As Boolean
+    If EtqTabelaModelosExiste() Then EtqGarantirTabelaModelos = True: Exit Function
+    If Not dbData.Execute("CREATE TABLE dbo.Etiquetas_Modelos (" & _
+            "codigo INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Etiquetas_Modelos PRIMARY KEY, " & _
+            "descricao VARCHAR(60) NOT NULL, " & _
+            "largura_mm DECIMAL(6,2) NOT NULL, " & _
+            "altura_mm DECIMAL(6,2) NOT NULL, " & _
+            "linguagem VARCHAR(10) NOT NULL CONSTRAINT DF_Etiquetas_Modelos_linguagem DEFAULT 'ZPL', " & _
+            "dpi INT NOT NULL CONSTRAINT DF_Etiquetas_Modelos_dpi DEFAULT 203, " & _
+            "margem_esq_mm DECIMAL(6,2) NOT NULL CONSTRAINT DF_Etiquetas_Modelos_mesq DEFAULT 0, " & _
+            "margem_topo_mm DECIMAL(6,2) NOT NULL CONSTRAINT DF_Etiquetas_Modelos_mtopo DEFAULT 0, " & _
+            "ativo BIT NOT NULL CONSTRAINT DF_Etiquetas_Modelos_ativo DEFAULT 1)") Then Exit Function
+    dbData.Execute "INSERT INTO dbo.Etiquetas_Modelos (descricao, largura_mm, altura_mm, linguagem, dpi) " & _
+                   "VALUES ('Gondola 108 x 25 mm (Elgin L42 Pro Full / ZPL)', 108, 25, 'ZPL', 203)"
+    EtqGarantirTabelaModelos = EtqTabelaModelosExiste()
+End Function
+
 'Lê um modelo da tabela Etiquetas_Modelos. Devolve False se não existir.
 Public Function EtqCarregarModelo(ByVal nCodigo As Long, m As EtqModelo) As Boolean
     Dim rM As ADODB.Recordset

@@ -87,6 +87,43 @@ Begin VB.Form Etiquetas_Gondola
          CHECK           =   0   'False
          VALUE           =   0   'False
       End
+      Begin ChamaleonBtn.chameleonButton cmdModelos 
+         Height          =   315
+         Left            =   120
+         TabIndex        =   53
+         Top             =   960
+         Width           =   1455
+         _ExtentX        =   2566
+         _ExtentY        =   556
+         BTYPE           =   3
+         TX              =   "&Modelos"
+         ENAB            =   -1  'True
+         BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         COLTYPE         =   1
+         FOCUSR          =   -1  'True
+         BCOL            =   12632256
+         BCOLO           =   12632256
+         FCOL            =   0
+         FCOLO           =   0
+         MCOL            =   12632256
+         MPTR            =   1
+         UMCOL           =   -1  'True
+         SOFT            =   0   'False
+         PICPOS          =   0
+         NGREY           =   0   'False
+         FX              =   0
+         HAND            =   0   'False
+         CHECK           =   0   'False
+         VALUE           =   0   'False
+      End
       Begin VB.Label lblModeloEtq 
          AutoSize        =   -1  'True
          Caption         =   "Modelo:"
@@ -1249,6 +1286,19 @@ Private Sub cmdCalibrar_Click()
     Else
         MsgBox sErro, vbExclamation, "Etiquetas de Gôndola"
     End If
+End Sub
+
+Private Sub cmdModelos_Click()
+    'cadastro de modelos (tamanho, dpi, margens); cria a tabela se o script 209 ainda não rodou
+    If Not EtqGarantirTabelaModelos() Then
+        MsgBox "Não foi possível criar a tabela de modelos de etiqueta.", vbExclamation, "Etiquetas de Gôndola"
+        Exit Sub
+    End If
+    'o teste de impressão do cadastro usa a impressora escolhida aqui
+    If cboImpressora.ListIndex >= 0 Then EtqSalvarImpressora cboImpressora.Text
+    If cboModelo.ListIndex >= 0 Then EtqSalvarModelo cboModelo.ItemData(cboModelo.ListIndex)
+    Etiquetas_Modelos_Cadastro.Show vbModal, Me
+    CarregarModelosEtq
 End Sub
 
 Private Sub CarregarImpressorasEtq()

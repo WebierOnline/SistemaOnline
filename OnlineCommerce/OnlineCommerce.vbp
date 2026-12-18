@@ -227,6 +227,7 @@ Module=modResumoFiscal; Modulos\modResumoFiscal.bas
 Module=modInventarioAuto; Modulos\modInventarioAuto.bas
 Module=modMonitorNFe; Modulos\modMonitorNFe.bas
 Form=Forms\Etiquetas_Gondola.frm
+Form=Forms\Etiquetas_Modelos_Cadastro.frm
 Module=modEtiquetaGondola; Modulos\modEtiquetaGondola.bas
 ResFile32="OnlineCommerce.res"
 IconForm="Tela_Principal"
