@@ -36,10 +36,23 @@ BEGIN
             RETURN
         END
         SET @sqlNN = 'ALTER TABLE cliente ALTER COLUMN codigo ' + @tipo + ' NOT NULL'
-        EXEC (@sqlNN)
+        BEGIN TRY
+            EXEC (@sqlNN)
+        END TRY
+        BEGIN CATCH
+            DECLARE @msgNN nvarchar(2000)
+            SET @msgNN = 'Nao foi possivel tornar cliente.codigo NOT NULL: ' + ERROR_MESSAGE()
+            RAISERROR(@msgNN, 16, 1)
+            RETURN
+        END CATCH
+        IF EXISTS (SELECT 1 FROM sys.columns WHERE object_id = OBJECT_ID('cliente') AND name = 'codigo' COLLATE Latin1_General_CI_AI AND is_nullable = 1)
+        BEGIN
+            RAISERROR('cliente.codigo continua aceitando NULL apos o ALTER COLUMN.', 16, 1)
+            RETURN
+        END
     END
 
     -- 2) Cria a Primary Key
-    ALTER TABLE cliente
-    ADD CONSTRAINT PK_cliente_Codigo PRIMARY KEY (codigo);
+    -- EXEC: em banco com compatibilidade 80 o ADD PRIMARY KEY e validado na compilacao do lote, antes do ALTER COLUMN NOT NULL acima (Msg 8111)
+    EXEC ('ALTER TABLE cliente ADD CONSTRAINT PK_cliente_Codigo PRIMARY KEY (codigo)');
 END
