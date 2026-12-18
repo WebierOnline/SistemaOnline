@@ -54,10 +54,39 @@ Public Sub EtqSalvarModelo(ByVal nCodigo As Long)
     SaveSetting ETQ_APP, ETQ_SECAO, "Modelo", CStr(nCodigo)
 End Sub
 
+'Modelo embutido (108 x 25 mm, ZPL, 203 dpi): usado quando a tabela Etiquetas_Modelos ainda não existe
+'(script 209 não rodou) ou está vazia. Código 0.
+Public Sub EtqModeloPadrao(m As EtqModelo)
+    m.Codigo = 0
+    m.Descricao = "Gondola 108 x 25 mm (Elgin L42 Pro Full / ZPL)"
+    m.LarguraMM = 108
+    m.AlturaMM = 25
+    m.Linguagem = "ZPL"
+    m.Dpi = 203
+    m.MargemEsqMM = 0
+    m.MargemTopoMM = 0
+End Sub
+
+'True se a tabela Etiquetas_Modelos existe (consulta sem provocar a mensagem de erro do Database).
+Public Function EtqTabelaModelosExiste() As Boolean
+    Dim rT As ADODB.Recordset
+    On Error GoTo Fim
+    Set rT = dbData.OpenRecordset("SELECT CASE WHEN OBJECT_ID('dbo.Etiquetas_Modelos', 'U') IS NULL THEN 0 ELSE 1 END AS existe")
+    If Not rT.EOF Then EtqTabelaModelosExiste = (rT("existe") = 1)
+    rT.Close
+    Set rT = Nothing
+Fim:
+End Function
+
 'Lê um modelo da tabela Etiquetas_Modelos. Devolve False se não existir.
 Public Function EtqCarregarModelo(ByVal nCodigo As Long, m As EtqModelo) As Boolean
     Dim rM As ADODB.Recordset
     On Error GoTo Erro
+    If nCodigo = 0 Or Not EtqTabelaModelosExiste() Then
+        EtqModeloPadrao m
+        EtqCarregarModelo = True
+        Exit Function
+    End If
     Set rM = dbData.OpenRecordset("SELECT codigo, descricao, largura_mm, altura_mm, linguagem, dpi, margem_esq_mm, margem_topo_mm " & _
                                   "FROM Etiquetas_Modelos WHERE codigo = " & CLng(nCodigo))
     If Not rM.EOF Then

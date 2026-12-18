@@ -1254,26 +1254,33 @@ Private Sub CarregarImpressorasEtq()
 End Sub
 
 Private Sub CarregarModelosEtq()
-    'modelos ativos da tabela Etiquetas_Modelos; seleciona o gravado neste computador
-    Dim rM As ADODB.Recordset, nSalvo As Long, i As Long
+    'modelos ativos da tabela Etiquetas_Modelos; sem a tabela (script 209 ainda não rodou) ou sem
+    'modelos, usa o modelo embutido 108 x 25 (código 0). Seleciona o gravado neste computador.
+    Dim rM As ADODB.Recordset, nSalvo As Long, i As Long, mp As EtqModelo
     nSalvo = EtqModeloSalvo()
     cboModelo.Clear
-    On Error GoTo Erro
-    Set rM = dbData.OpenRecordset("SELECT codigo, descricao FROM Etiquetas_Modelos WHERE ativo = 1 ORDER BY descricao")
-    Do While Not rM.EOF
-        cboModelo.AddItem Trim$(rM("descricao") & "")
-        cboModelo.ItemData(cboModelo.NewIndex) = rM("codigo")
-        rM.MoveNext
-    Loop
-    rM.Close
-    Set rM = Nothing
+    On Error GoTo Fim
+    If EtqTabelaModelosExiste() Then
+        Set rM = dbData.OpenRecordset("SELECT codigo, descricao FROM Etiquetas_Modelos WHERE ativo = 1 ORDER BY descricao")
+        Do While Not rM.EOF
+            cboModelo.AddItem Trim$(rM("descricao") & "")
+            cboModelo.ItemData(cboModelo.NewIndex) = rM("codigo")
+            rM.MoveNext
+        Loop
+        rM.Close
+        Set rM = Nothing
+    End If
+Fim:
+    On Error GoTo 0
+    If cboModelo.ListCount = 0 Then
+        EtqModeloPadrao mp
+        cboModelo.AddItem mp.Descricao
+        cboModelo.ItemData(cboModelo.NewIndex) = 0
+    End If
     For i = 0 To cboModelo.ListCount - 1
         If cboModelo.ItemData(i) = nSalvo Then cboModelo.ListIndex = i: Exit Sub
     Next
-    If cboModelo.ListCount > 0 Then cboModelo.ListIndex = 0
-    Exit Sub
-Erro:
-    'tabela Etiquetas_Modelos ainda nao criada (script 209): o combo fica vazio
+    cboModelo.ListIndex = 0
 End Sub
 
 Private Function GetQtdImpr(ByVal sCod As String) As Long
