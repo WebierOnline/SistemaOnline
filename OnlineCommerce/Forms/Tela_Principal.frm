@@ -960,6 +960,9 @@ Begin VB.MDIForm Tela_Principal
       Begin VB.Menu Menu_IMP_Etiquetas 
          Caption         =   "&Etiquetas"
       End
+      Begin VB.Menu Menu_IMP_EtiquetasGondola 
+         Caption         =   "Etiquetas de Gôndola"
+      End
       Begin VB.Menu Menu_IMP_Carne 
          Caption         =   "Carnê"
       End
@@ -1797,6 +1800,10 @@ End Sub
 
 Private Sub Menu_IMP_Etiquetas_Click()
 Etiquetas_Impressao.Show 1
+End Sub
+
+Private Sub Menu_IMP_EtiquetasGondola_Click()
+Etiquetas_Gondola.Show 1
 End Sub
 
 Private Sub Menu_IMP_Produtos_Click()
