@@ -17,6 +17,113 @@ Begin VB.Form Etiquetas_Gondola
    ScaleHeight     =   10035
    ScaleWidth      =   15180
    StartUpPosition =   2  'CenterScreen
+   Begin VB.Frame fraConfiguracao 
+      Caption         =   "Configuração"
+      BeginProperty Font 
+         Name            =   "Arial"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Height          =   1575
+      Left            =   11520
+      TabIndex        =   47
+      Top             =   8100
+      Width           =   3495
+      Begin VB.ComboBox cboModelo 
+         Height          =   315
+         Left            =   1140
+         Style           =   2  'Dropdown List
+         TabIndex        =   50
+         Top             =   600
+         Width           =   2280
+      End
+      Begin VB.ComboBox cboImpressora 
+         Height          =   315
+         Left            =   1140
+         Style           =   2  'Dropdown List
+         TabIndex        =   48
+         Top             =   240
+         Width           =   2280
+      End
+      Begin ChamaleonBtn.chameleonButton cmdCalibrar 
+         Height          =   315
+         Left            =   1680
+         TabIndex        =   52
+         Top             =   960
+         Width           =   1695
+         _ExtentX        =   2990
+         _ExtentY        =   556
+         BTYPE           =   3
+         TX              =   "Ca&librar"
+         ENAB            =   -1  'True
+         BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         COLTYPE         =   1
+         FOCUSR          =   -1  'True
+         BCOL            =   12632256
+         BCOLO           =   12632256
+         FCOL            =   0
+         FCOLO           =   0
+         MCOL            =   12632256
+         MPTR            =   1
+         MICON           =   "Etiquetas_Gondola.frx":264C
+         UMCOL           =   -1  'True
+         SOFT            =   0   'False
+         PICPOS          =   0
+         NGREY           =   0   'False
+         FX              =   0
+         HAND            =   0   'False
+         CHECK           =   0   'False
+         VALUE           =   0   'False
+      End
+      Begin VB.Label lblModeloEtq 
+         AutoSize        =   -1  'True
+         Caption         =   "Modelo:"
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   195
+         Left            =   420
+         TabIndex        =   51
+         Top             =   660
+         Width           =   690
+      End
+      Begin VB.Label lblImpressoraEtq 
+         AutoSize        =   -1  'True
+         Caption         =   "Impressora:"
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   195
+         Left            =   120
+         TabIndex        =   49
+         Top             =   300
+         Width           =   990
+      End
+   End
    Begin ChamaleonBtn.chameleonButton cmdDesmarcar 
       Height          =   315
       Left            =   11640
@@ -45,7 +152,7 @@ Begin VB.Form Etiquetas_Gondola
       FCOLO           =   0
       MCOL            =   12632256
       MPTR            =   1
-      MICON           =   "Etiquetas_Gondola.frx":264C
+      MICON           =   "Etiquetas_Gondola.frx":2668
       UMCOL           =   -1  'True
       SOFT            =   0   'False
       PICPOS          =   0
@@ -56,7 +163,7 @@ Begin VB.Form Etiquetas_Gondola
       VALUE           =   0   'False
    End
    Begin VB.Frame Frame4 
-      Caption         =   "Tipos de Códigos"
+      Caption         =   "Tipos/Códigos"
       BeginProperty Font 
          Name            =   "MS Sans Serif"
          Size            =   8.25
@@ -71,7 +178,7 @@ Begin VB.Form Etiquetas_Gondola
       Left            =   3300
       TabIndex        =   38
       Top             =   8040
-      Width           =   1815
+      Width           =   1515
       Begin VB.OptionButton optTCCriados 
          Caption         =   "Criados"
          Height          =   195
@@ -152,7 +259,7 @@ Begin VB.Form Etiquetas_Gondola
    Begin VB.PictureBox picUnchecked 
       Height          =   180
       Left            =   8760
-      Picture         =   "Etiquetas_Gondola.frx":2668
+      Picture         =   "Etiquetas_Gondola.frx":2684
       ScaleHeight     =   120
       ScaleWidth      =   120
       TabIndex        =   32
@@ -163,7 +270,7 @@ Begin VB.Form Etiquetas_Gondola
    Begin VB.PictureBox picChecked 
       Height          =   180
       Left            =   8760
-      Picture         =   "Etiquetas_Gondola.frx":274A
+      Picture         =   "Etiquetas_Gondola.frx":2766
       ScaleHeight     =   120
       ScaleWidth      =   120
       TabIndex        =   31
@@ -200,7 +307,7 @@ Begin VB.Form Etiquetas_Gondola
       FCOLO           =   0
       MCOL            =   12632256
       MPTR            =   1
-      MICON           =   "Etiquetas_Gondola.frx":282C
+      MICON           =   "Etiquetas_Gondola.frx":2848
       UMCOL           =   -1  'True
       SOFT            =   0   'False
       PICPOS          =   0
@@ -239,7 +346,7 @@ Begin VB.Form Etiquetas_Gondola
       FCOLO           =   0
       MCOL            =   12632256
       MPTR            =   1
-      MICON           =   "Etiquetas_Gondola.frx":2848
+      MICON           =   "Etiquetas_Gondola.frx":2864
       UMCOL           =   -1  'True
       SOFT            =   0   'False
       PICPOS          =   0
@@ -251,9 +358,9 @@ Begin VB.Form Etiquetas_Gondola
    End
    Begin ChamaleonBtn.chameleonButton cmdGerarEtiquetas 
       Height          =   315
-      Left            =   13380
+      Left            =   8160
       TabIndex        =   28
-      Top             =   8040
+      Top             =   7680
       Visible         =   0   'False
       Width           =   1695
       _ExtentX        =   2990
@@ -278,7 +385,7 @@ Begin VB.Form Etiquetas_Gondola
       FCOLO           =   0
       MCOL            =   12632256
       MPTR            =   1
-      MICON           =   "Etiquetas_Gondola.frx":2864
+      MICON           =   "Etiquetas_Gondola.frx":2880
       UMCOL           =   -1  'True
       SOFT            =   0   'False
       PICPOS          =   0
@@ -351,7 +458,7 @@ Begin VB.Form Etiquetas_Gondola
          Strikethrough   =   0   'False
       EndProperty
       Height          =   1635
-      Left            =   6720
+      Left            =   6420
       TabIndex        =   11
       Top             =   8040
       Width           =   5085
@@ -426,8 +533,8 @@ Begin VB.Form Etiquetas_Gondola
          FCOLO           =   0
          MCOL            =   12632256
          MPTR            =   1
-         MICON           =   "Etiquetas_Gondola.frx":2880
-         PICN            =   "Etiquetas_Gondola.frx":289C
+         MICON           =   "Etiquetas_Gondola.frx":289C
+         PICN            =   "Etiquetas_Gondola.frx":28B8
          UMCOL           =   -1  'True
          SOFT            =   0   'False
          PICPOS          =   0
@@ -478,7 +585,7 @@ Begin VB.Form Etiquetas_Gondola
       EndProperty
       ForeColor       =   &H000000C0&
       Height          =   1635
-      Left            =   5160
+      Left            =   4860
       TabIndex        =   5
       Top             =   8040
       Width           =   1515
@@ -531,7 +638,7 @@ Begin VB.Form Etiquetas_Gondola
       ForeColor       =   &H80000008&
       Height          =   1095
       Left            =   6300
-      Picture         =   "Etiquetas_Gondola.frx":3176
+      Picture         =   "Etiquetas_Gondola.frx":3192
       ScaleHeight     =   1095
       ScaleWidth      =   2895
       TabIndex        =   4
@@ -564,7 +671,7 @@ Begin VB.Form Etiquetas_Gondola
       Begin VB.Image Image1 
          Height          =   750
          Left            =   480
-         Picture         =   "Etiquetas_Gondola.frx":41AE
+         Picture         =   "Etiquetas_Gondola.frx":41CA
          Top             =   60
          Width           =   690
       End
@@ -619,45 +726,7 @@ Begin VB.Form Etiquetas_Gondola
       FCOLO           =   0
       MCOL            =   12632256
       MPTR            =   1
-      MICON           =   "Etiquetas_Gondola.frx":5617
-      UMCOL           =   -1  'True
-      SOFT            =   0   'False
-      PICPOS          =   0
-      NGREY           =   0   'False
-      FX              =   0
-      HAND            =   0   'False
-      CHECK           =   0   'False
-      VALUE           =   0   'False
-   End
-   Begin ChamaleonBtn.chameleonButton cmdCalibrar 
-      Height          =   315
-      Left            =   13380
-      TabIndex        =   51
-      Top             =   8460
-      Width           =   1695
-      _ExtentX        =   2990
-      _ExtentY        =   556
-      BTYPE           =   3
-      TX              =   "Ca&librar"
-      ENAB            =   -1  'True
-      BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-         Name            =   "MS Sans Serif"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      COLTYPE         =   1
-      FOCUSR          =   -1  'True
-      BCOL            =   12632256
-      BCOLO           =   12632256
-      FCOL            =   0
-      FCOLO           =   0
-      MCOL            =   12632256
-      MPTR            =   1
-      MICON           =   "Etiquetas_Gondola.frx":5617
+      MICON           =   "Etiquetas_Gondola.frx":5633
       UMCOL           =   -1  'True
       SOFT            =   0   'False
       PICPOS          =   0
@@ -690,7 +759,7 @@ Begin VB.Form Etiquetas_Gondola
             Alignment       =   1
             Object.Width           =   2117
             MinWidth        =   2117
-            TextSave        =   "09:30"
+            TextSave        =   "22:06"
          EndProperty
          BeginProperty Panel3 {8E3867AB-8586-11D1-B16A-00C0F0283628} 
             Alignment       =   1
@@ -797,58 +866,6 @@ Begin VB.Form Etiquetas_Gondola
       TabIndex        =   42
       Top             =   7680
       Width           =   330
-   End
-   Begin VB.ComboBox cboModelo 
-      Height          =   315
-      Left            =   7500
-      Style           =   2  'Dropdown List
-      TabIndex        =   50
-      Top             =   7620
-      Width           =   2280
-   End
-   Begin VB.ComboBox cboImpressora 
-      Height          =   315
-      Left            =   3660
-      Style           =   2  'Dropdown List
-      TabIndex        =   49
-      Top             =   7620
-      Width           =   3000
-   End
-   Begin VB.Label lblModeloEtq 
-      AutoSize        =   -1  'True
-      Caption         =   "Modelo:"
-      BeginProperty Font 
-         Name            =   "MS Sans Serif"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   195
-      Left            =   6780
-      TabIndex        =   48
-      Top             =   7680
-      Width           =   690
-   End
-   Begin VB.Label lblImpressoraEtq 
-      AutoSize        =   -1  'True
-      Caption         =   "Impressora:"
-      BeginProperty Font 
-         Name            =   "MS Sans Serif"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   195
-      Left            =   2640
-      TabIndex        =   47
-      Top             =   7680
-      Width           =   990
    End
 End
 Attribute VB_Name = "Etiquetas_Gondola"
@@ -1352,7 +1369,7 @@ End Sub
 
 Public Sub ReDimPreserve(ByRef arr, ByVal size1 As Long, ByVal size2 As Long)
 Dim arr2 As Variant
-Dim x As Long, y As Long
+Dim X As Long, y As Long
 Dim maxX As Long, maxY As Long
 
 'Check if it's an array first
@@ -1366,9 +1383,9 @@ ReDim arr2(LBound(arr, 1) To size1, LBound(arr, 2) To size2)
 maxX = UBound(arr, 1): If size1 < maxX Then maxX = size1
 maxY = UBound(arr, 2): If size2 < maxY Then maxY = size2
 
-For x = LBound(arr, 1) To maxX
+For X = LBound(arr, 1) To maxX
     For y = LBound(arr, 2) To maxY
-        arr2(x, y) = arr(x, y)
+        arr2(X, y) = arr(X, y)
     Next
 Next
 'return byref

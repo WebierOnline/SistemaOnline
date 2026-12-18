@@ -54,26 +54,26 @@ Begin VB.Form Entrada_Estoque
       TabCaption(1)   =   "Consulta"
       TabPicture(1)   =   "Entrada_Estoque.frx":001C
       Tab(1).ControlEnabled=   0   'False
-      Tab(1).Control(0)=   "Label14"
-      Tab(1).Control(1)=   "Label11"
-      Tab(1).Control(2)=   "Label15"
-      Tab(1).Control(3)=   "Label16"
-      Tab(1).Control(4)=   "Label19"
-      Tab(1).Control(5)=   "Label20"
-      Tab(1).Control(6)=   "Label21"
-      Tab(1).Control(7)=   "Label8"
-      Tab(1).Control(8)=   "Label7"
-      Tab(1).Control(9)=   "Label22"
-      Tab(1).Control(10)=   "Label18"
-      Tab(1).Control(11)=   "Label17"
-      Tab(1).Control(12)=   "Label10"
-      Tab(1).Control(13)=   "Label12"
-      Tab(1).Control(14)=   "Label13"
-      Tab(1).Control(15)=   "Label9"
-      Tab(1).Control(16)=   "lblTotalNota"
-      Tab(1).Control(17)=   "lblSomaNota"
-      Tab(1).Control(18)=   "GridNotas"
-      Tab(1).Control(19)=   "Frame3"
+      Tab(1).Control(0)=   "Frame3"
+      Tab(1).Control(1)=   "GridNotas"
+      Tab(1).Control(2)=   "lblSomaNota"
+      Tab(1).Control(3)=   "lblTotalNota"
+      Tab(1).Control(4)=   "Label9"
+      Tab(1).Control(5)=   "Label13"
+      Tab(1).Control(6)=   "Label12"
+      Tab(1).Control(7)=   "Label10"
+      Tab(1).Control(8)=   "Label17"
+      Tab(1).Control(9)=   "Label18"
+      Tab(1).Control(10)=   "Label22"
+      Tab(1).Control(11)=   "Label7"
+      Tab(1).Control(12)=   "Label8"
+      Tab(1).Control(13)=   "Label21"
+      Tab(1).Control(14)=   "Label20"
+      Tab(1).Control(15)=   "Label19"
+      Tab(1).Control(16)=   "Label16"
+      Tab(1).Control(17)=   "Label15"
+      Tab(1).Control(18)=   "Label11"
+      Tab(1).Control(19)=   "Label14"
       Tab(1).ControlCount=   20
       Begin VB.Frame frmProdFracionado 
          Height          =   3675
@@ -314,9 +314,9 @@ Begin VB.Form Entrada_Estoque
          TabCaption(2)   =   "Parcelas e Transportes"
          TabPicture(2)   =   "Entrada_Estoque.frx":00A8
          Tab(2).ControlEnabled=   0   'False
-         Tab(2).Control(0)=   "Frame2"
+         Tab(2).Control(0)=   "Frame13"
          Tab(2).Control(1)=   "Frame18"
-         Tab(2).Control(2)=   "Frame13"
+         Tab(2).Control(2)=   "Frame2"
          Tab(2).ControlCount=   3
          Begin VB.Frame Frame13 
             Caption         =   "Informações"
@@ -3668,7 +3668,7 @@ Dim sSQL As String
 Dim r As ADODB.Recordset
 Dim Compra As Long
 Dim oCfg As ConfigItem
-   Dim Url As String
+   Dim url As String
    Dim chromePath As String
 
 'abrir site para consultar ncm
@@ -4825,7 +4825,7 @@ Private Sub cmdDownloadXML_Click()
     
     If cStat = 138 Then
        NFeDataHora = objNFe.retDistDFeInt.dhResp
-       If existe(xCaminhoXML) = True Then
+       If Existe(xCaminhoXML) = True Then
            If ImportarXML(xCaminhoXML) Then CriarEntradaEstoque Compra
        End If
     ElseIf cStat = 137 Then
@@ -4865,14 +4865,14 @@ Dim sFirefox As String
 sUrl = "https://www.nfe.fazenda.gov.br/portal/consultaRecaptcha.aspx?tipoConsulta=resumo&tipoConteudo=7PhJ+gAVw2g="
 
 sChrome = "C:\Program Files\Google\Chrome\Application\chrome.exe"
-If Not existe(sChrome) Then sChrome = "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"
+If Not Existe(sChrome) Then sChrome = "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"
 
 sFirefox = "C:\Program Files\Mozilla Firefox\firefox.exe"
-If Not existe(sFirefox) Then sFirefox = "C:\Program Files (x86)\Mozilla Firefox\firefox.exe"
+If Not Existe(sFirefox) Then sFirefox = "C:\Program Files (x86)\Mozilla Firefox\firefox.exe"
 
-If existe(sChrome) Then
+If Existe(sChrome) Then
     ShellExecute hwnd, "open", sChrome, sUrl, vbNullString, conSwNo
-ElseIf existe(sFirefox) Then
+ElseIf Existe(sFirefox) Then
     ShellExecute hwnd, "open", sFirefox, sUrl, vbNullString, conSwNo
 Else
     ShellExecute hwnd, "open", sUrl, vbNullString, vbNullString, conSwNo
@@ -5350,7 +5350,7 @@ End Sub
 
 Sub FormatarGrid_Itens(rTabela As ADODB.Recordset)
 Dim i As Integer, j As Integer
-Dim X As Integer
+Dim x As Integer
 
 'O grid vai ser reconstruido do zero - qualquer linha destacada em vermelho
 'anteriormente (GridNotasItens_Click) nao existe mais nesse indice
@@ -5402,8 +5402,8 @@ With GridEntradaItens
     .TextMatrix(0, 18) = "ITEMXML"
 
    'colocar os cabeaalho em negrito
-   For X = 0 To .Cols - 1
-      .Col = X
+   For x = 0 To .Cols - 1
+      .Col = x
       .Row = 0
       .CellFontBold = True
    Next
@@ -6121,9 +6121,9 @@ End Sub
 'GS1 as vezes manda o EAN da caixa como GTIN-14 (14 digitos = 1 digito indicador de
 'embalagem na frente + o EAN-13 de verdade do produto). O leitor comum so le os 13
 'digitos finais - por isso normaliza removendo o 1o digito quando vier com 14.
-Private Function NormalizarEAN(ByVal sEan As String) As String
+Private Function NormalizarEAN(ByVal sEAN As String) As String
    Dim s As String
-   s = Trim(sEan)
+   s = Trim(sEAN)
    If Len(s) = 14 Then
       NormalizarEAN = Right(s, 13)
    Else
@@ -6177,10 +6177,6 @@ Private Sub cmdNovo_Click()
 Limpa_Tudo Me
 cmdExcluir.Enabled = False
 cmdImportarXML.Enabled = True
-End Sub
-
-Private Sub Frame19_DragDrop(Source As Control, X As Single, Y As Single)
-
 End Sub
 
 Private Sub GridEntradaItens_Click()
@@ -6339,10 +6335,10 @@ With dlgArquivo                                  'vamos apresentar dilogo para p
  .DialogTitle = "Selecionar o arquivo XML para importaaao"  'tiulo do dilogo...
  .Filter = "Selecione o XML a Ser Importado|*.xml|Todos os Arquivos (*.*)|*.*"          'filtra todos
  .FilterIndex = 0                                'vamos oferecer o 1 primeiro
- .Flags = OFN_CREATEPROMPT                       'se nao existir, poderemos criar?
+ .flags = OFN_CREATEPROMPT                       'se nao existir, poderemos criar?
  .ShowOpen
  vgRetVal$ = .FileName                           'arquivo a capturado
- If existe(vgRetVal$) Then
+ If Existe(vgRetVal$) Then
     If vgRetVal$ = "" Then
         Exit Sub
     Else
@@ -6389,7 +6385,7 @@ Frm_NF.Tab = 0
 End Sub
 
 Public Function ImportarXML(arqXML As String) As Boolean
-Dim cnpj As String, CPF As String, tipoEmp As Integer
+Dim CNPJ As String, CPF As String, tipoEmp As Integer
 Dim sDiagXML As String   'diagnostico temporario (mod57): campos fiscais que nao vieram do XML
 sDiagXML = ""
 Dim cstpis As String, cstcofins As String, csticms As String, cstipi As String, cEAN As String
@@ -6490,21 +6486,21 @@ On Error Resume Next
 
 'Trata da Mascara Cnpj\cpf
 'CNPJ = Retira(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/CNPJ").Item(0).Text, "./-", UM_A_UM) 'desmarquei
-cnpj = XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/CNPJ").item(0).Text
+CNPJ = XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/CNPJ").item(0).Text
 
-If Len(cnpj) < 14 Then
-   CPF = Mid(cnpj, 1, 3) & "." & Mid(cnpj, 4, 3) & "." & Mid(cnpj, 7, 3) & "-" & Mid(cnpj, 10, 2) 'desmarquei
+If Len(CNPJ) < 14 Then
+   CPF = Mid(CNPJ, 1, 3) & "." & Mid(CNPJ, 4, 3) & "." & Mid(CNPJ, 7, 3) & "-" & Mid(CNPJ, 10, 2) 'desmarquei
    'CPF = CNPJ
-   cnpj = ""
+   CNPJ = ""
    tipoEmp = 0
    'Monta String SQL
    str_sql = "Select * from fornecedor where CPF = '" & CPF & "'"
-ElseIf Len(cnpj) = 14 Then
-   cnpj = Mid(cnpj, 1, 2) & "." & Mid(cnpj, 3, 3) & "." & Mid(cnpj, 6, 3) & "/" & Mid(cnpj, 9, 4) & "-" & Mid(cnpj, 13, 2) 'desmarquei
+ElseIf Len(CNPJ) = 14 Then
+   CNPJ = Mid(CNPJ, 1, 2) & "." & Mid(CNPJ, 3, 3) & "." & Mid(CNPJ, 6, 3) & "/" & Mid(CNPJ, 9, 4) & "-" & Mid(CNPJ, 13, 2) 'desmarquei
    'CNPJ = CNPJ
    tipoEmp = 1
    'Monta String SQL
-   str_sql = "Select * from fornecedor where CPF = '" & cnpj & "'"
+   str_sql = "Select * from fornecedor where CPF = '" & CNPJ & "'"
 End If
 
 'Filta no BD
@@ -6541,7 +6537,7 @@ If Fornecedores.RecordCount = 0 Then
     varRAZAOForn = Replace(Left(UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/xNome").item(0).Text), 35), "'", "''")
     varFantasiaFor = Replace(Left(UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/xFant").item(0).Text), 35), "'", "''")
     If tipoEmp = 0 Then varCNPJforn = CPF
-    If tipoEmp = 1 Then varCNPJforn = cnpj
+    If tipoEmp = 1 Then varCNPJforn = CNPJ
     varIEforn = XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/IE").item(0).Text
     varENDERECOforn = Replace(Left(UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/xLgr").item(0).Text), 40), "'", "''")
     varNUMforn = Val(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/nro").item(0).Text)
@@ -6715,7 +6711,7 @@ End If
    
    'Compras_XML!CNPJ_CPF = UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/CNPJ").Item(0).Text)
    If tipoEmp = 0 Then Compras_XML!CNPJ_CPF = CPF
-   If tipoEmp = 1 Then Compras_XML!CNPJ_CPF = cnpj
+   If tipoEmp = 1 Then Compras_XML!CNPJ_CPF = CNPJ
    
    Compras_XML!logradouro = UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/xLgr").item(0).Text)
    Compras_XML!Numero = UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/nro").item(0).Text)
@@ -8179,8 +8175,8 @@ pulaParcelas:
    vDirBaseXML = IIf(Right(vDirBaseXML, 1) = "\", Left(vDirBaseXML, Len(vDirBaseXML) - 1), vDirBaseXML)
    vAnoMesEntrada = Left(vDataEmissaoXML, 4) & Mid(vDataEmissaoXML, 6, 2)
    vPastaEntradasXML = vDirBaseXML & "\EntradasXML\" & vAnoMesEntrada
-   If Not existe(vDirBaseXML & "\EntradasXML") Then MkDir vDirBaseXML & "\EntradasXML"
-   If Not existe(vPastaEntradasXML) Then MkDir vPastaEntradasXML
+   If Not Existe(vDirBaseXML & "\EntradasXML") Then MkDir vDirBaseXML & "\EntradasXML"
+   If Not Existe(vPastaEntradasXML) Then MkDir vPastaEntradasXML
    vNomeArqEntrada = Mid(arqXML, InStrRev(arqXML, "\") + 1)
    FileCopy arqXML, vPastaEntradasXML & "\" & vNomeArqEntrada
    If Err.Number <> 0 Then
@@ -8223,7 +8219,7 @@ varCodFornecedor = SQLExecutaRetorno("SELECT ISNULL(MAX(Codigo),0) r FROM fornec
 varRAZAOForn = Left(UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/xNome").item(0).Text), 35)
 varFantasiaFor = Left(UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/xFant").item(0).Text), 35)
 If tipoEmp = 0 Then varCNPJforn = CPF
-If tipoEmp = 1 Then varCNPJforn = cnpj
+If tipoEmp = 1 Then varCNPJforn = CNPJ
 varIEforn = XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/IE").item(0).Text
 varENDERECOforn = Left(UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/xLgr").item(0).Text), 40) & ", " & Left(UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/nro").item(0).Text), 8)
 varBairroforn = Left(UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/xBairro").item(0).Text), 20)
@@ -8263,8 +8259,8 @@ dbData.Execute (sSQL)
    Fornecedores!Codigo = Codigo_fornecedor
    Fornecedores!Razao = Left(UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/xNome").item(0).Text), 35)
    Fornecedores!Fantasia = Left(UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/xFant").item(0).Text), 35)
-   If tipoEmp = 0 Then Fornecedores!cnpj = CPF
-   If tipoEmp = 1 Then Fornecedores!cnpj = cnpj
+   If tipoEmp = 0 Then Fornecedores!CNPJ = CPF
+   If tipoEmp = 1 Then Fornecedores!CNPJ = CNPJ
    Fornecedores!IE = XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/IE").item(0).Text
    Fornecedores!Endereco = Left(UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/xLgr").item(0).Text), 40) & ", " & Left(UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/nro").item(0).Text), 8)
    Fornecedores!Bairro = Left(UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/xBairro").item(0).Text), 20)
@@ -8479,113 +8475,113 @@ End Sub
 
 
 Private Sub Menu_Ajuda_Adicionar_Click()
-Url = "https://www.youtube.com/watch?v=AXeWQvyTLxU&rel=0&mute=1&autoplay=1"
+url = "https://www.youtube.com/watch?v=AXeWQvyTLxU&rel=0&mute=1&autoplay=1"
 
 chromePath = "C:\Program Files\Google\Chrome\Application\chrome.exe"
-If Not existe(chromePath) Then
+If Not Existe(chromePath) Then
    chromePath = "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"
 End If
 
-If existe(chromePath) Then
-   Shell Chr(34) & chromePath & Chr(34) & " --app=" & Chr(34) & Url & Chr(34) & " --start-fullscreen", vbNormalFocus
+If Existe(chromePath) Then
+   Shell Chr(34) & chromePath & Chr(34) & " --app=" & Chr(34) & url & Chr(34) & " --start-fullscreen", vbNormalFocus
 Else
-   ShellExecute Me.hwnd, "open", Url, vbNullString, vbNullString, conSwNormal
+   ShellExecute Me.hwnd, "open", url, vbNullString, vbNullString, conSwNormal
 End If
 
 End Sub
 
 Private Sub Menu_Ajuda_BaixarXML1_Click()
-Url = "https://www.youtube.com/watch?v=A48N8kGpt9U&rel=0&mute=1&autoplay=1"
+url = "https://www.youtube.com/watch?v=A48N8kGpt9U&rel=0&mute=1&autoplay=1"
 
 chromePath = "C:\Program Files\Google\Chrome\Application\chrome.exe"
-If Not existe(chromePath) Then
+If Not Existe(chromePath) Then
    chromePath = "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"
 End If
 
-If existe(chromePath) Then
-   Shell Chr(34) & chromePath & Chr(34) & " --app=" & Chr(34) & Url & Chr(34) & " --start-fullscreen", vbNormalFocus
+If Existe(chromePath) Then
+   Shell Chr(34) & chromePath & Chr(34) & " --app=" & Chr(34) & url & Chr(34) & " --start-fullscreen", vbNormalFocus
 Else
-   ShellExecute Me.hwnd, "open", Url, vbNullString, vbNullString, conSwNormal
+   ShellExecute Me.hwnd, "open", url, vbNullString, vbNullString, conSwNormal
 End If
 End Sub
 
 Private Sub Menu_Ajuda_Cadastro_Click()
-Url = "https://www.youtube.com/watch?v=9mybCczNsbw&rel=0&mute=1&autoplay=1"
+url = "https://www.youtube.com/watch?v=9mybCczNsbw&rel=0&mute=1&autoplay=1"
 
 chromePath = "C:\Program Files\Google\Chrome\Application\chrome.exe"
-If Not existe(chromePath) Then
+If Not Existe(chromePath) Then
    chromePath = "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"
 End If
 
-If existe(chromePath) Then
-   Shell Chr(34) & chromePath & Chr(34) & " --app=" & Chr(34) & Url & Chr(34) & " --start-fullscreen", vbNormalFocus
+If Existe(chromePath) Then
+   Shell Chr(34) & chromePath & Chr(34) & " --app=" & Chr(34) & url & Chr(34) & " --start-fullscreen", vbNormalFocus
 Else
-   ShellExecute Me.hwnd, "open", Url, vbNullString, vbNullString, conSwNormal
+   ShellExecute Me.hwnd, "open", url, vbNullString, vbNullString, conSwNormal
 End If
 
 End Sub
 
 Private Sub Menu_Ajuda_ConsultaNota_Click()
-Url = "https://www.youtube.com/watch?v=wb86FSpnGsU&rel=0&mute=1&autoplay=1"
+url = "https://www.youtube.com/watch?v=wb86FSpnGsU&rel=0&mute=1&autoplay=1"
 
 chromePath = "C:\Program Files\Google\Chrome\Application\chrome.exe"
-If Not existe(chromePath) Then
+If Not Existe(chromePath) Then
    chromePath = "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"
 End If
 
-If existe(chromePath) Then
-   Shell Chr(34) & chromePath & Chr(34) & " --app=" & Chr(34) & Url & Chr(34) & " --start-fullscreen", vbNormalFocus
+If Existe(chromePath) Then
+   Shell Chr(34) & chromePath & Chr(34) & " --app=" & Chr(34) & url & Chr(34) & " --start-fullscreen", vbNormalFocus
 Else
-   ShellExecute Me.hwnd, "open", Url, vbNullString, vbNullString, conSwNormal
+   ShellExecute Me.hwnd, "open", url, vbNullString, vbNullString, conSwNormal
 End If
 
 End Sub
 
 Private Sub Menu_Ajuda_LerXML_Click()
-Url = "https://www.youtube.com/watch?v=t5wuxSzL9yc&rel=0&mute=1&autoplay=1"
+url = "https://www.youtube.com/watch?v=t5wuxSzL9yc&rel=0&mute=1&autoplay=1"
 
 chromePath = "C:\Program Files\Google\Chrome\Application\chrome.exe"
-If Not existe(chromePath) Then
+If Not Existe(chromePath) Then
    chromePath = "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"
 End If
 
-If existe(chromePath) Then
-   Shell Chr(34) & chromePath & Chr(34) & " --app=" & Chr(34) & Url & Chr(34) & " --start-fullscreen", vbNormalFocus
+If Existe(chromePath) Then
+   Shell Chr(34) & chromePath & Chr(34) & " --app=" & Chr(34) & url & Chr(34) & " --start-fullscreen", vbNormalFocus
 Else
-   ShellExecute Me.hwnd, "open", Url, vbNullString, vbNullString, conSwNormal
+   ShellExecute Me.hwnd, "open", url, vbNullString, vbNullString, conSwNormal
 End If
 
 End Sub
 
 
 Private Sub Menu_Ajuda_Remover_Click()
-Url = "https://www.youtube.com/watch?v=xGiJX3LR8BY&rel=0&mute=1&autoplay=1"
+url = "https://www.youtube.com/watch?v=xGiJX3LR8BY&rel=0&mute=1&autoplay=1"
 
 chromePath = "C:\Program Files\Google\Chrome\Application\chrome.exe"
-If Not existe(chromePath) Then
+If Not Existe(chromePath) Then
    chromePath = "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"
 End If
 
-If existe(chromePath) Then
-   Shell Chr(34) & chromePath & Chr(34) & " --app=" & Chr(34) & Url & Chr(34) & " --start-fullscreen", vbNormalFocus
+If Existe(chromePath) Then
+   Shell Chr(34) & chromePath & Chr(34) & " --app=" & Chr(34) & url & Chr(34) & " --start-fullscreen", vbNormalFocus
 Else
-   ShellExecute Me.hwnd, "open", Url, vbNullString, vbNullString, conSwNormal
+   ShellExecute Me.hwnd, "open", url, vbNullString, vbNullString, conSwNormal
 End If
 
 End Sub
 
 Private Sub Menu_Ajuda_Vincular_Click()
-Url = "https://www.youtube.com/watch?v=ZqqxJ31Yx24&rel=0&mute=1&autoplay=1"
+url = "https://www.youtube.com/watch?v=ZqqxJ31Yx24&rel=0&mute=1&autoplay=1"
 
 chromePath = "C:\Program Files\Google\Chrome\Application\chrome.exe"
-If Not existe(chromePath) Then
+If Not Existe(chromePath) Then
    chromePath = "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"
 End If
 
-If existe(chromePath) Then
-   Shell Chr(34) & chromePath & Chr(34) & " --app=" & Chr(34) & Url & Chr(34) & " --start-fullscreen", vbNormalFocus
+If Existe(chromePath) Then
+   Shell Chr(34) & chromePath & Chr(34) & " --app=" & Chr(34) & url & Chr(34) & " --start-fullscreen", vbNormalFocus
 Else
-   ShellExecute Me.hwnd, "open", Url, vbNullString, vbNullString, conSwNormal
+   ShellExecute Me.hwnd, "open", url, vbNullString, vbNullString, conSwNormal
 End If
 
 End Sub
