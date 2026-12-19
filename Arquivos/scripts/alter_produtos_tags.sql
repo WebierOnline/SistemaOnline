@@ -1,12 +1,38 @@
 -- Garantir que o campo nao aceita Nulos (a PK exige NOT NULL - Msg 8111)
 IF EXISTS (SELECT 1 FROM sys.columns WHERE object_id = OBJECT_ID('produtos') AND name = 'Codigo' AND is_nullable = 1)
 BEGIN
+    -- Estatistica (ex.: _WA_Sys_...) sobre Codigo impede o ALTER COLUMN (Msg 5074/4922): remove as que nao pertencem a indice.
+    -- Sem filtrar por auto_created (a flag nao e confiavel). O SQL recria depois se precisar.
+    DECLARE @stNome sysname, @stSql nvarchar(400)
+    DECLARE curSt CURSOR LOCAL STATIC FOR
+        SELECT s.name FROM sys.stats s
+        INNER JOIN sys.stats_columns sc ON sc.object_id = s.object_id AND sc.stats_id = s.stats_id
+        INNER JOIN sys.columns c ON c.object_id = sc.object_id AND c.column_id = sc.column_id
+        WHERE s.object_id = OBJECT_ID('produtos') AND c.name = 'Codigo'
+          AND NOT EXISTS (SELECT 1 FROM sys.indexes i WHERE i.object_id = s.object_id AND i.name = s.name)
+    OPEN curSt
+    FETCH NEXT FROM curSt INTO @stNome
+    WHILE @@FETCH_STATUS = 0
+    BEGIN
+        SET @stSql = N'DROP STATISTICS produtos.' + QUOTENAME(@stNome)
+        EXEC (@stSql)
+        PRINT 'Estatistica removida de produtos.Codigo: ' + @stNome
+        FETCH NEXT FROM curSt INTO @stNome
+    END
+    CLOSE curSt
+    DEALLOCATE curSt
+
     BEGIN TRY
         EXEC ('ALTER TABLE produtos ALTER COLUMN Codigo INT NOT NULL')
     END TRY
     BEGIN CATCH
-        DECLARE @msgNN nvarchar(2000)
-        SET @msgNN = 'Nao foi possivel tornar produtos.Codigo NOT NULL: ' + ERROR_MESSAGE()
+        DECLARE @msgNN nvarchar(2000), @idxNomes nvarchar(1000)
+        SET @idxNomes = ''
+        SELECT @idxNomes = @idxNomes + i.name + ' ' FROM sys.indexes i
+        INNER JOIN sys.index_columns ic ON ic.object_id = i.object_id AND ic.index_id = i.index_id
+        INNER JOIN sys.columns c ON c.object_id = ic.object_id AND c.column_id = ic.column_id
+        WHERE i.object_id = OBJECT_ID('produtos') AND c.name = 'Codigo' AND i.name IS NOT NULL
+        SET @msgNN = 'Nao foi possivel tornar produtos.Codigo NOT NULL: ' + ERROR_MESSAGE() + ' Indices sobre Codigo: [' + @idxNomes + '] - se houver indice, ele precisa ser recriado depois de tornar a coluna NOT NULL.'
         RAISERROR(@msgNN, 16, 1)
         RETURN
     END CATCH
