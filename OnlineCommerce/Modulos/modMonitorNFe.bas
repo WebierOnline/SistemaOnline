@@ -12,7 +12,8 @@ Option Explicit
 '4) Com configuracao Importar_XML = 1 (padrão) importa as notas de compra na Entrada de Estoque (ver MON_ImportarNotas).
 'Desligar numa empresa: configuracao MONITOR_NFE = 0. Log em MonitorNFe_log.txt na pasta do sistema.
 
-Private Const MON_MINUTOS_ESPERA As Long = 60
+'65 min em SEGUNDOS: DATEDIFF(mi) conta viradas de minuto (59min58s ja daria 60) e a SEFAZ responde 656 e reinicia o relogio
+Private Const MON_SEGUNDOS_ESPERA As Long = 3900
 Private Const MON_MAX_CONSULTAS As Long = 20     'lotes de até 50 documentos por execução
 Private Const MON_MAX_CIENCIAS As Long = 50      'ciências por execução
 Private Const MON_MAX_IMPORTACOES As Long = 30   'importações automáticas na Entrada de Estoque por execução
@@ -73,9 +74,9 @@ Dim vMin As Variant, n As Long, sNSU As String, sUlt As String, sMax As String
 Dim bOk As Boolean, retWS As Long, qtReg As Long, retXML As String, ret As String
 Dim cSt As Long, sMotivo As String
 
-vMin = SQLExecutaRetorno("SELECT TOP 1 DATEDIFF(mi, DFeUltimaConsultaData, GETDATE()) AS r FROM empresa", "r", Null)
+vMin = SQLExecutaRetorno("SELECT TOP 1 DATEDIFF(ss, DFeUltimaConsultaData, GETDATE()) AS r FROM empresa", "r", Null)
 If Not IsNull(vMin) Then
-   If CLng(vMin) >= 0 And CLng(vMin) < MON_MINUTOS_ESPERA Then Exit Sub
+   If CDbl(vMin) >= 0 And CDbl(vMin) < MON_SEGUNDOS_ESPERA Then Exit Sub
 End If
 
 sNSU = CStr(SQLExecutaRetorno("SELECT TOP 1 ISNULL(UltimoNSU, 0) AS r FROM empresa", "r", 0))
@@ -135,6 +136,8 @@ vConf = sistNFe.retornocSitConf
 
 For i = 0 To qtReg - 1
    sChave = MON_Txt(vChave(i))
+   'diagnostico: tipo/chave de cada documento recebido (para achar nota que nao entra na lista)
+   MON_Log "  doc " & (i + 1) & "/" & qtReg & ": " & MON_Txt(vTipo(i)) & " " & sChave
    If Len(sChave) = 44 Then
       Select Case MON_Txt(vTipo(i))
       Case "resNFe"
@@ -156,7 +159,11 @@ For i = 0 To qtReg - 1
          'tpEvento em retornotpNF, descrição em retornoxNome, protocolo em retornocSitNFe, data em retornodhEmi
          sSQL = MON_SqlEvento(sChave, vTpNF(i), vNome(i), vSit(i), vEmi(i))
          If Len(sSQL) > 0 Then SQLExecuta sSQL
+      Case Else
+         MON_Log "  documento ignorado (tipo desconhecido): " & MON_Txt(vTipo(i)) & " " & sChave
       End Select
+   Else
+      MON_Log "  documento ignorado (chave com " & Len(sChave) & " caracteres): " & MON_Txt(vTipo(i))
    End If
 Next
 End Sub
