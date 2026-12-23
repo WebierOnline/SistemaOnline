@@ -54,26 +54,46 @@ Begin VB.Form Entrada_Estoque
       TabCaption(1)   =   "Consulta"
       TabPicture(1)   =   "Entrada_Estoque.frx":001C
       Tab(1).ControlEnabled=   0   'False
-      Tab(1).Control(0)=   "Frame3"
-      Tab(1).Control(1)=   "GridNotas"
-      Tab(1).Control(2)=   "lblSomaNota"
-      Tab(1).Control(3)=   "lblTotalNota"
-      Tab(1).Control(4)=   "Label9"
-      Tab(1).Control(5)=   "Label13"
-      Tab(1).Control(6)=   "Label12"
-      Tab(1).Control(7)=   "Label10"
-      Tab(1).Control(8)=   "Label17"
-      Tab(1).Control(9)=   "Label18"
-      Tab(1).Control(10)=   "Label22"
-      Tab(1).Control(11)=   "Label7"
-      Tab(1).Control(12)=   "Label8"
-      Tab(1).Control(13)=   "Label21"
-      Tab(1).Control(14)=   "Label20"
-      Tab(1).Control(15)=   "Label19"
-      Tab(1).Control(16)=   "Label16"
-      Tab(1).Control(17)=   "Label15"
-      Tab(1).Control(18)=   "Label11"
-      Tab(1).Control(19)=   "Label14"
+      Tab(1).Control(0)=   "Label14"
+      Tab(1).Control(0).Enabled=   0   'False
+      Tab(1).Control(1)=   "Label11"
+      Tab(1).Control(1).Enabled=   0   'False
+      Tab(1).Control(2)=   "Label15"
+      Tab(1).Control(2).Enabled=   0   'False
+      Tab(1).Control(3)=   "Label16"
+      Tab(1).Control(3).Enabled=   0   'False
+      Tab(1).Control(4)=   "Label19"
+      Tab(1).Control(4).Enabled=   0   'False
+      Tab(1).Control(5)=   "Label20"
+      Tab(1).Control(5).Enabled=   0   'False
+      Tab(1).Control(6)=   "Label21"
+      Tab(1).Control(6).Enabled=   0   'False
+      Tab(1).Control(7)=   "Label8"
+      Tab(1).Control(7).Enabled=   0   'False
+      Tab(1).Control(8)=   "Label7"
+      Tab(1).Control(8).Enabled=   0   'False
+      Tab(1).Control(9)=   "Label22"
+      Tab(1).Control(9).Enabled=   0   'False
+      Tab(1).Control(10)=   "Label18"
+      Tab(1).Control(10).Enabled=   0   'False
+      Tab(1).Control(11)=   "Label17"
+      Tab(1).Control(11).Enabled=   0   'False
+      Tab(1).Control(12)=   "Label10"
+      Tab(1).Control(12).Enabled=   0   'False
+      Tab(1).Control(13)=   "Label12"
+      Tab(1).Control(13).Enabled=   0   'False
+      Tab(1).Control(14)=   "Label13"
+      Tab(1).Control(14).Enabled=   0   'False
+      Tab(1).Control(15)=   "Label9"
+      Tab(1).Control(15).Enabled=   0   'False
+      Tab(1).Control(16)=   "lblTotalNota"
+      Tab(1).Control(16).Enabled=   0   'False
+      Tab(1).Control(17)=   "lblSomaNota"
+      Tab(1).Control(17).Enabled=   0   'False
+      Tab(1).Control(18)=   "GridNotas"
+      Tab(1).Control(18).Enabled=   0   'False
+      Tab(1).Control(19)=   "Frame3"
+      Tab(1).Control(19).Enabled=   0   'False
       Tab(1).ControlCount=   20
       Begin VB.Frame frmProdFracionado 
          Height          =   3675
@@ -314,9 +334,9 @@ Begin VB.Form Entrada_Estoque
          TabCaption(2)   =   "Parcelas e Transportes"
          TabPicture(2)   =   "Entrada_Estoque.frx":00A8
          Tab(2).ControlEnabled=   0   'False
-         Tab(2).Control(0)=   "Frame13"
+         Tab(2).Control(0)=   "Frame2"
          Tab(2).Control(1)=   "Frame18"
-         Tab(2).Control(2)=   "Frame2"
+         Tab(2).Control(2)=   "Frame13"
          Tab(2).ControlCount=   3
          Begin VB.Frame Frame13 
             Caption         =   "Informações"
@@ -2446,6 +2466,45 @@ Begin VB.Form Entrada_Estoque
             CHECK           =   0   'False
             VALUE           =   0   'False
          End
+         Begin ChamaleonBtn.chameleonButton cmdVerPreco 
+            Height          =   315
+            Left            =   1680
+            TabIndex        =   214
+            ToolTipText     =   "Adiciona"
+            Top             =   4740
+            Width           =   1635
+            _ExtentX        =   2884
+            _ExtentY        =   556
+            BTYPE           =   3
+            TX              =   "Exibir Precificação"
+            ENAB            =   -1  'True
+            BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            COLTYPE         =   1
+            FOCUSR          =   -1  'True
+            BCOL            =   12632256
+            BCOLO           =   12632256
+            FCOL            =   0
+            FCOLO           =   0
+            MCOL            =   12632256
+            MPTR            =   1
+            MICON           =   "Entrada_Estoque.frx":0A60
+            UMCOL           =   -1  'True
+            SOFT            =   0   'False
+            PICPOS          =   0
+            NGREY           =   0   'False
+            FX              =   0
+            HAND            =   0   'False
+            CHECK           =   0   'False
+            VALUE           =   0   'False
+         End
          Begin VB.Label lblProdutoCadastrado 
             Appearance      =   0  'Flat
             AutoSize        =   -1  'True
@@ -2735,8 +2794,8 @@ Begin VB.Form Entrada_Estoque
             FCOLO           =   0
             MCOL            =   12632256
             MPTR            =   1
-            MICON           =   "Entrada_Estoque.frx":0A60
-            PICN            =   "Entrada_Estoque.frx":0A7C
+            MICON           =   "Entrada_Estoque.frx":0A7C
+            PICN            =   "Entrada_Estoque.frx":0A98
             UMCOL           =   -1  'True
             SOFT            =   0   'False
             PICPOS          =   0
@@ -2775,8 +2834,8 @@ Begin VB.Form Entrada_Estoque
             FCOLO           =   0
             MCOL            =   12632256
             MPTR            =   1
-            MICON           =   "Entrada_Estoque.frx":0E16
-            PICN            =   "Entrada_Estoque.frx":0E32
+            MICON           =   "Entrada_Estoque.frx":0E32
+            PICN            =   "Entrada_Estoque.frx":0E4E
             UMCOL           =   -1  'True
             SOFT            =   0   'False
             PICPOS          =   0
@@ -2926,9 +2985,9 @@ Begin VB.Form Entrada_Estoque
                FCOLO           =   0
                MCOL            =   12632256
                MPTR            =   1
-               MICON           =   "Entrada_Estoque.frx":11CC
-               PICN            =   "Entrada_Estoque.frx":11E8
-               PICH            =   "Entrada_Estoque.frx":353B
+               MICON           =   "Entrada_Estoque.frx":11E8
+               PICN            =   "Entrada_Estoque.frx":1204
+               PICH            =   "Entrada_Estoque.frx":3557
                UMCOL           =   -1  'True
                SOFT            =   0   'False
                PICPOS          =   0
@@ -2967,9 +3026,9 @@ Begin VB.Form Entrada_Estoque
                FCOLO           =   0
                MCOL            =   12632256
                MPTR            =   1
-               MICON           =   "Entrada_Estoque.frx":588E
-               PICN            =   "Entrada_Estoque.frx":58AA
-               PICH            =   "Entrada_Estoque.frx":7BFD
+               MICON           =   "Entrada_Estoque.frx":58AA
+               PICN            =   "Entrada_Estoque.frx":58C6
+               PICH            =   "Entrada_Estoque.frx":7C19
                UMCOL           =   -1  'True
                SOFT            =   0   'False
                PICPOS          =   0
@@ -3140,8 +3199,8 @@ Begin VB.Form Entrada_Estoque
             FCOLO           =   0
             MCOL            =   12632256
             MPTR            =   1
-            MICON           =   "Entrada_Estoque.frx":9F50
-            PICN            =   "Entrada_Estoque.frx":9F6C
+            MICON           =   "Entrada_Estoque.frx":9F6C
+            PICN            =   "Entrada_Estoque.frx":9F88
             UMCOL           =   -1  'True
             SOFT            =   0   'False
             PICPOS          =   0
@@ -3179,8 +3238,8 @@ Begin VB.Form Entrada_Estoque
             FCOLO           =   0
             MCOL            =   12632256
             MPTR            =   1
-            MICON           =   "Entrada_Estoque.frx":A846
-            PICN            =   "Entrada_Estoque.frx":A862
+            MICON           =   "Entrada_Estoque.frx":A862
+            PICN            =   "Entrada_Estoque.frx":A87E
             UMCOL           =   -1  'True
             SOFT            =   0   'False
             PICPOS          =   0
@@ -3325,7 +3384,7 @@ Begin VB.Form Entrada_Estoque
             FCOLO           =   0
             MCOL            =   12632256
             MPTR            =   1
-            MICON           =   "Entrada_Estoque.frx":C5F4
+            MICON           =   "Entrada_Estoque.frx":C610
             UMCOL           =   -1  'True
             SOFT            =   0   'False
             PICPOS          =   0
@@ -3668,7 +3727,7 @@ Dim sSQL As String
 Dim r As ADODB.Recordset
 Dim Compra As Long
 Dim oCfg As ConfigItem
-   Dim url As String
+   Dim Url As String
    Dim chromePath As String
 
 'abrir site para consultar ncm
@@ -4135,8 +4194,8 @@ Dim totalRegistros As Long
 On Error GoTo ErrLoad
 
 RsOpen TbConsulta, "SELECT top(200) CodigoNota, NumeroNota, DataEmissao, RazaoSocial, ValorNota, " & _
-                    "(CASE WHEN Denegada = 1 THEN 'Denegada' ELSE (CASE WHEN Enviada = 1 AND Cancelada = 0 THEN 'RECEBIDA' ELSE (CASE WHEN Enviada = 1 AND Cancelada = 1 THEN 'Cancelada' ELSE 'Em Digitaaao' END) END) END) AS Status, " & _
-                    "(CASE WHEN (SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) < 1 THEN ' ' ELSE 'PENDÊNCIAS' END) AS SITUACAO,  " & _
+                    "ChavedeAcesso, " & _
+                    "(CASE WHEN EXISTS (SELECT 1 FROM a_pagar WHERE REF = CAST(EntradaEstoque_1.CodigoNota AS varchar(20)) AND DESCRICAO LIKE 'NF-e ' + RIGHT('000000' + CAST(EntradaEstoque_1.CodigoNota AS varchar(20)), 6) + ' - DUP:%') THEN 'SIM' ELSE 'NÃO' END) AS APagar, " & _
                     "(SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) AS vSomaPendencia  " & _
                     "FROM EntradaEstoque AS EntradaEstoque_1 order by CodigoNota desc"
 
@@ -4397,7 +4456,7 @@ End Sub
 Private Sub SomarProdutosNota()
 Dim sSQL As String, vTotal As Double
 
-On Error GoTo erro
+On Error GoTo Erro
 
     sSQL = "SELECT ISNULL(SUM(ValorTotalBruto), 0) r FROM EntradaEstoqueItens WHERE CodigoNota = " & Val(txtCodNota.Text)
     vTotal = SQLExecutaRetorno(sSQL, "r", 0)
@@ -4406,7 +4465,7 @@ On Error GoTo erro
     SQLExecuta sSQL
     
     Exit Sub
-erro:
+Erro:
 MsgBox "Erro no sistema: " & Err.Number & " - " & Err.Description, vbCritical, "SistemasNFe": Exit Sub
 End Sub
 
@@ -4701,7 +4760,7 @@ If cboFiltroNota.Text = "TODAS" Then
     cmdConNotaCal1.Visible = False
     cmdConNotaCal2.Visible = False
 ElseIf cboFiltroNota.Text = "NUM. NOTA" Then
-    lblConNotaNumNota.Caption = "Numero da Nota"
+    lblConNotaNumNota.Caption = "Num. NF:"
     lblConNotaNumNota.Visible = True
     txtConNotaNumNota.Visible = True
     txtConNotaNumNota.Width = 1875
@@ -4806,8 +4865,8 @@ End Sub
 
 
 Private Sub cmdDownloadXML_Click()
- Dim objNFe As snfe.Util, chaveNFe As String, rsEmpresa As New ADODB.Recordset
- Set objNFe = New snfe.Util
+ Dim objNFe As sNFE.Util, chaveNFe As String, rsEmpresa As New ADODB.Recordset
+ Set objNFe = New sNFE.Util
  
  RsOpen rsEmpresa, "SELECT * FROM Empresa"
  dirXML = rsEmpresa!DiretorioXML
@@ -4825,7 +4884,7 @@ Private Sub cmdDownloadXML_Click()
     
     If cStat = 138 Then
        NFeDataHora = objNFe.retDistDFeInt.dhResp
-       If Existe(xCaminhoXML) = True Then
+       If existe(xCaminhoXML) = True Then
            If ImportarXML(xCaminhoXML) Then CriarEntradaEstoque Compra
        End If
     ElseIf cStat = 137 Then
@@ -4865,14 +4924,14 @@ Dim sFirefox As String
 sUrl = "https://www.nfe.fazenda.gov.br/portal/consultaRecaptcha.aspx?tipoConsulta=resumo&tipoConteudo=7PhJ+gAVw2g="
 
 sChrome = "C:\Program Files\Google\Chrome\Application\chrome.exe"
-If Not Existe(sChrome) Then sChrome = "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"
+If Not existe(sChrome) Then sChrome = "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"
 
 sFirefox = "C:\Program Files\Mozilla Firefox\firefox.exe"
-If Not Existe(sFirefox) Then sFirefox = "C:\Program Files (x86)\Mozilla Firefox\firefox.exe"
+If Not existe(sFirefox) Then sFirefox = "C:\Program Files (x86)\Mozilla Firefox\firefox.exe"
 
-If Existe(sChrome) Then
+If existe(sChrome) Then
     ShellExecute hwnd, "open", sChrome, sUrl, vbNullString, conSwNo
-ElseIf Existe(sFirefox) Then
+ElseIf existe(sFirefox) Then
     ShellExecute hwnd, "open", sFirefox, sUrl, vbNullString, conSwNo
 Else
     ShellExecute hwnd, "open", sUrl, vbNullString, vbNullString, conSwNo
@@ -5350,7 +5409,7 @@ End Sub
 
 Sub FormatarGrid_Itens(rTabela As ADODB.Recordset)
 Dim i As Integer, j As Integer
-Dim x As Integer
+Dim X As Integer
 
 'O grid vai ser reconstruido do zero - qualquer linha destacada em vermelho
 'anteriormente (GridNotasItens_Click) nao existe mais nesse indice
@@ -5402,8 +5461,8 @@ With GridEntradaItens
     .TextMatrix(0, 18) = "ITEMXML"
 
    'colocar os cabeaalho em negrito
-   For x = 0 To .Cols - 1
-      .Col = x
+   For X = 0 To .Cols - 1
+      .Col = X
       .Row = 0
       .CellFontBold = True
    Next
@@ -5634,6 +5693,14 @@ If ShowMsg("Tem certeza que deseja alterar o NCM do produto: " & txtNCMExist.Tex
     dbData.Execute "UPDATE produtos SET NCM = '" & txtNCMSel.Text & "' WHERE (CODIGO = '" & txtCodProdExist.Text & "');"
     Call MostrarProdutoExistente
 End If
+End Sub
+
+Private Sub cmdVerPreco_Click()
+   If Val(txtCodNota.Text) = 0 Then
+      MsgBox "Abra uma nota para exibir a precificação.", vbInformation
+      Exit Sub
+   End If
+   Entrada_Precificacao.Mostrar Val(txtCodNota.Text)
 End Sub
 
 Private Sub cmdAtualProd_Click()
@@ -5950,42 +6017,42 @@ End If
 
 If cboFiltroNota.Text = "TODAS" Then
     RsOpen TbConsulta, "SELECT CodigoNota, NumeroNota, DataEmissao, RazaoSocial, ValorNota, " & _
-                    "(CASE WHEN Denegada = 1 THEN 'Denegada' ELSE (CASE WHEN Enviada = 1 AND Cancelada = 0 THEN 'RECEBIDA' ELSE (CASE WHEN Enviada = 1 AND Cancelada = 1 THEN 'Cancelada' ELSE 'Em Digitaaao' END) END) END) AS Status, " & _
-                    "(CASE WHEN (SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) < 1 THEN ' ' ELSE 'PENDÊNCIAS' END) AS SITUACAO,  " & _
+                    "ChavedeAcesso, " & _
+                    "(CASE WHEN EXISTS (SELECT 1 FROM a_pagar WHERE REF = CAST(EntradaEstoque_1.CodigoNota AS varchar(20)) AND DESCRICAO LIKE 'NF-e ' + RIGHT('000000' + CAST(EntradaEstoque_1.CodigoNota AS varchar(20)), 6) + ' - DUP:%') THEN 'SIM' ELSE 'NÃO' END) AS APagar, " & _
                     "(SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) AS vSomaPendencia  " & _
                     "FROM EntradaEstoque AS EntradaEstoque_1 " & _
                     "ORDER BY " & INDICE
     sSQL = "SELECT CodigoNota, NumeroNota, DataEmissao, RazaoSocial, ValorNota, " & _
-                        "(CASE WHEN Denegada = 1 THEN 'Denegada' ELSE (CASE WHEN Enviada = 1 AND Cancelada = 0 THEN 'RECEBIDA' ELSE (CASE WHEN Enviada = 1 AND Cancelada = 1 THEN 'Cancelada' ELSE 'Em Digitaaao' END) END) END) AS Status, " & _
-                        "(CASE WHEN (SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) < 1 THEN ' ' ELSE 'PENDÊNCIAS' END) AS SITUACAO,  " & _
+                        "ChavedeAcesso, " & _
+                        "(CASE WHEN EXISTS (SELECT 1 FROM a_pagar WHERE REF = CAST(EntradaEstoque_1.CodigoNota AS varchar(20)) AND DESCRICAO LIKE 'NF-e ' + RIGHT('000000' + CAST(EntradaEstoque_1.CodigoNota AS varchar(20)), 6) + ' - DUP:%') THEN 'SIM' ELSE 'NÃO' END) AS APagar, " & _
                         "(SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) AS vSomaPendencia  " & _
                         "FROM EntradaEstoque AS EntradaEstoque_1 " & _
                         "ORDER BY " & INDICE
 ElseIf cboFiltroNota.Text = "NUM. NOTA" Then
     If txtConNotaNumNota.Text = "" Then Exit Sub
     RsOpen TbConsulta, "SELECT CodigoNota, NumeroNota, DataEmissao, RazaoSocial, ValorNota, " & _
-                    "(CASE WHEN Denegada = 1 THEN 'Denegada' ELSE (CASE WHEN Enviada = 1 AND Cancelada = 0 THEN 'RECEBIDA' ELSE (CASE WHEN Enviada = 1 AND Cancelada = 1 THEN 'Cancelada' ELSE 'Em Digitaaao' END) END) END) AS Status, " & _
-                    "(CASE WHEN (SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) < 1 THEN ' ' ELSE 'PENDÊNCIAS' END) AS SITUACAO,  " & _
+                    "ChavedeAcesso, " & _
+                    "(CASE WHEN EXISTS (SELECT 1 FROM a_pagar WHERE REF = CAST(EntradaEstoque_1.CodigoNota AS varchar(20)) AND DESCRICAO LIKE 'NF-e ' + RIGHT('000000' + CAST(EntradaEstoque_1.CodigoNota AS varchar(20)), 6) + ' - DUP:%') THEN 'SIM' ELSE 'NÃO' END) AS APagar, " & _
                     "(SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) AS vSomaPendencia  " & _
                     "FROM EntradaEstoque AS EntradaEstoque_1 WHERE NumeroNota = " & txtConNotaNumNota & " " & _
                     "ORDER BY " & INDICE
     sSQL = "SELECT CodigoNota, NumeroNota, DataEmissao, RazaoSocial, ValorNota, " & _
-                        "(CASE WHEN Denegada = 1 THEN 'Denegada' ELSE (CASE WHEN Enviada = 1 AND Cancelada = 0 THEN 'RECEBIDA' ELSE (CASE WHEN Enviada = 1 AND Cancelada = 1 THEN 'Cancelada' ELSE 'Em Digitaaao' END) END) END) AS Status, " & _
-                        "(CASE WHEN (SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) < 1 THEN ' ' ELSE 'PENDÊNCIAS' END) AS SITUACAO,  " & _
+                        "ChavedeAcesso, " & _
+                        "(CASE WHEN EXISTS (SELECT 1 FROM a_pagar WHERE REF = CAST(EntradaEstoque_1.CodigoNota AS varchar(20)) AND DESCRICAO LIKE 'NF-e ' + RIGHT('000000' + CAST(EntradaEstoque_1.CodigoNota AS varchar(20)), 6) + ' - DUP:%') THEN 'SIM' ELSE 'NÃO' END) AS APagar, " & _
                         "(SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) AS vSomaPendencia  " & _
                         "FROM EntradaEstoque AS EntradaEstoque_1 WHERE NumeroNota = " & txtConNotaNumNota & " " & _
                         "ORDER BY " & INDICE
 ElseIf cboFiltroNota.Text = "CHAVE DE ACESSO" Then
     If txtConNotaNumNota.Text = "" Then Exit Sub
     RsOpen TbConsulta, "SELECT CodigoNota, NumeroNota, DataEmissao, RazaoSocial, ValorNota, ChavedeAcesso," & _
-                    "(CASE WHEN Denegada = 1 THEN 'Denegada' ELSE (CASE WHEN Enviada = 1 AND Cancelada = 0 THEN 'RECEBIDA' ELSE (CASE WHEN Enviada = 1 AND Cancelada = 1 THEN 'Cancelada' ELSE 'Em Digitaaao' END) END) END) AS Status, " & _
-                    "(CASE WHEN (SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) < 1 THEN ' ' ELSE 'PENDÊNCIAS' END) AS SITUACAO,  " & _
+                    "ChavedeAcesso, " & _
+                    "(CASE WHEN EXISTS (SELECT 1 FROM a_pagar WHERE REF = CAST(EntradaEstoque_1.CodigoNota AS varchar(20)) AND DESCRICAO LIKE 'NF-e ' + RIGHT('000000' + CAST(EntradaEstoque_1.CodigoNota AS varchar(20)), 6) + ' - DUP:%') THEN 'SIM' ELSE 'NÃO' END) AS APagar, " & _
                     "(SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) AS vSomaPendencia  " & _
                     "FROM EntradaEstoque AS EntradaEstoque_1 WHERE ChavedeAcesso = '" & txtConNotaNumNota & "' " & _
                     "ORDER BY " & INDICE
     sSQL = "SELECT CodigoNota, NumeroNota, DataEmissao, RazaoSocial, ValorNota, ChavedeAcesso, " & _
-                        "(CASE WHEN Denegada = 1 THEN 'Denegada' ELSE (CASE WHEN Enviada = 1 AND Cancelada = 0 THEN 'RECEBIDA' ELSE (CASE WHEN Enviada = 1 AND Cancelada = 1 THEN 'Cancelada' ELSE 'Em Digitaaao' END) END) END) AS Status, " & _
-                        "(CASE WHEN (SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) < 1 THEN ' ' ELSE 'PENDÊNCIAS' END) AS SITUACAO,  " & _
+                        "ChavedeAcesso, " & _
+                        "(CASE WHEN EXISTS (SELECT 1 FROM a_pagar WHERE REF = CAST(EntradaEstoque_1.CodigoNota AS varchar(20)) AND DESCRICAO LIKE 'NF-e ' + RIGHT('000000' + CAST(EntradaEstoque_1.CodigoNota AS varchar(20)), 6) + ' - DUP:%') THEN 'SIM' ELSE 'NÃO' END) AS APagar, " & _
                         "(SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) AS vSomaPendencia  " & _
                         "FROM EntradaEstoque AS EntradaEstoque_1 WHERE ChavedeAcesso = '" & txtConNotaNumNota & "' " & _
                         "ORDER BY " & INDICE
@@ -5993,28 +6060,28 @@ ElseIf cboFiltroNota.Text = "CHAVE DE ACESSO" Then
 ElseIf cboFiltroNota.Text = "FORNECEDOR" Then
     If txtConNotaCodCliente.Text = "" Then Exit Sub
     RsOpen TbConsulta, "SELECT CodigoNota, NumeroNota, DataEmissao, RazaoSocial, ValorNota, " & _
-                    "(CASE WHEN Denegada = 1 THEN 'Denegada' ELSE (CASE WHEN Enviada = 1 AND Cancelada = 0 THEN 'RECEBIDA' ELSE (CASE WHEN Enviada = 1 AND Cancelada = 1 THEN 'Cancelada' ELSE 'Em Digitaaao' END) END) END) AS Status, " & _
-                    "(CASE WHEN (SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) < 1 THEN ' ' ELSE 'PENDÊNCIAS' END) AS SITUACAO,  " & _
+                    "ChavedeAcesso, " & _
+                    "(CASE WHEN EXISTS (SELECT 1 FROM a_pagar WHERE REF = CAST(EntradaEstoque_1.CodigoNota AS varchar(20)) AND DESCRICAO LIKE 'NF-e ' + RIGHT('000000' + CAST(EntradaEstoque_1.CodigoNota AS varchar(20)), 6) + ' - DUP:%') THEN 'SIM' ELSE 'NÃO' END) AS APagar, " & _
                     "(SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) AS vSomaPendencia  " & _
                     "FROM EntradaEstoque AS EntradaEstoque_1 WHERE CodigoCorrentista = " & txtConNotaCodCliente.Text & " " & _
                     "ORDER BY " & INDICE
     sSQL = "SELECT CodigoNota, NumeroNota, DataEmissao, RazaoSocial, ValorNota, " & _
-                        "(CASE WHEN Denegada = 1 THEN 'Denegada' ELSE (CASE WHEN Enviada = 1 AND Cancelada = 0 THEN 'RECEBIDA' ELSE (CASE WHEN Enviada = 1 AND Cancelada = 1 THEN 'Cancelada' ELSE 'Em Digitaaao' END) END) END) AS Status, " & _
-                        "(CASE WHEN (SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) < 1 THEN ' ' ELSE 'PENDÊNCIAS' END) AS SITUACAO,  " & _
+                        "ChavedeAcesso, " & _
+                        "(CASE WHEN EXISTS (SELECT 1 FROM a_pagar WHERE REF = CAST(EntradaEstoque_1.CodigoNota AS varchar(20)) AND DESCRICAO LIKE 'NF-e ' + RIGHT('000000' + CAST(EntradaEstoque_1.CodigoNota AS varchar(20)), 6) + ' - DUP:%') THEN 'SIM' ELSE 'NÃO' END) AS APagar, " & _
                         "(SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) AS vSomaPendencia  " & _
                         "FROM EntradaEstoque AS EntradaEstoque_1 WHERE CodigoCorrentista = " & txtConNotaCodCliente.Text & " " & _
                         "ORDER BY " & INDICE
 ElseIf cboFiltroNota.Text = "PERIODO" Then
     If mskConNotaInicial.Text = "" Then Exit Sub
     RsOpen TbConsulta, "SELECT CodigoNota, NumeroNota, DataEmissao, RazaoSocial, ValorNota, " & _
-                    "(CASE WHEN Denegada = 1 THEN 'Denegada' ELSE (CASE WHEN Enviada = 1 AND Cancelada = 0 THEN 'RECEBIDA' ELSE (CASE WHEN Enviada = 1 AND Cancelada = 1 THEN 'Cancelada' ELSE 'Em Digitaaao' END) END) END) AS Status, " & _
-                    "(CASE WHEN (SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) < 1 THEN ' ' ELSE 'PENDÊNCIAS' END) AS SITUACAO,  " & _
+                    "ChavedeAcesso, " & _
+                    "(CASE WHEN EXISTS (SELECT 1 FROM a_pagar WHERE REF = CAST(EntradaEstoque_1.CodigoNota AS varchar(20)) AND DESCRICAO LIKE 'NF-e ' + RIGHT('000000' + CAST(EntradaEstoque_1.CodigoNota AS varchar(20)), 6) + ' - DUP:%') THEN 'SIM' ELSE 'NÃO' END) AS APagar, " & _
                     "(SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) AS vSomaPendencia  " & _
                     "FROM EntradaEstoque AS EntradaEstoque_1 WHERE (DataEmissao >= CONVERT(DATETIME, '" & Format(mskConNotaInicial.Text, ocDATA) & "', 103)) AND (DataEmissao <= CONVERT(DATETIME, '" & Format(mskConNotaFinal.Text, ocDATA) & "', 103)) " & _
                     "ORDER BY " & INDICE
     sSQL = "SELECT CodigoNota, NumeroNota, DataEmissao, RazaoSocial, ValorNota, " & _
-                        "(CASE WHEN Denegada = 1 THEN 'Denegada' ELSE (CASE WHEN Enviada = 1 AND Cancelada = 0 THEN 'RECEBIDA' ELSE (CASE WHEN Enviada = 1 AND Cancelada = 1 THEN 'Cancelada' ELSE 'Em Digitaaao' END) END) END) AS Status, " & _
-                        "(CASE WHEN (SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) < 1 THEN ' ' ELSE 'PENDÊNCIAS' END) AS SITUACAO,  " & _
+                        "ChavedeAcesso, " & _
+                        "(CASE WHEN EXISTS (SELECT 1 FROM a_pagar WHERE REF = CAST(EntradaEstoque_1.CodigoNota AS varchar(20)) AND DESCRICAO LIKE 'NF-e ' + RIGHT('000000' + CAST(EntradaEstoque_1.CodigoNota AS varchar(20)), 6) + ' - DUP:%') THEN 'SIM' ELSE 'NÃO' END) AS APagar, " & _
                         "(SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) AS vSomaPendencia  " & _
                         "FROM EntradaEstoque AS EntradaEstoque_1 WHERE (DataEmissao >= CONVERT(DATETIME, '" & Format(mskConNotaInicial.Text, ocDATA) & "', 103)) AND (DataEmissao <= CONVERT(DATETIME, '" & Format(mskConNotaFinal.Text, ocDATA) & "', 103)) " & _
                         "ORDER BY " & INDICE
@@ -6057,13 +6124,13 @@ Else
 End If
 
     RsOpen TbConsulta, "SELECT CodigoNota, NumeroNota, DataEmissao, RazaoSocial, ValorNota, " & _
-                    "(CASE WHEN Denegada = 1 THEN 'Denegada' ELSE (CASE WHEN Enviada = 1 AND Cancelada = 0 THEN 'RECEBIDA' ELSE (CASE WHEN Enviada = 1 AND Cancelada = 1 THEN 'Cancelada' ELSE 'Em Digitaaao' END) END) END) AS Status, " & _
-                    "(CASE WHEN (SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) < 1 THEN ' ' ELSE 'PENDÊNCIAS' END) AS SITUACAO,  " & _
+                    "ChavedeAcesso, " & _
+                    "(CASE WHEN EXISTS (SELECT 1 FROM a_pagar WHERE REF = CAST(EntradaEstoque_1.CodigoNota AS varchar(20)) AND DESCRICAO LIKE 'NF-e ' + RIGHT('000000' + CAST(EntradaEstoque_1.CodigoNota AS varchar(20)), 6) + ' - DUP:%') THEN 'SIM' ELSE 'NÃO' END) AS APagar, " & _
                     "(SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) AS vSomaPendencia  " & _
                     "FROM EntradaEstoque AS EntradaEstoque_1 WHERE " & vWhere & " AND (YEAR(DataEmissao) = " & cboConNotaAno & ") order by CodigoNota desc"
     sSQL = "SELECT CodigoNota, NumeroNota, DataEmissao, RazaoSocial, ValorNota, " & _
-                        "(CASE WHEN Denegada = 1 THEN 'Denegada' ELSE (CASE WHEN Enviada = 1 AND Cancelada = 0 THEN 'RECEBIDA' ELSE (CASE WHEN Enviada = 1 AND Cancelada = 1 THEN 'Cancelada' ELSE 'Em Digitaaao' END) END) END) AS Status, " & _
-                        "(CASE WHEN (SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) < 1 THEN ' ' ELSE 'PENDÊNCIAS' END) AS SITUACAO,  " & _
+                        "ChavedeAcesso, " & _
+                        "(CASE WHEN EXISTS (SELECT 1 FROM a_pagar WHERE REF = CAST(EntradaEstoque_1.CodigoNota AS varchar(20)) AND DESCRICAO LIKE 'NF-e ' + RIGHT('000000' + CAST(EntradaEstoque_1.CodigoNota AS varchar(20)), 6) + ' - DUP:%') THEN 'SIM' ELSE 'NÃO' END) AS APagar, " & _
                         "(SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) AS vSomaPendencia  " & _
                         "FROM EntradaEstoque AS EntradaEstoque_1 WHERE " & vWhere & " AND (YEAR(DataEmissao) = " & cboConNotaAno & ") order by CodigoNota desc"
 End If
@@ -6338,7 +6405,7 @@ With dlgArquivo                                  'vamos apresentar dilogo para p
  .flags = OFN_CREATEPROMPT                       'se nao existir, poderemos criar?
  .ShowOpen
  vgRetVal$ = .FileName                           'arquivo a capturado
- If Existe(vgRetVal$) Then
+ If existe(vgRetVal$) Then
     If vgRetVal$ = "" Then
         Exit Sub
     Else
@@ -6385,7 +6452,7 @@ Frm_NF.Tab = 0
 End Sub
 
 Public Function ImportarXML(arqXML As String) As Boolean
-Dim CNPJ As String, CPF As String, tipoEmp As Integer
+Dim cnpj As String, CPF As String, tipoEmp As Integer
 Dim sDiagXML As String   'diagnostico temporario (mod57): campos fiscais que nao vieram do XML
 sDiagXML = ""
 Dim cstpis As String, cstcofins As String, csticms As String, cstipi As String, cEAN As String
@@ -6486,21 +6553,21 @@ On Error Resume Next
 
 'Trata da Mascara Cnpj\cpf
 'CNPJ = Retira(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/CNPJ").Item(0).Text, "./-", UM_A_UM) 'desmarquei
-CNPJ = XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/CNPJ").item(0).Text
+cnpj = XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/CNPJ").item(0).Text
 
-If Len(CNPJ) < 14 Then
-   CPF = Mid(CNPJ, 1, 3) & "." & Mid(CNPJ, 4, 3) & "." & Mid(CNPJ, 7, 3) & "-" & Mid(CNPJ, 10, 2) 'desmarquei
+If Len(cnpj) < 14 Then
+   CPF = Mid(cnpj, 1, 3) & "." & Mid(cnpj, 4, 3) & "." & Mid(cnpj, 7, 3) & "-" & Mid(cnpj, 10, 2) 'desmarquei
    'CPF = CNPJ
-   CNPJ = ""
+   cnpj = ""
    tipoEmp = 0
    'Monta String SQL
    str_sql = "Select * from fornecedor where CPF = '" & CPF & "'"
-ElseIf Len(CNPJ) = 14 Then
-   CNPJ = Mid(CNPJ, 1, 2) & "." & Mid(CNPJ, 3, 3) & "." & Mid(CNPJ, 6, 3) & "/" & Mid(CNPJ, 9, 4) & "-" & Mid(CNPJ, 13, 2) 'desmarquei
+ElseIf Len(cnpj) = 14 Then
+   cnpj = Mid(cnpj, 1, 2) & "." & Mid(cnpj, 3, 3) & "." & Mid(cnpj, 6, 3) & "/" & Mid(cnpj, 9, 4) & "-" & Mid(cnpj, 13, 2) 'desmarquei
    'CNPJ = CNPJ
    tipoEmp = 1
    'Monta String SQL
-   str_sql = "Select * from fornecedor where CPF = '" & CNPJ & "'"
+   str_sql = "Select * from fornecedor where CPF = '" & cnpj & "'"
 End If
 
 'Filta no BD
@@ -6537,7 +6604,7 @@ If Fornecedores.RecordCount = 0 Then
     varRAZAOForn = Replace(Left(UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/xNome").item(0).Text), 35), "'", "''")
     varFantasiaFor = Replace(Left(UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/xFant").item(0).Text), 35), "'", "''")
     If tipoEmp = 0 Then varCNPJforn = CPF
-    If tipoEmp = 1 Then varCNPJforn = CNPJ
+    If tipoEmp = 1 Then varCNPJforn = cnpj
     varIEforn = XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/IE").item(0).Text
     varENDERECOforn = Replace(Left(UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/xLgr").item(0).Text), 40), "'", "''")
     varNUMforn = Val(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/nro").item(0).Text)
@@ -6711,7 +6778,7 @@ End If
    
    'Compras_XML!CNPJ_CPF = UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/CNPJ").Item(0).Text)
    If tipoEmp = 0 Then Compras_XML!CNPJ_CPF = CPF
-   If tipoEmp = 1 Then Compras_XML!CNPJ_CPF = CNPJ
+   If tipoEmp = 1 Then Compras_XML!CNPJ_CPF = cnpj
    
    Compras_XML!logradouro = UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/xLgr").item(0).Text)
    Compras_XML!Numero = UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/nro").item(0).Text)
@@ -8175,8 +8242,8 @@ pulaParcelas:
    vDirBaseXML = IIf(Right(vDirBaseXML, 1) = "\", Left(vDirBaseXML, Len(vDirBaseXML) - 1), vDirBaseXML)
    vAnoMesEntrada = Left(vDataEmissaoXML, 4) & Mid(vDataEmissaoXML, 6, 2)
    vPastaEntradasXML = vDirBaseXML & "\EntradasXML\" & vAnoMesEntrada
-   If Not Existe(vDirBaseXML & "\EntradasXML") Then MkDir vDirBaseXML & "\EntradasXML"
-   If Not Existe(vPastaEntradasXML) Then MkDir vPastaEntradasXML
+   If Not existe(vDirBaseXML & "\EntradasXML") Then MkDir vDirBaseXML & "\EntradasXML"
+   If Not existe(vPastaEntradasXML) Then MkDir vPastaEntradasXML
    vNomeArqEntrada = Mid(arqXML, InStrRev(arqXML, "\") + 1)
    FileCopy arqXML, vPastaEntradasXML & "\" & vNomeArqEntrada
    If Err.Number <> 0 Then
@@ -8219,7 +8286,7 @@ varCodFornecedor = SQLExecutaRetorno("SELECT ISNULL(MAX(Codigo),0) r FROM fornec
 varRAZAOForn = Left(UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/xNome").item(0).Text), 35)
 varFantasiaFor = Left(UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/xFant").item(0).Text), 35)
 If tipoEmp = 0 Then varCNPJforn = CPF
-If tipoEmp = 1 Then varCNPJforn = CNPJ
+If tipoEmp = 1 Then varCNPJforn = cnpj
 varIEforn = XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/IE").item(0).Text
 varENDERECOforn = Left(UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/xLgr").item(0).Text), 40) & ", " & Left(UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/nro").item(0).Text), 8)
 varBairroforn = Left(UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/xBairro").item(0).Text), 20)
@@ -8259,8 +8326,8 @@ dbData.Execute (sSQL)
    Fornecedores!Codigo = Codigo_fornecedor
    Fornecedores!Razao = Left(UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/xNome").item(0).Text), 35)
    Fornecedores!Fantasia = Left(UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/xFant").item(0).Text), 35)
-   If tipoEmp = 0 Then Fornecedores!CNPJ = CPF
-   If tipoEmp = 1 Then Fornecedores!CNPJ = CNPJ
+   If tipoEmp = 0 Then Fornecedores!cnpj = CPF
+   If tipoEmp = 1 Then Fornecedores!cnpj = cnpj
    Fornecedores!IE = XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/IE").item(0).Text
    Fornecedores!Endereco = Left(UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/xLgr").item(0).Text), 40) & ", " & Left(UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/nro").item(0).Text), 8)
    Fornecedores!Bairro = Left(UCase(XMLDOC.getElementsByTagName("nfeProc/NFe/infNFe/emit/enderEmit/xBairro").item(0).Text), 20)
@@ -8475,113 +8542,113 @@ End Sub
 
 
 Private Sub Menu_Ajuda_Adicionar_Click()
-url = "https://www.youtube.com/watch?v=AXeWQvyTLxU&rel=0&mute=1&autoplay=1"
+Url = "https://www.youtube.com/watch?v=AXeWQvyTLxU&rel=0&mute=1&autoplay=1"
 
 chromePath = "C:\Program Files\Google\Chrome\Application\chrome.exe"
-If Not Existe(chromePath) Then
+If Not existe(chromePath) Then
    chromePath = "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"
 End If
 
-If Existe(chromePath) Then
-   Shell Chr(34) & chromePath & Chr(34) & " --app=" & Chr(34) & url & Chr(34) & " --start-fullscreen", vbNormalFocus
+If existe(chromePath) Then
+   Shell Chr(34) & chromePath & Chr(34) & " --app=" & Chr(34) & Url & Chr(34) & " --start-fullscreen", vbNormalFocus
 Else
-   ShellExecute Me.hwnd, "open", url, vbNullString, vbNullString, conSwNormal
+   ShellExecute Me.hwnd, "open", Url, vbNullString, vbNullString, conSwNormal
 End If
 
 End Sub
 
 Private Sub Menu_Ajuda_BaixarXML1_Click()
-url = "https://www.youtube.com/watch?v=A48N8kGpt9U&rel=0&mute=1&autoplay=1"
+Url = "https://www.youtube.com/watch?v=A48N8kGpt9U&rel=0&mute=1&autoplay=1"
 
 chromePath = "C:\Program Files\Google\Chrome\Application\chrome.exe"
-If Not Existe(chromePath) Then
+If Not existe(chromePath) Then
    chromePath = "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"
 End If
 
-If Existe(chromePath) Then
-   Shell Chr(34) & chromePath & Chr(34) & " --app=" & Chr(34) & url & Chr(34) & " --start-fullscreen", vbNormalFocus
+If existe(chromePath) Then
+   Shell Chr(34) & chromePath & Chr(34) & " --app=" & Chr(34) & Url & Chr(34) & " --start-fullscreen", vbNormalFocus
 Else
-   ShellExecute Me.hwnd, "open", url, vbNullString, vbNullString, conSwNormal
+   ShellExecute Me.hwnd, "open", Url, vbNullString, vbNullString, conSwNormal
 End If
 End Sub
 
 Private Sub Menu_Ajuda_Cadastro_Click()
-url = "https://www.youtube.com/watch?v=9mybCczNsbw&rel=0&mute=1&autoplay=1"
+Url = "https://www.youtube.com/watch?v=9mybCczNsbw&rel=0&mute=1&autoplay=1"
 
 chromePath = "C:\Program Files\Google\Chrome\Application\chrome.exe"
-If Not Existe(chromePath) Then
+If Not existe(chromePath) Then
    chromePath = "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"
 End If
 
-If Existe(chromePath) Then
-   Shell Chr(34) & chromePath & Chr(34) & " --app=" & Chr(34) & url & Chr(34) & " --start-fullscreen", vbNormalFocus
+If existe(chromePath) Then
+   Shell Chr(34) & chromePath & Chr(34) & " --app=" & Chr(34) & Url & Chr(34) & " --start-fullscreen", vbNormalFocus
 Else
-   ShellExecute Me.hwnd, "open", url, vbNullString, vbNullString, conSwNormal
+   ShellExecute Me.hwnd, "open", Url, vbNullString, vbNullString, conSwNormal
 End If
 
 End Sub
 
 Private Sub Menu_Ajuda_ConsultaNota_Click()
-url = "https://www.youtube.com/watch?v=wb86FSpnGsU&rel=0&mute=1&autoplay=1"
+Url = "https://www.youtube.com/watch?v=wb86FSpnGsU&rel=0&mute=1&autoplay=1"
 
 chromePath = "C:\Program Files\Google\Chrome\Application\chrome.exe"
-If Not Existe(chromePath) Then
+If Not existe(chromePath) Then
    chromePath = "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"
 End If
 
-If Existe(chromePath) Then
-   Shell Chr(34) & chromePath & Chr(34) & " --app=" & Chr(34) & url & Chr(34) & " --start-fullscreen", vbNormalFocus
+If existe(chromePath) Then
+   Shell Chr(34) & chromePath & Chr(34) & " --app=" & Chr(34) & Url & Chr(34) & " --start-fullscreen", vbNormalFocus
 Else
-   ShellExecute Me.hwnd, "open", url, vbNullString, vbNullString, conSwNormal
+   ShellExecute Me.hwnd, "open", Url, vbNullString, vbNullString, conSwNormal
 End If
 
 End Sub
 
 Private Sub Menu_Ajuda_LerXML_Click()
-url = "https://www.youtube.com/watch?v=t5wuxSzL9yc&rel=0&mute=1&autoplay=1"
+Url = "https://www.youtube.com/watch?v=t5wuxSzL9yc&rel=0&mute=1&autoplay=1"
 
 chromePath = "C:\Program Files\Google\Chrome\Application\chrome.exe"
-If Not Existe(chromePath) Then
+If Not existe(chromePath) Then
    chromePath = "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"
 End If
 
-If Existe(chromePath) Then
-   Shell Chr(34) & chromePath & Chr(34) & " --app=" & Chr(34) & url & Chr(34) & " --start-fullscreen", vbNormalFocus
+If existe(chromePath) Then
+   Shell Chr(34) & chromePath & Chr(34) & " --app=" & Chr(34) & Url & Chr(34) & " --start-fullscreen", vbNormalFocus
 Else
-   ShellExecute Me.hwnd, "open", url, vbNullString, vbNullString, conSwNormal
+   ShellExecute Me.hwnd, "open", Url, vbNullString, vbNullString, conSwNormal
 End If
 
 End Sub
 
 
 Private Sub Menu_Ajuda_Remover_Click()
-url = "https://www.youtube.com/watch?v=xGiJX3LR8BY&rel=0&mute=1&autoplay=1"
+Url = "https://www.youtube.com/watch?v=xGiJX3LR8BY&rel=0&mute=1&autoplay=1"
 
 chromePath = "C:\Program Files\Google\Chrome\Application\chrome.exe"
-If Not Existe(chromePath) Then
+If Not existe(chromePath) Then
    chromePath = "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"
 End If
 
-If Existe(chromePath) Then
-   Shell Chr(34) & chromePath & Chr(34) & " --app=" & Chr(34) & url & Chr(34) & " --start-fullscreen", vbNormalFocus
+If existe(chromePath) Then
+   Shell Chr(34) & chromePath & Chr(34) & " --app=" & Chr(34) & Url & Chr(34) & " --start-fullscreen", vbNormalFocus
 Else
-   ShellExecute Me.hwnd, "open", url, vbNullString, vbNullString, conSwNormal
+   ShellExecute Me.hwnd, "open", Url, vbNullString, vbNullString, conSwNormal
 End If
 
 End Sub
 
 Private Sub Menu_Ajuda_Vincular_Click()
-url = "https://www.youtube.com/watch?v=ZqqxJ31Yx24&rel=0&mute=1&autoplay=1"
+Url = "https://www.youtube.com/watch?v=ZqqxJ31Yx24&rel=0&mute=1&autoplay=1"
 
 chromePath = "C:\Program Files\Google\Chrome\Application\chrome.exe"
-If Not Existe(chromePath) Then
+If Not existe(chromePath) Then
    chromePath = "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"
 End If
 
-If Existe(chromePath) Then
-   Shell Chr(34) & chromePath & Chr(34) & " --app=" & Chr(34) & url & Chr(34) & " --start-fullscreen", vbNormalFocus
+If existe(chromePath) Then
+   Shell Chr(34) & chromePath & Chr(34) & " --app=" & Chr(34) & Url & Chr(34) & " --start-fullscreen", vbNormalFocus
 Else
-   ShellExecute Me.hwnd, "open", url, vbNullString, vbNullString, conSwNormal
+   ShellExecute Me.hwnd, "open", Url, vbNullString, vbNullString, conSwNormal
 End If
 
 End Sub
@@ -9246,13 +9313,13 @@ End Sub
 
 
 Private Sub txtnumnota_KeyPress(KeyAscii As Integer)
-On Error GoTo erro
+On Error GoTo Erro
 If KeyAscii = 8 Then
 ElseIf KeyAscii < Asc("0") Or KeyAscii > Asc("9") Then
 KeyAscii = 0
 End If
 Exit Sub
-erro:
+Erro:
 MsgBox "Erro no sistema: " & Err.Number & " - " & Err.Description, vbCritical, "Online Commerce": Exit Sub
 End Sub
 
@@ -9288,84 +9355,58 @@ Private Function MostraStatus_F9() As String
 End Function
 
 Private Sub LimparGridNotas()
-Dim i As Integer, j As Integer
-
+Dim i As Integer
 With GridNotas
    .Visible = False
    .Redraw = False
    
    .Clear
-   .Cols = 9
+   .Cols = 10
    .rows = 2
    
+   'colunas: 1 = CodigoNota (oculta, usada no duplo clique) | ORIGEM | EMISSÃO | NUM NF | CHAVE | FORNECEDOR | VALOR | À PAGAR | PENDÊNCIAS
    .ColWidth(0) = 0
    .ColWidth(1) = 0
    .ColWidth(2) = 1000
-   .ColWidth(3) = 1100
-   .ColWidth(4) = 4700
-   .ColWidth(5) = 1100
-   .ColWidth(6) = 1350
-   .ColWidth(7) = 1350
-   .ColWidth(8) = 1350
+   .ColWidth(3) = 1000
+   .ColWidth(4) = 900
+   .ColWidth(5) = 4150
+   .ColWidth(6) = 4850
+   .ColWidth(7) = 950
+   .ColWidth(8) = 1000
+   .ColWidth(9) = 1300
    
-   'CodigoNota, NumeroNota, DataEmissao, NaturezaOperacao, RazaoSocial, ValorNota
    .TextMatrix(0, 1) = "CÓD"
-   .TextMatrix(0, 2) = "NUM NF"
+   .TextMatrix(0, 2) = "ORIGEM"
    .TextMatrix(0, 3) = "EMISSÃO"
-   .TextMatrix(0, 4) = "FORNECEDOR"
-   .TextMatrix(0, 5) = "VALOR"
-   .TextMatrix(0, 6) = "STATUS"
-   .TextMatrix(0, 7) = "SITUAÇÃO"
-   .TextMatrix(0, 8) = "PENDÊNCIAS"
+   .TextMatrix(0, 4) = "NUM NF"
+   .TextMatrix(0, 5) = "CHAVE"
+   .TextMatrix(0, 6) = "FORNECEDOR"
+   .TextMatrix(0, 7) = "VALOR"
+   .TextMatrix(0, 8) = "À PAGAR"
+   .TextMatrix(0, 9) = "PENDÊNCIAS"
    
-   'colocar os cabeaalho em negrito
+   'colocar os cabecalhos em negrito e centralizados
    For i = 0 To .Cols - 1
-      .Col = i
       .Row = 0
+      .Col = i
       .CellFontBold = True
-   Next
-   
-   'centralizar o titulo
-   For i = 0 To .Cols - 1
-      .Row = 0
-      .Col = i
       .CellAlignment = flexAlignCenterCenter
    Next
    
-   i = 1
-   
-   'ALINHAMENTO
    .ColAlignment(0) = 1
-   .ColAlignment(1) = 1
-   .ColAlignment(2) = 1
-   .ColAlignment(3) = 1
+   .ColAlignment(1) = 6
+   .ColAlignment(2) = 4
+   .ColAlignment(3) = 4
    .ColAlignment(4) = 1
-   .ColAlignment(5) = 6
-   .ColAlignment(6) = 2
-   .ColAlignment(7) = 1
-   .ColAlignment(8) = 1
+   .ColAlignment(5) = 1
+   .ColAlignment(6) = 1
+   .ColAlignment(7) = 6
+   .ColAlignment(8) = 4
+   .ColAlignment(9) = 6
    
-   .rows = .rows - 1
-   
-   'MUDAR COR DE FONTE DA COLUNA
-   For i = 1 To .rows - 1
-      .Row = i
-      .Col = 2
-      .CellFontBold = True
-   Next
-   
-   'MUDAR COR DE FONTE DA COLUNA
-   For i = 1 To .rows - 1
-      .Row = i
-      .Col = 3
-      .CellForeColor = &HC0&
-      .CellFontBold = True
-   Next
-           
-  'GridNotas.ColWidth(0) = 400
-   'GridNotas.Rows = 11
    GridNotas.Col = 0
-         
+   
    .Visible = True
    .Redraw = True
 End With
@@ -9461,75 +9502,25 @@ Dim i As Integer, j As Integer
 Dim sMonitor As String
 sMonitor = ListaNotasMonitor()
 
+'cabecalho, larguras e alinhamento: iguais aos de LimparGridNotas
+LimparGridNotas
+
 With GridNotas
    .Visible = False
    .Redraw = False
    
-   .Clear
-   .Cols = 10
-   .rows = 2
-   
-   .ColWidth(0) = 0
-   .ColWidth(1) = 0
-   .ColWidth(2) = 1000
-   .ColWidth(3) = 1100
-   .ColWidth(4) = 3800
-   .ColWidth(5) = 1100
-   .ColWidth(6) = 1350
-   .ColWidth(7) = 1350
-   .ColWidth(8) = 1350
-   .ColWidth(9) = 900
-   
-   'CodigoNota, NumeroNota, DataEmissao, NaturezaOperacao, RazaoSocial, ValorNota
-   .TextMatrix(0, 1) = "CÓD"
-   .TextMatrix(0, 2) = "NUM NF"
-   .TextMatrix(0, 3) = "EMISSÃO"
-   .TextMatrix(0, 4) = "FORNECEDOR"
-   .TextMatrix(0, 5) = "VALOR"
-   .TextMatrix(0, 6) = "STATUS"
-   .TextMatrix(0, 7) = "SITUAÇÃO"
-   .TextMatrix(0, 8) = "PENDÊNCIAS"
-   .TextMatrix(0, 9) = "ORIGEM"
-   
-   'colocar os cabeaalho em negrito
-   For i = 0 To .Cols - 1
-      .Col = i
-      .Row = 0
-      .CellFontBold = True
-   Next
-   
-   'centralizar o titulo
-   For i = 0 To .Cols - 1
-      .Row = 0
-      .Col = i
-      .CellAlignment = flexAlignCenterCenter
-   Next
-   
    i = 1
-   
-   'ALINHAMENTO
-   .ColAlignment(0) = 1
-   .ColAlignment(1) = 6
-   .ColAlignment(2) = 1
-   .ColAlignment(3) = 4
-   .ColAlignment(4) = 1
-   .ColAlignment(5) = 6
-   .ColAlignment(6) = 4
-   .ColAlignment(7) = 4
-   .ColAlignment(8) = 6
-   .ColAlignment(9) = 4
-   
    If Not rTabela Is Nothing Then
       Do While Not rTabela.EOF
          .TextMatrix(.rows - 1, 1) = rTabela("CodigoNota")
-         .TextMatrix(.rows - 1, 2) = Format(rTabela("NumeroNota"), "000000")
+         .TextMatrix(.rows - 1, 2) = IIf(InStr(1, sMonitor, "|" & rTabela("CodigoNota") & "|") > 0, "MONITOR", "MANUAL")
          .TextMatrix(.rows - 1, 3) = Format(rTabela("DataEmissao"), "dd/mm/yy")
-         .TextMatrix(.rows - 1, 4) = rTabela("RazaoSocial")
-         .TextMatrix(.rows - 1, 5) = Format(rTabela("ValorNota"), ocMONEY)
-         .TextMatrix(.rows - 1, 6) = rTabela("Status")
-         .TextMatrix(.rows - 1, 7) = rTabela("SITUACAO")
-         .TextMatrix(.rows - 1, 8) = rTabela("VSOMAPENDENCIA")
-         .TextMatrix(.rows - 1, 9) = IIf(InStr(1, sMonitor, "|" & rTabela("CodigoNota") & "|") > 0, "MONITOR", "MANUAL")
+         .TextMatrix(.rows - 1, 4) = Format(rTabela("NumeroNota"), "000000")
+         .TextMatrix(.rows - 1, 5) = "" & rTabela("ChavedeAcesso")
+         .TextMatrix(.rows - 1, 6) = "" & rTabela("RazaoSocial")
+         .TextMatrix(.rows - 1, 7) = Format(rTabela("ValorNota"), ocMONEY)
+         .TextMatrix(.rows - 1, 8) = "" & rTabela("APagar")
+         .TextMatrix(.rows - 1, 9) = rTabela("VSOMAPENDENCIA")
          rTabela.MoveNext
          .rows = .rows + 1
          i = i + 1
@@ -9537,47 +9528,45 @@ With GridNotas
    End If
    
    .rows = .rows - 1
+   If .rows < 2 Then .rows = 2
 
-   'nota importada sozinha pelo monitor de NF-e: ORIGEM em azul
    For i = 1 To .rows - 1
-      If .TextMatrix(i, 9) = "MONITOR" Then
-         .Row = i
-         .Col = 9
+      .Row = i
+      'zebra: linha branca e linha cinza claro
+      For j = 2 To .Cols - 1
+         .Col = j
+         .CellBackColor = IIf(i Mod 2 = 0, &HE0E0E0, &HFFFFFF)
+      Next
+      'ORIGEM: nota importada sozinha pelo monitor de NF-e em azul
+      .Col = 2
+      If .TextMatrix(i, 2) = "MONITOR" Then
          .CellForeColor = &HC00000
          .CellFontBold = True
       End If
-   Next
-   
-   'MUDAR COR DE FONTE DA COLUNA
-   For i = 1 To .rows - 1
-      .Row = i
-      .Col = 2
+      'NUM NF em negrito
+      .Col = 4
       .CellFontBold = True
-   Next
-   
-   'MUDAR COR DE FONTE DA COLUNA
-   For i = 1 To .rows - 1
-      .Row = i
-      .Col = 3
-      .CellForeColor = &HC0&
-      .CellFontBold = True
+      'PENDENCIAS em vermelho quando houver item ainda nao adicionado ao estoque
+      .Col = 9
+      If Val(.TextMatrix(i, 9)) > 0 Then
+         .CellForeColor = &HC0&
+         .CellFontBold = True
+      End If
    Next
            
-  'GridNotas.ColWidth(0) = 400
-   'GridNotas.Rows = 11
    GridNotas.Col = 0
          
    .Visible = True
    .Redraw = True
 End With
 
-lblSomaNota.Caption = Format(SomaGrid(GridNotas, 5), ocMONEY)
+lblSomaNota.Caption = Format(SomaGrid(GridNotas, 7), ocMONEY)
 End Sub
 
 'Entradas importadas pelo monitor de NF-e (OrigemLancamento = MONITOR), no formato "|12|15|" para a coluna ORIGEM
 Private Function ListaNotasMonitor() As String
 Dim rs As ADODB.Recordset, s As String
-On Error GoTo fim
+On Error GoTo Fim
 Set rs = dbData.OpenRecordset("SELECT CodigoNota FROM EntradaEstoque WHERE OrigemLancamento = 'MONITOR'")
 If Not rs Is Nothing Then
    Do While Not rs.EOF
@@ -9586,7 +9575,7 @@ If Not rs Is Nothing Then
    Loop
    rs.Close
 End If
-fim:
+Fim:
 Set rs = Nothing
 ListaNotasMonitor = "|" & s
 End Function

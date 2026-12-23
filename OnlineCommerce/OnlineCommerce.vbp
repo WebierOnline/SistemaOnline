@@ -82,6 +82,7 @@ Form=Forms\Comissao_Consulta.frm
 Form=Forms\REL_NFe_Consulta.frm
 Form=Forms\REL_ResumoFiscal.frm
 Form=Forms\Entrada_Estoque.Frm
+Form=Forms\Entrada_Precificacao.frm
 Form=Forms\NFe_Completa.frm
 Form=Forms\frmOpcaoConversao.frm
 Form=Forms\Imp_ListaProdutos.frm
