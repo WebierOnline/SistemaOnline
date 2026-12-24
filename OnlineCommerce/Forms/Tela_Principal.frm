@@ -595,7 +595,7 @@ Begin VB.MDIForm Tela_Principal
             Alignment       =   1
             Object.Width           =   2117
             MinWidth        =   2117
-            TextSave        =   "10:33"
+            TextSave        =   "09:21"
          EndProperty
          BeginProperty Panel5 {8E3867AB-8586-11D1-B16A-00C0F0283628} 
             Alignment       =   1
@@ -1022,7 +1022,7 @@ Dim varTipoEmpresa As String
    
    'Tipos 1..8 (todos varejo em Configuracao_Geral) mostram produtos. Os ElseIf de "6"/"7"/"8"
    'abaixo viraram codigo morto (nao ha opcao Escola/Curso no sistema) - mantidos so por historico.
-   If Val(varTipoEmpresa) >= 1 And Val(varTipoEmpresa) <= 18 Then
+   If Val(varTipoEmpresa) >= 1 And Val(varTipoEmpresa) <= 19 Then
       cmdCadClientes.ToolTipText = "Cadastro de Clientes"
       
       Menu_CAD_Clientes.Caption = "Clientes"
@@ -2058,14 +2058,14 @@ End If
 xCaminhoBK = dirXML & "backup"
 
 'cria a pasta caso não exista
-If Not existe(xCaminhoBK) Then MkDir xCaminhoBK
+If Not Existe(xCaminhoBK) Then MkDir xCaminhoBK
 
-If Not existe(xCaminhoBK) Then Exit Sub
+If Not Existe(xCaminhoBK) Then Exit Sub
 
 'nome padronizado com a rotina automatica do fechamento de caixa (sempre
 'cnpj.bak/cnpj.rar - o historico com data vem da rotacao abaixo, nao mais
 'do proprio nome do arquivo ativo)
-nomeArquivoBK = Retira(rEmpresa!cnpj, ".-/ ", UM_A_UM) & ".bak"
+nomeArquivoBK = Retira(rEmpresa!CNPJ, ".-/ ", UM_A_UM) & ".bak"
 DoEvents
 
 'preserva o backup .rar da execucao anterior com um nome datado (historico
@@ -2140,7 +2140,7 @@ If IniciaComponenteCompactacao Then
    'DiretorioDestino = vCaminhoXML & "\nfe\arquivos\procNFe" & "\" & vAno & vMes
    'DiretorioOrigem = nomeArquivoBK  'vCaminhoXML & "\nfe\arquivos\procNFe" & "\" & vAno & vMesNum
      
-   If Not existe(diretorioDestino & IIf(Right(diretorioDestino, 1) = "\", "", "\") & nomeArquivoBK) Then MsgBox "Não existe o arquivo de BACKUP informado!", vbInformation, "Aviso do Sistema": Exit Function
+   If Not Existe(diretorioDestino & IIf(Right(diretorioDestino, 1) = "\", "", "\") & nomeArquivoBK) Then MsgBox "Não existe o arquivo de BACKUP informado!", vbInformation, "Aviso do Sistema": Exit Function
    
    PathToCompress = Transforma(diretorioDestino & IIf(Right(diretorioDestino, 1) = "\", "", "\") & nomeArquivoBK)
    
@@ -2313,11 +2313,11 @@ Dim IniciouProcesso As Boolean
         
    xCaminhoBK = dirXML & "backup"
       
-   nomeArquivoBK = Retira(r!cnpj, ".-/ ", UM_A_UM) & ".rar"
+   nomeArquivoBK = Retira(r!CNPJ, ".-/ ", UM_A_UM) & ".rar"
         
    DataHora = Now
         
-   If Not existe(xCaminhoBK & "\" & nomeArquivoBK) Then
+   If Not Existe(xCaminhoBK & "\" & nomeArquivoBK) Then
       MsgBox "Nenhum backup local encontrado para enviar." & vbCrLf & vbCrLf & xCaminhoBK & "\" & nomeArquivoBK, vbExclamation, "Backup Nuvem"
       Exit Sub
    End If

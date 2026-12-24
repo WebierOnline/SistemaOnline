@@ -31,11 +31,12 @@ Begin VB.Form Entrada_Estoque
       _ExtentY        =   17277
       _Version        =   393216
       Tabs            =   2
+      Tab             =   1
       TabsPerRow      =   4
       TabHeight       =   520
       TabCaption(0)   =   "Nota Fiscal"
       TabPicture(0)   =   "Entrada_Estoque.frx":0000
-      Tab(0).ControlEnabled=   -1  'True
+      Tab(0).ControlEnabled=   0   'False
       Tab(0).Control(0)=   "frmNota"
       Tab(0).Control(0).Enabled=   0   'False
       Tab(0).Control(1)=   "Frame6"
@@ -53,7 +54,7 @@ Begin VB.Form Entrada_Estoque
       Tab(0).ControlCount=   7
       TabCaption(1)   =   "Consulta"
       TabPicture(1)   =   "Entrada_Estoque.frx":001C
-      Tab(1).ControlEnabled=   0   'False
+      Tab(1).ControlEnabled=   -1  'True
       Tab(1).Control(0)=   "Label14"
       Tab(1).Control(0).Enabled=   0   'False
       Tab(1).Control(1)=   "Label11"
@@ -90,14 +91,16 @@ Begin VB.Form Entrada_Estoque
       Tab(1).Control(16).Enabled=   0   'False
       Tab(1).Control(17)=   "lblSomaNota"
       Tab(1).Control(17).Enabled=   0   'False
-      Tab(1).Control(18)=   "GridNotas"
+      Tab(1).Control(18)=   "cmdExibirAPagar"
       Tab(1).Control(18).Enabled=   0   'False
-      Tab(1).Control(19)=   "Frame3"
+      Tab(1).Control(19)=   "GridNotas"
       Tab(1).Control(19).Enabled=   0   'False
-      Tab(1).ControlCount=   20
+      Tab(1).Control(20)=   "Frame3"
+      Tab(1).Control(20).Enabled=   0   'False
+      Tab(1).ControlCount=   21
       Begin VB.Frame frmProdFracionado 
          Height          =   3675
-         Left            =   2520
+         Left            =   -72480
          TabIndex        =   156
          Top             =   300
          Visible         =   0   'False
@@ -293,7 +296,7 @@ Begin VB.Form Entrada_Estoque
       End
       Begin TabDlg.SSTab Tab_Entrada 
          Height          =   3195
-         Left            =   120
+         Left            =   -74880
          TabIndex        =   140
          Top             =   1380
          Width           =   15615
@@ -334,9 +337,9 @@ Begin VB.Form Entrada_Estoque
          TabCaption(2)   =   "Parcelas e Transportes"
          TabPicture(2)   =   "Entrada_Estoque.frx":00A8
          Tab(2).ControlEnabled=   0   'False
-         Tab(2).Control(0)=   "Frame2"
+         Tab(2).Control(0)=   "Frame13"
          Tab(2).Control(1)=   "Frame18"
-         Tab(2).Control(2)=   "Frame13"
+         Tab(2).Control(2)=   "Frame2"
          Tab(2).ControlCount=   3
          Begin VB.Frame Frame13 
             Caption         =   "Informações"
@@ -985,7 +988,7 @@ Begin VB.Form Entrada_Estoque
          Appearance      =   0  'Flat
          Enabled         =   0   'False
          Height          =   285
-         Left            =   13920
+         Left            =   -61080
          TabIndex        =   107
          TabStop         =   0   'False
          ToolTipText     =   "Cód do Pedido"
@@ -996,7 +999,7 @@ Begin VB.Form Entrada_Estoque
          Appearance      =   0  'Flat
          Enabled         =   0   'False
          Height          =   285
-         Left            =   14820
+         Left            =   -60180
          TabIndex        =   106
          TabStop         =   0   'False
          ToolTipText     =   "Cód da Nota"
@@ -1015,7 +1018,7 @@ Begin VB.Form Entrada_Estoque
             Strikethrough   =   0   'False
          EndProperty
          Height          =   5115
-         Left            =   120
+         Left            =   -74880
          TabIndex        =   91
          Top             =   4620
          Width           =   15615
@@ -2577,7 +2580,7 @@ Begin VB.Form Entrada_Estoque
       Begin VB.Frame Frame6 
          Caption         =   "Frame6"
          Height          =   3135
-         Left            =   120
+         Left            =   -74880
          TabIndex        =   66
          Top             =   6120
          Width           =   15
@@ -2885,7 +2888,7 @@ Begin VB.Form Entrada_Estoque
             Strikethrough   =   0   'False
          EndProperty
          Height          =   1095
-         Left            =   -74880
+         Left            =   120
          TabIndex        =   49
          Top             =   8280
          Width           =   15615
@@ -3200,7 +3203,6 @@ Begin VB.Form Entrada_Estoque
             MCOL            =   12632256
             MPTR            =   1
             MICON           =   "Entrada_Estoque.frx":9F6C
-            PICN            =   "Entrada_Estoque.frx":9F88
             UMCOL           =   -1  'True
             SOFT            =   0   'False
             PICPOS          =   0
@@ -3238,8 +3240,7 @@ Begin VB.Form Entrada_Estoque
             FCOLO           =   0
             MCOL            =   12632256
             MPTR            =   1
-            MICON           =   "Entrada_Estoque.frx":A862
-            PICN            =   "Entrada_Estoque.frx":A87E
+            MICON           =   "Entrada_Estoque.frx":9F88
             UMCOL           =   -1  'True
             SOFT            =   0   'False
             PICPOS          =   0
@@ -3262,7 +3263,7 @@ Begin VB.Form Entrada_Estoque
             Strikethrough   =   0   'False
          EndProperty
          Height          =   975
-         Left            =   120
+         Left            =   -74880
          TabIndex        =   26
          Top             =   360
          Width           =   15615
@@ -3384,7 +3385,7 @@ Begin VB.Form Entrada_Estoque
             FCOLO           =   0
             MCOL            =   12632256
             MPTR            =   1
-            MICON           =   "Entrada_Estoque.frx":C610
+            MICON           =   "Entrada_Estoque.frx":9FA4
             UMCOL           =   -1  'True
             SOFT            =   0   'False
             PICPOS          =   0
@@ -3448,7 +3449,7 @@ Begin VB.Form Entrada_Estoque
       End
       Begin MSFlexGridLib.MSFlexGrid GridNotas 
          Height          =   7515
-         Left            =   -74880
+         Left            =   120
          TabIndex        =   32
          Top             =   480
          Width           =   15615
@@ -3458,6 +3459,44 @@ Begin VB.Form Entrada_Estoque
          TextStyleFixed  =   1
          SelectionMode   =   1
          Appearance      =   0
+      End
+      Begin ChamaleonBtn.chameleonButton cmdExibirAPagar 
+         Height          =   255
+         Left            =   13680
+         TabIndex        =   215
+         Top             =   0
+         Width           =   2175
+         _ExtentX        =   3836
+         _ExtentY        =   450
+         BTYPE           =   3
+         TX              =   "Exibir conta à pagar"
+         ENAB            =   -1  'True
+         BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         COLTYPE         =   1
+         FOCUSR          =   -1  'True
+         BCOL            =   12632256
+         BCOLO           =   12632256
+         FCOL            =   0
+         FCOLO           =   0
+         MCOL            =   12632256
+         MPTR            =   1
+         MICON           =   "Entrada_Estoque.frx":9FC0
+         UMCOL           =   -1  'True
+         SOFT            =   0   'False
+         PICPOS          =   0
+         NGREY           =   0   'False
+         FX              =   0
+         HAND            =   0   'False
+         CHECK           =   0   'False
+         VALUE           =   0   'False
       End
       Begin VB.Label lblSomaNota 
          Alignment       =   1  'Right Justify
@@ -3473,7 +3512,7 @@ Begin VB.Form Entrada_Estoque
             Strikethrough   =   0   'False
          EndProperty
          Height          =   195
-         Left            =   -59520
+         Left            =   15480
          TabIndex        =   135
          Top             =   8040
          Width           =   225
@@ -3491,7 +3530,7 @@ Begin VB.Form Entrada_Estoque
             Strikethrough   =   0   'False
          EndProperty
          Height          =   195
-         Left            =   -74880
+         Left            =   120
          TabIndex        =   65
          Top             =   8040
          Width           =   225
@@ -3501,7 +3540,7 @@ Begin VB.Form Entrada_Estoque
          BackStyle       =   0  'Transparent
          Caption         =   "Placa"
          Height          =   195
-         Left            =   -66300
+         Left            =   8700
          TabIndex        =   48
          Top             =   2040
          Visible         =   0   'False
@@ -3512,7 +3551,7 @@ Begin VB.Form Entrada_Estoque
          BackStyle       =   0  'Transparent
          Caption         =   "Numero"
          Height          =   195
-         Left            =   -70575
+         Left            =   4425
          TabIndex        =   47
          Top             =   2700
          Visible         =   0   'False
@@ -3523,7 +3562,7 @@ Begin VB.Form Entrada_Estoque
          BackStyle       =   0  'Transparent
          Caption         =   "Marca"
          Height          =   195
-         Left            =   -71685
+         Left            =   3315
          TabIndex        =   46
          Top             =   2700
          Visible         =   0   'False
@@ -3534,7 +3573,7 @@ Begin VB.Form Entrada_Estoque
          BackStyle       =   0  'Transparent
          Caption         =   "Qtde Vol."
          Height          =   195
-         Left            =   -73560
+         Left            =   1440
          TabIndex        =   44
          Top             =   2700
          Visible         =   0   'False
@@ -3545,7 +3584,7 @@ Begin VB.Form Entrada_Estoque
          BackStyle       =   0  'Transparent
          Caption         =   "Peso bruto"
          Height          =   195
-         Left            =   -69570
+         Left            =   5430
          TabIndex        =   43
          Top             =   2700
          Visible         =   0   'False
@@ -3556,7 +3595,7 @@ Begin VB.Form Entrada_Estoque
          BackStyle       =   0  'Transparent
          Caption         =   "Peso liquido"
          Height          =   195
-         Left            =   -68625
+         Left            =   6375
          TabIndex        =   42
          Top             =   2700
          Visible         =   0   'False
@@ -3567,7 +3606,7 @@ Begin VB.Form Entrada_Estoque
          BackStyle       =   0  'Transparent
          Caption         =   "UF"
          Height          =   195
-         Left            =   -65445
+         Left            =   9555
          TabIndex        =   41
          Top             =   2040
          Visible         =   0   'False
@@ -3578,7 +3617,7 @@ Begin VB.Form Entrada_Estoque
          BackStyle       =   0  'Transparent
          Caption         =   "Transportadora"
          Height          =   195
-         Left            =   -70320
+         Left            =   4680
          TabIndex        =   40
          Top             =   2040
          Visible         =   0   'False
@@ -3589,7 +3628,7 @@ Begin VB.Form Entrada_Estoque
          BackStyle       =   0  'Transparent
          Caption         =   "Fatura"
          Height          =   195
-         Left            =   -65280
+         Left            =   9720
          TabIndex        =   38
          Top             =   1200
          Visible         =   0   'False
@@ -3600,7 +3639,7 @@ Begin VB.Form Entrada_Estoque
          BackStyle       =   0  'Transparent
          Caption         =   "B. ICMS"
          Height          =   195
-         Left            =   -67605
+         Left            =   7395
          TabIndex        =   37
          Top             =   1440
          Visible         =   0   'False
@@ -3611,7 +3650,7 @@ Begin VB.Form Entrada_Estoque
          BackStyle       =   0  'Transparent
          Caption         =   "B. ICMS Sub."
          Height          =   195
-         Left            =   -66405
+         Left            =   8595
          TabIndex        =   36
          Top             =   1440
          Visible         =   0   'False
@@ -3622,7 +3661,7 @@ Begin VB.Form Entrada_Estoque
          BackStyle       =   0  'Transparent
          Caption         =   "Seguro"
          Height          =   195
-         Left            =   -69870
+         Left            =   5130
          TabIndex        =   35
          Top             =   1440
          Visible         =   0   'False
@@ -3633,7 +3672,7 @@ Begin VB.Form Entrada_Estoque
          BackStyle       =   0  'Transparent
          Caption         =   "Despesas"
          Height          =   195
-         Left            =   -68730
+         Left            =   6270
          TabIndex        =   34
          Top             =   1440
          Visible         =   0   'False
@@ -3644,7 +3683,7 @@ Begin VB.Form Entrada_Estoque
          BackStyle       =   0  'Transparent
          Caption         =   "Mensagem"
          Height          =   195
-         Left            =   -72540
+         Left            =   2460
          TabIndex        =   33
          Top             =   1440
          Visible         =   0   'False
@@ -3655,7 +3694,7 @@ Begin VB.Form Entrada_Estoque
          BackStyle       =   0  'Transparent
          Caption         =   "Especie"
          Height          =   195
-         Left            =   -72690
+         Left            =   2310
          TabIndex        =   45
          Top             =   2700
          Visible         =   0   'False
@@ -3666,7 +3705,7 @@ Begin VB.Form Entrada_Estoque
          BackStyle       =   0  'Transparent
          Caption         =   "Valor do Frete"
          Height          =   195
-         Left            =   -64440
+         Left            =   10560
          TabIndex        =   39
          Top             =   2040
          Visible         =   0   'False
@@ -4978,13 +5017,13 @@ Set r = dbData.OpenRecordset(sSQL)
    REL_Prod_Entrada_NotaXML.dfBruto.Caption = lblSomaNota.Caption
    
    If cboFiltroNota.Text = "MENSAL" Then
-      REL_Prod_Entrada_NotaXML.dfTipo.Caption = "Tipo: Mas = " & cboConNotaMes.Text & "/" & cboConNotaAno.Text
+      REL_Prod_Entrada_NotaXML.dfTipo.Caption = "Tipo: Mês = " & cboConNotaMes.Text & "/" & cboConNotaAno.Text
    ElseIf cboFiltroNota.Text = "PERIODO" Then
       REL_Prod_Entrada_NotaXML.dfTipo.Caption = "Tipo: Datas = " & mskConNotaInicial.Text & " a " & mskConNotaFinal.Text
    ElseIf cboFiltroNota.Text = "FORNECEDOR" Then
       REL_Prod_Entrada_NotaXML.dfTipo.Caption = "Tipo: Fornecedor = " & cboConNotaCliente.Text & ""
    ElseIf cboFiltroNota.Text = "NOTA FISCAL" Then
-      REL_Prod_Entrada_NotaXML.dfTipo.Caption = "Tipo: Nota Fiscal Na " & txtConNotaNumNota.Text & ""
+      REL_Prod_Entrada_NotaXML.dfTipo.Caption = "Tipo: Nota Fiscal Nº " & txtConNotaNumNota.Text & ""
    Else
       REL_Prod_Entrada_NotaXML.dfTipo.Caption = "Tipo: Todas as notas"
    End If
@@ -5695,6 +5734,22 @@ If ShowMsg("Tem certeza que deseja alterar o NCM do produto: " & txtNCMExist.Tex
 End If
 End Sub
 
+Private Sub cmdExibirAPagar_Click()
+Dim lCod As Long
+If GridNotas.Rows < 2 Or GridNotas.Row < 1 Then
+   MsgBox "Selecione uma nota na grade.", vbInformation
+   Exit Sub
+End If
+If GridNotas.TextMatrix(GridNotas.Row, 8) <> "SIM" Then
+   MsgBox "Esta nota não gerou contas à pagar.", vbInformation
+   Exit Sub
+End If
+lCod = Val(GridNotas.TextMatrix(GridNotas.Row, 1))
+If lCod = 0 Then Exit Sub
+Contas_Cadastro.AbrirConsultaPorNota lCod
+Contas_Cadastro.Show 1
+End Sub
+
 Private Sub cmdVerPreco_Click()
    If Val(txtCodNota.Text) = 0 Then
       MsgBox "Abra uma nota para exibir a precificação.", vbInformation
@@ -6022,7 +6077,7 @@ If cboFiltroNota.Text = "TODAS" Then
                     "(SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) AS vSomaPendencia  " & _
                     "FROM EntradaEstoque AS EntradaEstoque_1 " & _
                     "ORDER BY " & INDICE
-    sSQL = "SELECT CodigoNota, NumeroNota, DataEmissao, RazaoSocial, ValorNota, " & _
+    sSQL = "SELECT CodigoNota, (CASE WHEN OrigemLancamento = 'MONITOR' THEN 'MONITOR' ELSE 'MANUAL' END) AS Origem, NumeroNota, DataEmissao, RazaoSocial, ValorNota, " & _
                         "ChavedeAcesso, " & _
                         "(CASE WHEN EXISTS (SELECT 1 FROM a_pagar WHERE REF = CAST(EntradaEstoque_1.CodigoNota AS varchar(20)) AND DESCRICAO LIKE 'NF-e ' + RIGHT('000000' + CAST(EntradaEstoque_1.CodigoNota AS varchar(20)), 6) + ' - DUP:%') THEN 'SIM' ELSE 'NÃO' END) AS APagar, " & _
                         "(SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) AS vSomaPendencia  " & _
@@ -6036,7 +6091,7 @@ ElseIf cboFiltroNota.Text = "NUM. NOTA" Then
                     "(SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) AS vSomaPendencia  " & _
                     "FROM EntradaEstoque AS EntradaEstoque_1 WHERE NumeroNota = " & txtConNotaNumNota & " " & _
                     "ORDER BY " & INDICE
-    sSQL = "SELECT CodigoNota, NumeroNota, DataEmissao, RazaoSocial, ValorNota, " & _
+    sSQL = "SELECT CodigoNota, (CASE WHEN OrigemLancamento = 'MONITOR' THEN 'MONITOR' ELSE 'MANUAL' END) AS Origem, NumeroNota, DataEmissao, RazaoSocial, ValorNota, " & _
                         "ChavedeAcesso, " & _
                         "(CASE WHEN EXISTS (SELECT 1 FROM a_pagar WHERE REF = CAST(EntradaEstoque_1.CodigoNota AS varchar(20)) AND DESCRICAO LIKE 'NF-e ' + RIGHT('000000' + CAST(EntradaEstoque_1.CodigoNota AS varchar(20)), 6) + ' - DUP:%') THEN 'SIM' ELSE 'NÃO' END) AS APagar, " & _
                         "(SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) AS vSomaPendencia  " & _
@@ -6044,13 +6099,13 @@ ElseIf cboFiltroNota.Text = "NUM. NOTA" Then
                         "ORDER BY " & INDICE
 ElseIf cboFiltroNota.Text = "CHAVE DE ACESSO" Then
     If txtConNotaNumNota.Text = "" Then Exit Sub
-    RsOpen TbConsulta, "SELECT CodigoNota, NumeroNota, DataEmissao, RazaoSocial, ValorNota, ChavedeAcesso," & _
+    RsOpen TbConsulta, "SELECT CodigoNota, NumeroNota, DataEmissao, RazaoSocial, ValorNota, " & _
                     "ChavedeAcesso, " & _
                     "(CASE WHEN EXISTS (SELECT 1 FROM a_pagar WHERE REF = CAST(EntradaEstoque_1.CodigoNota AS varchar(20)) AND DESCRICAO LIKE 'NF-e ' + RIGHT('000000' + CAST(EntradaEstoque_1.CodigoNota AS varchar(20)), 6) + ' - DUP:%') THEN 'SIM' ELSE 'NÃO' END) AS APagar, " & _
                     "(SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) AS vSomaPendencia  " & _
                     "FROM EntradaEstoque AS EntradaEstoque_1 WHERE ChavedeAcesso = '" & txtConNotaNumNota & "' " & _
                     "ORDER BY " & INDICE
-    sSQL = "SELECT CodigoNota, NumeroNota, DataEmissao, RazaoSocial, ValorNota, ChavedeAcesso, " & _
+    sSQL = "SELECT CodigoNota, (CASE WHEN OrigemLancamento = 'MONITOR' THEN 'MONITOR' ELSE 'MANUAL' END) AS Origem, NumeroNota, DataEmissao, RazaoSocial, ValorNota, " & _
                         "ChavedeAcesso, " & _
                         "(CASE WHEN EXISTS (SELECT 1 FROM a_pagar WHERE REF = CAST(EntradaEstoque_1.CodigoNota AS varchar(20)) AND DESCRICAO LIKE 'NF-e ' + RIGHT('000000' + CAST(EntradaEstoque_1.CodigoNota AS varchar(20)), 6) + ' - DUP:%') THEN 'SIM' ELSE 'NÃO' END) AS APagar, " & _
                         "(SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) AS vSomaPendencia  " & _
@@ -6065,7 +6120,7 @@ ElseIf cboFiltroNota.Text = "FORNECEDOR" Then
                     "(SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) AS vSomaPendencia  " & _
                     "FROM EntradaEstoque AS EntradaEstoque_1 WHERE CodigoCorrentista = " & txtConNotaCodCliente.Text & " " & _
                     "ORDER BY " & INDICE
-    sSQL = "SELECT CodigoNota, NumeroNota, DataEmissao, RazaoSocial, ValorNota, " & _
+    sSQL = "SELECT CodigoNota, (CASE WHEN OrigemLancamento = 'MONITOR' THEN 'MONITOR' ELSE 'MANUAL' END) AS Origem, NumeroNota, DataEmissao, RazaoSocial, ValorNota, " & _
                         "ChavedeAcesso, " & _
                         "(CASE WHEN EXISTS (SELECT 1 FROM a_pagar WHERE REF = CAST(EntradaEstoque_1.CodigoNota AS varchar(20)) AND DESCRICAO LIKE 'NF-e ' + RIGHT('000000' + CAST(EntradaEstoque_1.CodigoNota AS varchar(20)), 6) + ' - DUP:%') THEN 'SIM' ELSE 'NÃO' END) AS APagar, " & _
                         "(SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) AS vSomaPendencia  " & _
@@ -6079,7 +6134,7 @@ ElseIf cboFiltroNota.Text = "PERIODO" Then
                     "(SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) AS vSomaPendencia  " & _
                     "FROM EntradaEstoque AS EntradaEstoque_1 WHERE (DataEmissao >= CONVERT(DATETIME, '" & Format(mskConNotaInicial.Text, ocDATA) & "', 103)) AND (DataEmissao <= CONVERT(DATETIME, '" & Format(mskConNotaFinal.Text, ocDATA) & "', 103)) " & _
                     "ORDER BY " & INDICE
-    sSQL = "SELECT CodigoNota, NumeroNota, DataEmissao, RazaoSocial, ValorNota, " & _
+    sSQL = "SELECT CodigoNota, (CASE WHEN OrigemLancamento = 'MONITOR' THEN 'MONITOR' ELSE 'MANUAL' END) AS Origem, NumeroNota, DataEmissao, RazaoSocial, ValorNota, " & _
                         "ChavedeAcesso, " & _
                         "(CASE WHEN EXISTS (SELECT 1 FROM a_pagar WHERE REF = CAST(EntradaEstoque_1.CodigoNota AS varchar(20)) AND DESCRICAO LIKE 'NF-e ' + RIGHT('000000' + CAST(EntradaEstoque_1.CodigoNota AS varchar(20)), 6) + ' - DUP:%') THEN 'SIM' ELSE 'NÃO' END) AS APagar, " & _
                         "(SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) AS vSomaPendencia  " & _
@@ -6128,7 +6183,7 @@ End If
                     "(CASE WHEN EXISTS (SELECT 1 FROM a_pagar WHERE REF = CAST(EntradaEstoque_1.CodigoNota AS varchar(20)) AND DESCRICAO LIKE 'NF-e ' + RIGHT('000000' + CAST(EntradaEstoque_1.CodigoNota AS varchar(20)), 6) + ' - DUP:%') THEN 'SIM' ELSE 'NÃO' END) AS APagar, " & _
                     "(SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) AS vSomaPendencia  " & _
                     "FROM EntradaEstoque AS EntradaEstoque_1 WHERE " & vWhere & " AND (YEAR(DataEmissao) = " & cboConNotaAno & ") order by CodigoNota desc"
-    sSQL = "SELECT CodigoNota, NumeroNota, DataEmissao, RazaoSocial, ValorNota, " & _
+    sSQL = "SELECT CodigoNota, (CASE WHEN OrigemLancamento = 'MONITOR' THEN 'MONITOR' ELSE 'MANUAL' END) AS Origem, NumeroNota, DataEmissao, RazaoSocial, ValorNota, " & _
                         "ChavedeAcesso, " & _
                         "(CASE WHEN EXISTS (SELECT 1 FROM a_pagar WHERE REF = CAST(EntradaEstoque_1.CodigoNota AS varchar(20)) AND DESCRICAO LIKE 'NF-e ' + RIGHT('000000' + CAST(EntradaEstoque_1.CodigoNota AS varchar(20)), 6) + ' - DUP:%') THEN 'SIM' ELSE 'NÃO' END) AS APagar, " & _
                         "(SELECT COUNT(Item) FROM EntradaEstoqueItens WHERE (CodigoNota = EntradaEstoque_1.CodigoNota) AND (Adicionada = 0)) AS vSomaPendencia  " & _

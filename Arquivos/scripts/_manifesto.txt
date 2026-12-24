@@ -205,3 +205,4 @@
 207|Categoria - Preencher 18.sql|GERAL
 208|AlterProcedure_NFCeIncluir_SimplesSemICMS.sql|GERAL
 209|Etiquetas_Modelos - Criar Tabela.sql|GERAL
+210|Categoria - Preencher 19.sql|GERAL

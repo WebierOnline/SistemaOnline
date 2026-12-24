@@ -4432,6 +4432,8 @@ Private Sub Mostrar_Tipo_Empresa()
       cboTipoEmpresa.Text = "Vidraçaria, Marmoraria e Esquadrias"
    ElseIf txtTipoCadastroProduto.Text = 18 Then
       cboTipoEmpresa.Text = "Maquiagem, Cosméticos e Perfumaria"
+   ElseIf txtTipoCadastroProduto.Text = 19 Then
+      cboTipoEmpresa.Text = "Loja de Móveis e Eletros"
    Else
       Exit Sub
    End If
@@ -5577,6 +5579,7 @@ var_Texto = cboTipoEmpresa.Text
    cboTipoEmpresa.AddItem "Agropecuária e Agroveterinária"
    cboTipoEmpresa.AddItem "Vidraçaria, Marmoraria e Esquadrias"
    cboTipoEmpresa.AddItem "Maquiagem, Cosméticos e Perfumaria"
+   cboTipoEmpresa.AddItem "Loja de Móveis e Eletros"
 cboTipoEmpresa.Text = var_Texto
 End Sub
 
@@ -5618,6 +5621,8 @@ ElseIf cboTipoEmpresa.Text = "Vidraçaria, Marmoraria e Esquadrias" Then
    txtTipoCadastroProduto.Text = "17"
 ElseIf cboTipoEmpresa.Text = "Maquiagem, Cosméticos e Perfumaria" Then
    txtTipoCadastroProduto.Text = "18"
+ElseIf cboTipoEmpresa.Text = "Loja de Móveis e Eletros" Then
+   txtTipoCadastroProduto.Text = "19"
 Else
    txtTipoCadastroProduto.Text = "1"
 End If

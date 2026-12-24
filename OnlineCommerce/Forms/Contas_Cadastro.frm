@@ -2143,6 +2143,8 @@ Dim y As Long
 Dim IMPRIMIR As Boolean
 
 Private moCombo As cComboHelper
+'quando > 0, MostrarGrid_Contas lista so as contas a pagar geradas pela entrada de estoque desta nota (EntradaEstoque.CodigoNota)
+Private mCodNotaEntrada As Long
 Private printSQL As String
 
 Dim S_SAIDAS As Currency
@@ -3227,7 +3229,12 @@ Private Sub MostrarGrid_Contas()
       var_StatusFiltro = "(status = '" & cboCONStatus.Text & "') "
    End If
     
-   If optTodos.Value = True Then
+   If mCodNotaEntrada > 0 Then
+      'conta(s) da nota de entrada: ignora status, setor e forma (pode estar PAGA ou À PAGAR)
+      sSQL = "SELECT *, valor_und, ISNULL(haveres, 0) AS hav, (valor_und - ISNULL(haveres, 0)) as var_Liquido FROM a_pagar " & _
+         "WHERE (REF = '" & mCodNotaEntrada & "') AND (DESCRICAO LIKE 'NF-e " & Format(mCodNotaEntrada, "000000") & " - DUP:%') ORDER BY vencimento"
+      
+   ElseIf optTodos.Value = True Then
       sSQL = "SELECT *, valor_und, ISNULL(haveres, 0) AS hav, (valor_und - ISNULL(haveres, 0)) as var_Liquido FROM a_pagar " & _
          "WHERE " & var_StatusFiltro & var_Forma & var_Setor & " ORDER BY " & INDICE
       
@@ -3341,6 +3348,15 @@ Private Sub MostrarGrid_Contas()
    
    printSQL = sSQL
    txtCONquant.Text = Format(totalRegistros, "00")
+End Sub
+
+Public Sub AbrirConsultaPorNota(ByVal lCodNota As Long)
+'Chamado pela Entrada_Estoque (cmdExibirAPagar) - abre na aba CONSULTA mostrando so as contas a pagar da nota.
+SSTab1.Tab = 1
+optTodos.Value = True
+mCodNotaEntrada = lCodNota
+MostrarGrid_Contas
+mCodNotaEntrada = 0   'so vale para esta consulta; filtros seguintes voltam ao normal
 End Sub
 
 Public Sub AbrirConsultaVencidas()

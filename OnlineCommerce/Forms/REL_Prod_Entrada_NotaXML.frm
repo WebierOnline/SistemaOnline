@@ -6,13 +6,13 @@ Begin VB.Form REL_Prod_Entrada_NotaXML
    ClientHeight    =   4350
    ClientLeft      =   45
    ClientTop       =   330
-   ClientWidth     =   11625
+   ClientWidth     =   16600
    LinkTopic       =   "Form1"
    MaxButton       =   0   'False
    MinButton       =   0   'False
    ScaleHeight     =   76.729
    ScaleMode       =   6  'Millimeter
-   ScaleWidth      =   205.052
+   ScaleWidth      =   268.817
    ShowInTaskbar   =   0   'False
    StartUpPosition =   2  'CenterScreen
    WindowState     =   2  'Maximized
@@ -25,6 +25,7 @@ Begin VB.Form REL_Prod_Entrada_NotaXML
       _ExtentX        =   847
       _ExtentY        =   847
       Pagina          =   9
+      Orientacao      =   2
       Titulo          =   ""
       NomeImpressora  =   "IMPRESSORA1"
       Registrado      =   0   'False
@@ -34,15 +35,15 @@ Begin VB.Form REL_Prod_Entrada_NotaXML
       Height          =   210
       Left            =   0
       Top             =   2175
-      Width           =   11625
+      Width           =   16600
       _ExtentX        =   20505
       _ExtentY        =   370
       Begin ReportX.ReportField ReportField1 
          Height          =   195
-         Left            =   2640
+         Left            =   7650
          TabIndex        =   8
          Top             =   0
-         Width           =   5235
+         Width           =   4400
          _ExtentX        =   9234
          _ExtentY        =   344
          Campo           =   "RazaoSocial"
@@ -59,10 +60,10 @@ Begin VB.Form REL_Prod_Entrada_NotaXML
       End
       Begin ReportX.ReportField ReportField2 
          Height          =   195
-         Left            =   1560
+         Left            =   1250
          TabIndex        =   9
          Top             =   0
-         Width           =   975
+         Width           =   1000
          _ExtentX        =   1720
          _ExtentY        =   344
          Campo           =   "DataEmissao"
@@ -81,14 +82,14 @@ Begin VB.Form REL_Prod_Entrada_NotaXML
       End
       Begin ReportX.ReportField ReportField3 
          Height          =   195
-         Left            =   0
+         Left            =   2350
          TabIndex        =   10
          Top             =   0
-         Width           =   1395
+         Width           =   1000
          _ExtentX        =   2461
          _ExtentY        =   344
          Campo           =   "NumeroNota"
-         Formato         =   "000000000"
+         Formato         =   "000000"
          Caption         =   ""
          Alignment       =   1
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
@@ -103,10 +104,10 @@ Begin VB.Form REL_Prod_Entrada_NotaXML
       End
       Begin ReportX.ReportField ReportField5 
          Height          =   195
-         Left            =   7920
+         Left            =   12150
          TabIndex        =   11
          Top             =   0
-         Width           =   1155
+         Width           =   1300
          _ExtentX        =   2037
          _ExtentY        =   344
          Campo           =   "ValorNota"
@@ -124,13 +125,76 @@ Begin VB.Form REL_Prod_Entrada_NotaXML
       End
       Begin ReportX.ReportField ReportField4 
          Height          =   195
-         Left            =   9240
+         Left            =   14550
          TabIndex        =   21
          Top             =   0
-         Width           =   1275
+         Width           =   1500
          _ExtentX        =   2249
          _ExtentY        =   344
+         Campo           =   "vSomaPendencia"
          Caption         =   ""
+         Alignment       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+      End
+      Begin ReportX.ReportField ReportField7 
+         Height          =   195
+         Left            =   150
+         TabIndex        =   23
+         Top             =   0
+         Width           =   1000
+         _ExtentX        =   2000
+         _ExtentY        =   344
+         Campo           =   "Origem"
+         Caption         =   ""
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+      End
+      Begin ReportX.ReportField ReportField8 
+         Height          =   195
+         Left            =   3450
+         TabIndex        =   24
+         Top             =   0
+         Width           =   4100
+         _ExtentX        =   2000
+         _ExtentY        =   344
+         Campo           =   "ChavedeAcesso"
+         Caption         =   ""
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+      End
+      Begin ReportX.ReportField ReportField9 
+         Height          =   195
+         Left            =   13550
+         TabIndex        =   25
+         Top             =   0
+         Width           =   900
+         _ExtentX        =   2000
+         _ExtentY        =   344
+         Campo           =   "APagar"
+         Caption         =   ""
+         Alignment       =   2
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "MS Sans Serif"
             Size            =   8.25
@@ -147,13 +211,13 @@ Begin VB.Form REL_Prod_Entrada_NotaXML
       Height          =   2175
       Left            =   0
       Top             =   0
-      Width           =   11625
+      Width           =   16600
       _ExtentX        =   20505
       _ExtentY        =   3836
       Tipo            =   2
       Begin ReportX.ReportField rf2 
          Height          =   300
-         Left            =   3720
+         Left            =   6220
          TabIndex        =   12
          Top             =   540
          Width           =   7425
@@ -174,7 +238,7 @@ Begin VB.Form REL_Prod_Entrada_NotaXML
       End
       Begin ReportX.ReportField rf1 
          Height          =   510
-         Left            =   3720
+         Left            =   6220
          TabIndex        =   13
          Top             =   60
          Width           =   7440
@@ -195,7 +259,7 @@ Begin VB.Form REL_Prod_Entrada_NotaXML
       End
       Begin ReportX.ReportField rf3 
          Height          =   300
-         Left            =   3720
+         Left            =   6220
          TabIndex        =   14
          Top             =   780
          Width           =   7425
@@ -216,7 +280,7 @@ Begin VB.Form REL_Prod_Entrada_NotaXML
       End
       Begin ReportX.ReportField rf4 
          Height          =   300
-         Left            =   3720
+         Left            =   6220
          TabIndex        =   15
          Top             =   1020
          Width           =   7425
@@ -235,25 +299,6 @@ Begin VB.Form REL_Prod_Entrada_NotaXML
          AlturaLivre     =   -1  'True
          AlinhamentoVertical=   1
       End
-      Begin VB.Label Label2 
-         AutoSize        =   -1  'True
-         BackStyle       =   0  'Transparent
-         Caption         =   "FORMA DE ENTRADA"
-         BeginProperty Font 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   -1  'True
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   195
-         Left            =   9240
-         TabIndex        =   22
-         Top             =   1980
-         Width           =   1920
-      End
       Begin VB.Image imgLogo 
          Height          =   1215
          Left            =   180
@@ -266,7 +311,7 @@ Begin VB.Form REL_Prod_Entrada_NotaXML
          Left            =   60
          Shape           =   4  'Rounded Rectangle
          Top             =   60
-         Width           =   11115
+         Width           =   16300
       End
       Begin VB.Label lblTitulo 
          Alignment       =   2  'Center
@@ -283,7 +328,7 @@ Begin VB.Form REL_Prod_Entrada_NotaXML
             Strikethrough   =   0   'False
          EndProperty
          Height          =   330
-         Left            =   2595
+         Left            =   5100
          TabIndex        =   4
          Top             =   1440
          Width           =   6120
@@ -302,7 +347,7 @@ Begin VB.Form REL_Prod_Entrada_NotaXML
             Strikethrough   =   0   'False
          EndProperty
          Height          =   195
-         Left            =   2640
+         Left            =   7650
          TabIndex        =   3
          Top             =   1980
          Width           =   1290
@@ -310,7 +355,7 @@ Begin VB.Form REL_Prod_Entrada_NotaXML
       Begin VB.Label Label6 
          AutoSize        =   -1  'True
          BackStyle       =   0  'Transparent
-         Caption         =   "DATA"
+         Caption         =   "EMISSÃO"
          BeginProperty Font 
             Name            =   "MS Sans Serif"
             Size            =   8.25
@@ -321,7 +366,7 @@ Begin VB.Form REL_Prod_Entrada_NotaXML
             Strikethrough   =   0   'False
          EndProperty
          Height          =   195
-         Left            =   1800
+         Left            =   1250
          TabIndex        =   2
          Top             =   1980
          Width           =   510
@@ -329,7 +374,7 @@ Begin VB.Form REL_Prod_Entrada_NotaXML
       Begin VB.Label Label7 
          AutoSize        =   -1  'True
          BackStyle       =   0  'Transparent
-         Caption         =   "NOTA FISCAL"
+         Caption         =   "NUM NF"
          BeginProperty Font 
             Name            =   "MS Sans Serif"
             Size            =   8.25
@@ -340,7 +385,7 @@ Begin VB.Form REL_Prod_Entrada_NotaXML
             Strikethrough   =   0   'False
          EndProperty
          Height          =   195
-         Left            =   240
+         Left            =   2350
          TabIndex        =   1
          Top             =   1980
          Width           =   1215
@@ -348,7 +393,7 @@ Begin VB.Form REL_Prod_Entrada_NotaXML
       Begin VB.Label Label9 
          AutoSize        =   -1  'True
          BackStyle       =   0  'Transparent
-         Caption         =   "         TOTAL"
+         Caption         =   "VALOR"
          BeginProperty Font 
             Name            =   "MS Sans Serif"
             Size            =   8.25
@@ -359,15 +404,91 @@ Begin VB.Form REL_Prod_Entrada_NotaXML
             Strikethrough   =   0   'False
          EndProperty
          Height          =   195
-         Left            =   7920
+         Left            =   12150
          TabIndex        =   0
          Top             =   1980
          Width           =   1155
       End
+      Begin VB.Label LblOrigem 
+         AutoSize        =   -1  'True
+         BackStyle       =   0  'Transparent
+         Caption         =   "ORIGEM"
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   -1  'True
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   195
+         Left            =   150
+         TabIndex        =   26
+         Top             =   1980
+         Width           =   900
+      End
+      Begin VB.Label LblChave 
+         AutoSize        =   -1  'True
+         BackStyle       =   0  'Transparent
+         Caption         =   "CHAVE"
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   -1  'True
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   195
+         Left            =   3450
+         TabIndex        =   27
+         Top             =   1980
+         Width           =   900
+      End
+      Begin VB.Label LblAPagar 
+         AutoSize        =   -1  'True
+         BackStyle       =   0  'Transparent
+         Caption         =   "À PAGAR"
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   -1  'True
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   195
+         Left            =   13550
+         TabIndex        =   28
+         Top             =   1980
+         Width           =   900
+      End
+      Begin VB.Label LblPend 
+         AutoSize        =   -1  'True
+         BackStyle       =   0  'Transparent
+         Caption         =   "PENDÊNCIAS"
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   -1  'True
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   195
+         Left            =   14550
+         TabIndex        =   29
+         Top             =   1980
+         Width           =   900
+      End
       Begin VB.Line Line1 
          BorderStyle     =   3  'Dot
          X1              =   60
-         X2              =   11460
+         X2              =   16400
          Y1              =   1860
          Y2              =   1860
       End
@@ -377,7 +498,7 @@ Begin VB.Form REL_Prod_Entrada_NotaXML
       Height          =   1335
       Left            =   0
       Top             =   2385
-      Width           =   11625
+      Width           =   16600
       _ExtentX        =   20505
       _ExtentY        =   2355
       Tipo            =   7
@@ -386,7 +507,7 @@ Begin VB.Form REL_Prod_Entrada_NotaXML
          Left            =   120
          TabIndex        =   5
          Top             =   360
-         Width           =   5055
+         Width           =   9000
          _ExtentX        =   8916
          _ExtentY        =   423
          Caption         =   ""
@@ -402,7 +523,7 @@ Begin VB.Form REL_Prod_Entrada_NotaXML
       End
       Begin ReportX.ReportField ReportField6 
          Height          =   240
-         Left            =   9540
+         Left            =   14600
          TabIndex        =   6
          Top             =   960
          Width           =   1815
@@ -424,7 +545,7 @@ Begin VB.Form REL_Prod_Entrada_NotaXML
       End
       Begin ReportX.ReportField dfBruto 
          Height          =   390
-         Left            =   8880
+         Left            =   13980
          TabIndex        =   16
          Top             =   540
          Width           =   2475
@@ -446,7 +567,7 @@ Begin VB.Form REL_Prod_Entrada_NotaXML
       End
       Begin ReportX.ReportField dfQuant 
          Height          =   390
-         Left            =   8880
+         Left            =   13980
          TabIndex        =   17
          Top             =   120
          Width           =   2475
@@ -504,7 +625,7 @@ Begin VB.Form REL_Prod_Entrada_NotaXML
          EndProperty
          ForeColor       =   &H80000008&
          Height          =   300
-         Left            =   7860
+         Left            =   12960
          TabIndex        =   19
          Top             =   180
          Width           =   945
@@ -526,7 +647,7 @@ Begin VB.Form REL_Prod_Entrada_NotaXML
          EndProperty
          ForeColor       =   &H80000008&
          Height          =   300
-         Left            =   7980
+         Left            =   13080
          TabIndex        =   18
          Top             =   600
          Width           =   810
@@ -534,7 +655,7 @@ Begin VB.Form REL_Prod_Entrada_NotaXML
       Begin VB.Line Line2 
          BorderStyle     =   3  'Dot
          X1              =   0
-         X2              =   11460
+         X2              =   16400
          Y1              =   0
          Y2              =   0
       End

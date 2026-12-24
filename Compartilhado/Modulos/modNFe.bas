@@ -2589,6 +2589,9 @@ deuErro:
        MsgBox TrataErroValidacao(sistNFCe.xMotivo, NFe!IdNFProd), vbExclamation + vbOKOnly, "ERRO VALIDAÇÃO XML"
     ElseIf Not Vazio(sistNFCe.xMotivo) Then
        MsgBox sistNFCe.xMotivo, vbExclamation + vbOKOnly, "ERRO"
+    ElseIf Not Vazio(vErrDescTransmitir) Then
+       'antes saia sem mensagem nenhuma quando a DLL nao preenchia xMotivo
+       MsgBox "Falha ao transmitir a NFCe:" & vbCrLf & vErrDescTransmitir, vbExclamation + vbOKOnly, "ERRO"
     End If
     End If
     
