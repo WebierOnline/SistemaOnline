@@ -6641,6 +6641,7 @@ Private Sub cmdAlterar_Click()
 If txtEAN.Text <> "" Then
     If Len(txtEAN.Text) < 6 Then MsgBox "O EAN não pode ser um codigo criado", vbInformation, "Aviso do Sistema": txtEAN.Text = "": Exit Sub
 End If
+If EANInvalidoNoCadastro() Then Exit Sub
 
 If txtCodigo.Text = "" Then
    ShowMsg "FORMULÁRIO INCOMPLETO!" & vbCrLf & "Consulte o produto na guia CONSULTA.", vbInformation
@@ -7479,6 +7480,7 @@ sSaveCat = Trim(cboCategoria.Text)
 If txtEAN.Text <> "" Then
     If Len(txtEAN.Text) < 6 Then MsgBox "O EAN não pode ser um codigo criado", vbInformation, "Aviso do Sistema": txtEAN.Text = "": Exit Sub
 End If
+If EANInvalidoNoCadastro() Then Exit Sub
 
 If txtCodBarra.Text = "" Then MsgBox "Não será permitido cadastrar produto sem código de barra", vbInformation, "Aviso do Sistema": Exit Sub
 If txtDescricao.Text = "" Then ShowMsg "Digite a Descrição do produto", vbInformation: txtDescricao.SetFocus: Exit Sub
@@ -8493,6 +8495,26 @@ Private Sub txtCodBarra_LostFocus()
       End If
    End If
 
+   'Codigo com cara de EAN (8, 12, 13 ou 14 digitos) mas com digito verificador errado: antes virava SEM GTIN em
+   'silencio. Agora pergunta (provavel erro de digitacao do EAN).
+   If sEANDet = "" And CodigoSoDigitos(sCod) Then
+      Dim nLenAv As Integer
+      nLenAv = Len(sCod)
+      If nLenAv = 8 Or nLenAv = 12 Or nLenAv = 13 Or nLenAv = 14 Then
+         If Not GTINConfere(sCod) Then
+            If MsgBox("O codigo " & sCod & " parece um EAN (" & nLenAv & " digitos), mas o digito verificador nao confere" & _
+                      " (o ultimo digito deveria ser " & DigitoVerificadorGTIN(sCod) & ")." & vbCrLf & vbCrLf & _
+                      "SIM = usar como codigo interno (EAN fica SEM GTIN)" & vbCrLf & _
+                      "NAO = voltar e corrigir o codigo", _
+                      vbQuestion + vbYesNo + vbDefaultButton2, "Codigo de barras") = vbNo Then
+               txtEAN.Text = ""
+               On Error Resume Next
+               txtCodBarra.SetFocus
+               Exit Sub
+            End If
+         End If
+      End If
+   End If
    If sEANDet <> "" Then
       txtEAN.Text = sEANDet
    Else
@@ -8528,6 +8550,30 @@ Private Sub txtCodBarra_LostFocus()
    End If
 End Sub
 
+'True se a string tem so digitos 0-9 (e nao e vazia)
+Private Function CodigoSoDigitos(ByVal s As String) As Boolean
+   Dim i As Integer
+   If Len(s) = 0 Then Exit Function
+   For i = 1 To Len(s)
+      If Mid$(s, i, 1) < "0" Or Mid$(s, i, 1) > "9" Then Exit Function
+   Next i
+   CodigoSoDigitos = True
+End Function
+
+'Digito verificador (modulo 10) que o GTIN de 8/12/13/14 digitos deveria ter (considera todos os digitos menos o ultimo)
+Private Function DigitoVerificadorGTIN(ByVal s As String) As Integer
+   Dim i As Integer, n As Integer, soma As Long, peso As Integer
+   n = Len(s)
+   For i = 1 To n - 1
+      If ((n - i) Mod 2) = 1 Then peso = 3 Else peso = 1
+      soma = soma + Val(Mid$(s, i, 1)) * peso
+   Next i
+   DigitoVerificadorGTIN = (10 - (soma Mod 10)) Mod 10
+End Function
+
+Private Function GTINConfere(ByVal s As String) As Boolean
+   GTINConfere = (DigitoVerificadorGTIN(s) = Val(Right$(s, 1)))
+End Function
 Private Function ValidarEAN13(sEAN As String) As Boolean
    If Len(sEAN) <> 13 Then ValidarEAN13 = False: Exit Function
    Dim i As Integer, soma As Long, peso As Integer
@@ -8731,6 +8777,40 @@ txtdescricaoANP.Text = TirarEspaco(txtdescricaoANP.Text)
 End Sub
 
 
+'Valida o EAN/GTIN digitado: 8, 12, 13 ou 14 digitos e digito verificador (modulo 10). Vazio e "SEM GTIN" passam.
+'Devolve True (e avisa) quando o EAN esta invalido - a SEFAZ rejeita a NFC-e/NF-e com "cEAN invalido".
+Private Function EANInvalidoNoCadastro() As Boolean
+   Dim sEAN As String, n As Integer, i As Integer, soma As Long, peso As Integer, dv As Integer, sMsg As String
+   sEAN = Trim(txtEAN.Text)
+   If sEAN = "" Or UCase(sEAN) = "SEM GTIN" Then Exit Function
+
+   n = Len(sEAN)
+   For i = 1 To n
+      If Mid$(sEAN, i, 1) < "0" Or Mid$(sEAN, i, 1) > "9" Then sMsg = "O EAN deve ter somente numeros.": Exit For
+   Next i
+
+   If sMsg = "" Then
+      If n <> 8 And n <> 12 And n <> 13 And n <> 14 Then
+         sMsg = "O EAN deve ter 8, 12, 13 ou 14 digitos (este tem " & n & ")."
+      Else
+         soma = 0
+         For i = 1 To n - 1
+            If ((n - i) Mod 2) = 1 Then peso = 3 Else peso = 1
+            soma = soma + Val(Mid$(sEAN, i, 1)) * peso
+         Next i
+         dv = (10 - (soma Mod 10)) Mod 10
+         If dv <> Val(Mid$(sEAN, n, 1)) Then sMsg = "O digito verificador nao confere (o ultimo digito deveria ser " & dv & ")."
+      End If
+   End If
+
+   If sMsg <> "" Then
+      MsgBox "EAN invalido: " & sEAN & vbCrLf & vbCrLf & sMsg & vbCrLf & vbCrLf & _
+             "Confira o codigo na embalagem ou use SEM GTIN se o produto nao tiver codigo de barras valido.", vbExclamation, "Aviso do Sistema"
+      EANInvalidoNoCadastro = True
+      On Error Resume Next
+      txtEAN.SetFocus
+   End If
+End Function
 Private Sub txtEAN_KeyPress(KeyAscii As Integer)
 KeyAscii = aNumeros(KeyAscii, True)
 End Sub
@@ -8744,6 +8824,7 @@ If txtEAN.Text <> "SEM GTIN" Then
         txtCodBarra.SetFocus
         Exit Sub
     End If
+    EANInvalidoNoCadastro
 End If
 End Sub
 

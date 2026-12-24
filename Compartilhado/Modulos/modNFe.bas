@@ -237,7 +237,9 @@ Dim sResultado As String
     End If
 
     'se a SEFAZ citou um item especifico ([nItem:N] no texto da rejeicao), acrescenta a
-    'descricao do produto - evita ter que contar item por item numa nota com muitos produtos
+    'descricao do produto - evita ter que contar item por item numa nota com muitos produtos.
+    'nItem e a POSICAO do item no XML (1o, 2o...), nao o numero gravado na tabela: pega o N-esimo item em ordem
+    '(a numeracao da tabela pode ter buracos e apontava o produto errado)
     Dim iPosNItem As Long, iPosFim As Long, sNumItem As String, lNumItem As Long, sDescProd As String
     iPosNItem = InStr(Motivo, "[nItem:")
     If iPosNItem > 0 And Val(IdNota) <> 0 Then
@@ -247,9 +249,9 @@ Dim sResultado As String
             If IsNumeric(sNumItem) Then
                 lNumItem = CLng(sNumItem)
                 If EhNFCe Then
-                    sDescProd = SQLExecutaRetorno("SELECT TOP 1 DescricaoProduto FROM TbNFCe_Itens WHERE IdNFProd = " & Val(IdNota) & " AND IdNFProd_Item = " & lNumItem, "DescricaoProduto", "")
+                    sDescProd = SQLExecutaRetorno("SELECT TOP 1 DescricaoProduto FROM TbNFCe_Itens WHERE IdNFProd = " & Val(IdNota) & " AND IdNFProd_Item IN (SELECT TOP " & lNumItem & " IdNFProd_Item FROM TbNFCe_Itens WHERE IdNFProd = " & Val(IdNota) & " ORDER BY IdNFProd_Item) ORDER BY IdNFProd_Item DESC", "DescricaoProduto", "")
                 Else
-                    sDescProd = SQLExecutaRetorno("SELECT TOP 1 NomeProduto FROM NotaFiscalItens WHERE CodigoNota = " & Val(IdNota) & " AND ITEM = " & lNumItem, "NomeProduto", "")
+                    sDescProd = SQLExecutaRetorno("SELECT TOP 1 NomeProduto FROM NotaFiscalItens WHERE CodigoNota = " & Val(IdNota) & " AND ITEM IN (SELECT TOP " & lNumItem & " ITEM FROM NotaFiscalItens WHERE CodigoNota = " & Val(IdNota) & " ORDER BY ITEM) ORDER BY ITEM DESC", "NomeProduto", "")
                 End If
                 If sDescProd <> "" Then
                     sResultado = sResultado & vbNewLine & vbNewLine & "Produto do item " & lNumItem & ": " & sDescProd

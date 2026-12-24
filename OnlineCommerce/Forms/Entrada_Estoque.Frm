@@ -7237,7 +7237,18 @@ End If
       Compras_XML!ValorDuplicata = CDbl(Substitui(XMLDOC.selectNodes("nfeProc/NFe/infNFe/cobr/dup").item(0).selectNodes("vDup").item(0).Text, ".", ",", UM_A_UM))
    End If
 
+   Err.Clear   'erros anteriores (tags opcionais ausentes no XML) nao contam
    Compras_XML.Update
+   If Err.Number <> 0 Then
+      'ImportarXML roda com On Error Resume Next: um erro aqui passava calado e a tela dizia 'NF-e importada com sucesso'
+      'sem nenhum registro gravado (depois CriarEntradaEstoque avisava 'nenhum registro foi criado')
+      Dim sErrCab As String
+      sErrCab = Err.Description
+      Err.Clear
+      AvisoImportacao "Não foi possível gravar o cabeçalho da nota (EntradaEstoque):" & vbCrLf & vbCrLf & sErrCab & vbCrLf & vbCrLf & "Envie esta mensagem ao suporte.", vbCritical, vgAtencao
+      ImportarXML = False
+      Exit Function
+   End If
   '------------- FIM DO CADASTRO DA ENTRADA ------------------
       
       

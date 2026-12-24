@@ -8245,9 +8245,9 @@ If iRetorno Then
     Set sistNFe = New snfe.Util
     ConfiguraDLLNFeNFCe 65, "1", sistNFe
     If Not NFCeContingencia Then
-       Call sistNFe.DANFCeImprimir(xCaminhoXML, True, var_ImpNFCe, True, xCaminhoPDF, 0, False, False, "")
+       ImprimirDANFCeSeguro sistNFe, False
     Else
-       Call sistNFe.DANFCeOFFImprimir(xCaminhoXML, True, var_ImpNFCe, True, xCaminhoPDF, 0, False, False, "")
+       ImprimirDANFCeSeguro sistNFe, True
     End If
     GerarEImprimirNFCeParaPedido = True
 Else
@@ -8262,6 +8262,42 @@ If bTrans Then
 End If
 MsgBox "Erro ao gerar a NFCe: " & Err.Description, vbCritical, "Erro"
 End Function
+
+Private Sub ImprimirDANFCeSeguro(ByVal pSist As snfe.Util, ByVal pContingencia As Boolean)
+'imprime o DANFCe sem derrubar o fechamento da venda: se a impressora do config.ini nao existir neste computador, ou a DLL falhar ao imprimir, avisa em linguagem simples (a NFCe ja foi autorizada)
+Dim Prt As Printer
+Dim bAchou As Boolean
+Dim sErroImp As String
+
+If Trim(var_ImpNFCe) <> "" Then
+    For Each Prt In Printers
+        If Prt.DeviceName = var_ImpNFCe Then bAchou = True: Exit For
+    Next
+    If Not bAchou Then
+        MsgBox "A NFC-e foi autorizada, mas o cupom não foi impresso." & vbCrLf & vbCrLf & _
+               "A impressora '" & var_ImpNFCe & "' não foi encontrada neste computador." & vbCrLf & vbCrLf & _
+               "Confira se ela está instalada e ligada, ou se o nome em IMPRESSORA_NFCE no arquivo config.ini está igual ao nome da impressora no Windows." & vbCrLf & _
+               "Depois, reimprima o cupom em Consultar NFC-e.", vbExclamation, "Impressora não encontrada"
+        Exit Sub
+    End If
+End If
+
+On Error Resume Next
+If pContingencia Then
+    Call pSist.DANFCeOFFImprimir(xCaminhoXML, True, var_ImpNFCe, True, xCaminhoPDF, 0, False, False, "")
+Else
+    Call pSist.DANFCeImprimir(xCaminhoXML, True, var_ImpNFCe, True, xCaminhoPDF, 0, False, False, "")
+End If
+If Err.Number <> 0 Then
+    sErroImp = Err.Description
+    Err.Clear
+    On Error GoTo 0
+    MsgBox "A NFC-e foi autorizada, mas não foi possível imprimir o cupom na impressora '" & var_ImpNFCe & "'." & vbCrLf & vbCrLf & _
+           "Detalhe: " & sErroImp & vbCrLf & vbCrLf & _
+           "Reimprima o cupom em Consultar NFC-e.", vbExclamation, "Falha na impressão"
+End If
+On Error GoTo 0
+End Sub
 
 Private Function NFCeJaExisteParaPedido(ByVal pCodPedido As String) As Boolean
 'confere se ja existe uma NFCe emitida para esse pedido (mesma checagem em A VISTA e A PRAZO, so nomes de recordset diferiam)
@@ -9576,9 +9612,9 @@ If cboTipoPgto.Text = "À PRAZO" Then
                           iRetorno = ConfiguraDLLNFeNFCe(65, "1", sistNFe)
                             If vNFCeImprimir = "SIM" Then
                                 If Not NFCeContingencia Then
-                                   Call sistNFe.DANFCeImprimir(xCaminhoXML, True, var_ImpNFCe, True, xCaminhoPDF, 0, False, False, "")
+                                   ImprimirDANFCeSeguro sistNFe, False
                                 Else
-                                   Call sistNFe.DANFCeOFFImprimir(xCaminhoXML, True, var_ImpNFCe, True, xCaminhoPDF, 0, False, False, "")
+                                   ImprimirDANFCeSeguro sistNFe, True
                                 End If
                             End If
                        Else
@@ -9933,9 +9969,9 @@ ElseIf cboTipoPgto.Text = "À VISTA" Then
                           iRetorno = ConfiguraDLLNFeNFCe(65, "1", sistNFe)
                           If vNFCeImprimir = "SIM" Then
                                 If Not NFCeContingencia Then
-                                   Call sistNFe.DANFCeImprimir(xCaminhoXML, True, var_ImpNFCe, True, xCaminhoPDF, 0, False, False, "")
+                                   ImprimirDANFCeSeguro sistNFe, False
                                 Else
-                                   Call sistNFe.DANFCeOFFImprimir(xCaminhoXML, True, var_ImpNFCe, True, xCaminhoPDF, 0, False, False, "")
+                                   ImprimirDANFCeSeguro sistNFe, True
                                 End If
                           End If
                        Else
