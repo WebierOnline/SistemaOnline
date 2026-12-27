@@ -203,6 +203,11 @@ sErroCob = CStr(SQLExecutaRetorno("SELECT TOP 1 ISNULL(AutoUltimoErro, '') AS r 
            "AND AutoUltimaExecucao >= DATEADD(day, -2, GETDATE())", "r", ""))
 If Len(sErroCob) > 0 Then AddAlerta sTextos, sDestinos, "Cobrança automática por WhatsApp não enviou:~" & Left$(sErroCob, 120), "COBRANCA_WHATSAPP"
 
+'6) etiquetas de gôndola: produto com o preço de venda diferente do que saiu na etiqueta (script 212; sem a tabela = 0)
+Dim nGondola As Long
+nGondola = EtqContarPrecoMudou()
+If nGondola > 0 Then AddAlerta sTextos, sDestinos, nGondola & " produto(s) com preço diferente~da etiqueta de gôndola.", "GONDOLA_PRECO"
+
 GerarAlertasGerais = sTextos
 End Function
 

@@ -179,6 +179,10 @@ Select Case msDestinos(Index)
         Notas_Destinadas_Consulta.Show 1
     Case "COBRANCA_WHATSAPP"
         frmCobrancaRegua.Show 1
+    Case "GONDOLA_PRECO"
+        'abre as etiquetas de gondola ja na lista dos produtos com preco diferente da etiqueta, todos marcados
+        Etiquetas_Gondola.AbrirPrecoMudou
+        Etiquetas_Gondola.Show 1
 End Select
 End Sub
 

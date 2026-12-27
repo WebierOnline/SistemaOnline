@@ -97,6 +97,72 @@ Public Function EtqGarantirTabelaModelos() As Boolean
     EtqGarantirTabelaModelos = EtqTabelaModelosExiste()
 End Function
 
+'---- Preço impresso na gôndola (script 212) ----
+'Cada impressão grava o preço que saiu na etiqueta. Produto que já teve etiqueta e cujo preço de venda atual
+'ficou diferente entra no aviso "preço diferente da etiqueta de gôndola"; ao imprimir de novo, sai da lista.
+Private Const ETQ_VENDA_ATUAL As String = "(SELECT TOP 1 Produtos_Precos.VALOR_VV FROM Produtos_Precos " & _
+    "WHERE Produtos_Precos.COD_PRODUTO = p.codigo ORDER BY Produtos_Precos.CODIGO DESC)"
+
+'True se a tabela Etiquetas_Gondola_Precos existe (sem provocar a mensagem de erro do Database).
+Public Function EtqTabelaPrecosExiste() As Boolean
+    Dim rT As ADODB.Recordset
+    On Error GoTo Fim
+    Set rT = dbData.OpenRecordset("SELECT CASE WHEN OBJECT_ID('dbo.Etiquetas_Gondola_Precos', 'U') IS NULL THEN 0 ELSE 1 END AS existe")
+    If Not rT.EOF Then EtqTabelaPrecosExiste = (rT("existe") = 1)
+    rT.Close
+    Set rT = Nothing
+Fim:
+End Function
+
+'Cria a tabela Etiquetas_Gondola_Precos (igual ao script 212) quando ela ainda não existe. True se existe no fim.
+Public Function EtqGarantirTabelaPrecos() As Boolean
+    If EtqTabelaPrecosExiste() Then EtqGarantirTabelaPrecos = True: Exit Function
+    If Not dbData.Execute("CREATE TABLE dbo.Etiquetas_Gondola_Precos (" & _
+            "cod_produto INT NOT NULL CONSTRAINT PK_Etiquetas_Gondola_Precos PRIMARY KEY, " & _
+            "preco DECIMAL(16,2) NOT NULL, " & _
+            "impresso_em DATETIME NOT NULL CONSTRAINT DF_Etiquetas_Gondola_Precos_em DEFAULT GETDATE())") Then Exit Function
+    EtqGarantirTabelaPrecos = EtqTabelaPrecosExiste()
+End Function
+
+'Preço no formato do SQL (ponto decimal), para montar o comando.
+Public Function EtqPrecoSQL(ByVal c As Currency) As String
+    EtqPrecoSQL = Replace(Format$(c, "0.00"), ",", ".")
+End Function
+
+'Grava o preço que saiu na etiqueta de cada produto impresso. sItens = "cod=preco|cod=preco|" (preço com ponto).
+Public Sub EtqRegistrarPrecos(ByVal sItens As String)
+    Dim a() As String, k As Long, p As Long, sCod As String, sPreco As String, sCmd As String
+    If sItens = "" Then Exit Sub
+    If Not EtqGarantirTabelaPrecos() Then Exit Sub
+    a = Split(sItens, "|")
+    For k = 0 To UBound(a)
+        p = InStr(a(k), "=")
+        If p > 1 Then
+            sCod = Left$(a(k), p - 1)
+            sPreco = Mid$(a(k), p + 1)
+            sCmd = sCmd & "UPDATE dbo.Etiquetas_Gondola_Precos SET preco = " & sPreco & ", impresso_em = GETDATE() WHERE cod_produto = " & sCod & "; " & _
+                   "IF @@ROWCOUNT = 0 INSERT INTO dbo.Etiquetas_Gondola_Precos (cod_produto, preco) VALUES (" & sCod & ", " & sPreco & "); "
+            If Len(sCmd) > 30000 Then
+                dbData.Execute sCmd
+                sCmd = ""
+            End If
+        End If
+    Next
+    If sCmd <> "" Then dbData.Execute sCmd
+End Sub
+
+'Condição SQL (sobre produtos p e Etiquetas_Gondola_Precos g): produto ativo, com preço, diferente do impresso.
+Public Function EtqCondicaoPrecoMudou() As String
+    EtqCondicaoPrecoMudou = "p.ativo = 1 AND ISNULL(" & ETQ_VENDA_ATUAL & ", 0) > 0 AND ISNULL(" & ETQ_VENDA_ATUAL & ", 0) <> g.preco"
+End Function
+
+'Quantos produtos estão com o preço de venda diferente da etiqueta de gôndola (0 sem a tabela).
+Public Function EtqContarPrecoMudou() As Long
+    If Not EtqTabelaPrecosExiste() Then Exit Function
+    EtqContarPrecoMudou = Val(CStr(SQLExecutaRetorno("SELECT COUNT(*) r FROM produtos p " & _
+        "INNER JOIN dbo.Etiquetas_Gondola_Precos g ON g.cod_produto = p.codigo WHERE " & EtqCondicaoPrecoMudou(), "r", 0)))
+End Function
+
 'Lê um modelo da tabela Etiquetas_Modelos. Devolve False se não existir.
 Public Function EtqCarregarModelo(ByVal nCodigo As Long, m As EtqModelo) As Boolean
     Dim rM As ADODB.Recordset

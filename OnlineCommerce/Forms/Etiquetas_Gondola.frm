@@ -199,7 +199,46 @@ Begin VB.Form Etiquetas_Gondola
       CHECK           =   0   'False
       VALUE           =   0   'False
    End
-   Begin VB.Frame Frame4 
+   Begin ChamaleonBtn.chameleonButton cmdPrecoMudou
+      Height          =   315
+      Left            =   6420
+      TabIndex        =   54
+      ToolTipText     =   "Produtos com o preço de venda diferente do que saiu na etiqueta de gôndola"
+      Top             =   7680
+      Width           =   1695
+      _ExtentX        =   2990
+      _ExtentY        =   556
+      BTYPE           =   3
+      TX              =   "Preço Mudou"
+      ENAB            =   -1  'True
+      BeginProperty FONT {0BE35203-8F91-11CE-9DE3-00AA004BB851}
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      COLTYPE         =   1
+      FOCUSR          =   -1  'True
+      BCOL            =   12632256
+      BCOLO           =   12632256
+      FCOL            =   0
+      FCOLO           =   0
+      MCOL            =   12632256
+      MPTR            =   1
+      MICON           =   "Etiquetas_Gondola.frx":2668
+      UMCOL           =   -1  'True
+      SOFT            =   0   'False
+      PICPOS          =   0
+      NGREY           =   0   'False
+      FX              =   0
+      HAND            =   0   'False
+      CHECK           =   0   'False
+      VALUE           =   0   'False
+   End
+   Begin VB.Frame Frame4
       Caption         =   "Tipos/Códigos"
       BeginProperty Font 
          Name            =   "MS Sans Serif"
@@ -921,6 +960,57 @@ Dim sSQL As String
 Dim r As ADODB.Recordset
 Dim xProdutosSelecionados As String
 Dim xQtdImpressao As String   ' qtde de etiquetas por produto marcado, formato "|cod=qtd|cod=qtd"
+Private mbPrecoMudou As Boolean   'o grid mostra os produtos com preco diferente da etiqueta de gondola (botao Preco Mudou)
+
+'Chamado pelo popup de alertas (GONDOLA_PRECO) antes do Show: abre ja na lista do Preco Mudou.
+Public Sub AbrirPrecoMudou()
+    CarregarPrecoMudou True
+End Sub
+
+Private Sub cmdPrecoMudou_Click()
+    CarregarPrecoMudou True
+End Sub
+
+'Mostra so os produtos que ja tiveram etiqueta e cujo preco de venda atual ficou diferente do impresso,
+'e marca todos com 1 etiqueta (os ja marcados mantem a quantidade). Depois de imprimir, eles saem da lista.
+Private Sub CarregarPrecoMudou(ByVal bAvisarVazio As Boolean)
+    Dim rG As ADODB.Recordset, sCod As String, sCons As String, nQtd As Long
+
+    If Not EtqTabelaPrecosExiste() Then
+        If bAvisarVazio Then MsgBox "Ainda não há etiqueta de gôndola impressa com o preço gravado." & vbCrLf & _
+            "A partir da próxima impressão, o sistema avisa quando o preço de venda do produto mudar.", vbInformation, "Etiquetas de Gôndola"
+        Exit Sub
+    End If
+    If Not ExibirGidEtiquetas Then cmdGerarEtiquetas_Click
+
+    sCons = "SELECT p.NCM AS var_NCM, p.CFOP AS var_CFOP, p.ICMSCST AS var_ICMS, p.categoria AS var_cat, p.fabricante AS var_fab, " & _
+        "p.codigo AS var_cod, p.cod_barra AS var_codbarra, p.descricao AS var_desc, p.REF AS var_referencia, p.quant_estoque AS var_quant, p.UNID_MEDIDA AS var_UnidMed, " & _
+        "(SELECT TOP 1 Produtos_Precos.VALOR_VV FROM Produtos_Precos WHERE Produtos_Precos.COD_PRODUTO = p.codigo ORDER BY Produtos_Precos.CODIGO DESC) AS venda, " & _
+        "g.preco AS gondola " & _
+        "FROM produtos p INNER JOIN dbo.Etiquetas_Gondola_Precos g ON g.cod_produto = p.codigo " & _
+        "WHERE " & EtqCondicaoPrecoMudou() & " ORDER BY p.descricao"
+
+    Set rG = dbData.OpenRecordset(sCons)
+    Do While Not rG.EOF
+        sCod = CStr(rG("var_cod"))
+        If Not SelProcuraValor(xProdutosSelecionados, sCod) Then
+            SelAdicionaValor xProdutosSelecionados, sCod
+            SetQtdImpr sCod, 1
+        End If
+        nQtd = nQtd + 1
+        rG.MoveNext
+    Loop
+    If rG.State <> 0 Then rG.Close
+    Set rG = Nothing
+
+    mbPrecoMudou = True
+    Set rG = dbData.OpenRecordset(sCons)
+    Formatar_Grid_Etiquetas rG
+    If rG.State <> 0 Then rG.Close
+    Set rG = Nothing
+
+    If nQtd = 0 And bAvisarVazio Then MsgBox "Nenhum produto com o preço diferente da etiqueta de gôndola.", vbInformation, "Etiquetas de Gôndola"
+End Sub
 
 Private Sub LimparGrid2()
 Dim sSQL As String
@@ -1123,6 +1213,7 @@ cmdLocalizar_Click
 End Sub
 
 Private Sub cmdGerarEtiquetas_Click()
+    mbPrecoMudou = False
     ExibirGidEtiquetas = True
 
     cmdGerarEtiquetas.Visible = False
@@ -1189,6 +1280,7 @@ Private Sub cmdImprimirEtiqueta_Click()
     Dim m As EtqModelo, sLista As String, sZPL As String, sErro As String
     Dim rP As ADODB.Recordset, cVenda As Currency, sCod As String, sCodBarra As String
     Dim nEtq As Long, nProd As Long, nSemPreco As Long, sSemPreco As String
+    Dim sPrecos As String   '"cod=preco|" de cada produto impresso, para gravar o preco da gondola
 
     If cboImpressora.ListIndex < 0 Then
         MsgBox "Escolha a impressora de etiquetas.", vbExclamation, "Etiquetas de Gôndola"
@@ -1230,6 +1322,7 @@ Private Sub cmdImprimirEtiqueta_Click()
             sZPL = sZPL & EtqGondolaZPL(m, ValidateNull(rP("descricao")), cVenda, ValidateNull(rP("UNID_MEDIDA")), sCodBarra, GetQtdImpr(sCod))
             nProd = nProd + 1
             nEtq = nEtq + GetQtdImpr(sCod)
+            sPrecos = sPrecos & sCod & "=" & EtqPrecoSQL(cVenda) & "|"
         End If
         rP.MoveNext
     Loop
@@ -1253,7 +1346,13 @@ Private Sub cmdImprimirEtiqueta_Click()
     If EtqEnviarRaw(cboImpressora.Text, sZPL, sErro) Then
         EtqSalvarImpressora cboImpressora.Text
         EtqSalvarModelo m.Codigo
+        EtqRegistrarPrecos sPrecos
         MsgBox nEtq & " etiqueta(s) enviada(s) para a impressora.", vbInformation, "Etiquetas de Gôndola"
+        If mbPrecoMudou Then
+            'os impressos sairam da lista: desmarca e mostra o que ainda falta
+            cmdDesmarcar_Click
+            CarregarPrecoMudou False
+        End If
     Else
         MsgBox sErro, vbExclamation, "Etiquetas de Gôndola"
     End If
@@ -1445,6 +1544,7 @@ End Sub
 
 
 Private Sub cmdLocalizar_Click()
+mbPrecoMudou = False
 If bSuprimirBuscaEtq Then Exit Sub
 Dim varTipoMostrar As String
 
@@ -1673,6 +1773,7 @@ End Sub
 
 Private Sub Formatar_Grid_Etiquetas(rTabela As ADODB.Recordset)
 Dim i As Integer
+Dim bGondola As Boolean, fld As ADODB.Field
 
 LimparGrid
 picAguarde.Visible = True
@@ -1744,6 +1845,12 @@ With Grid
    .Redraw = False
    
    If Not rTabela Is Nothing Then
+      For Each fld In rTabela.Fields
+         If LCase$(fld.Name) = "gondola" Then bGondola = True
+      Next
+   End If
+   If bGondola Then .ColWidth(15) = 3200   'cabe "1,25  (gôndola 1,00)"
+   If Not rTabela Is Nothing Then
       Do While Not rTabela.EOF
          'ALINHAMENTO
          .ColAlignment(2) = 1
@@ -1761,6 +1868,7 @@ With Grid
          .TextMatrix(.rows - 1, 13) = ValidateNull(rTabela("var_referencia"))
          .TextMatrix(.rows - 1, 14) = ValidateNull(rTabela("var_quant"))
          .TextMatrix(.rows - 1, 15) = Format$(ValidateNull(rTabela("venda")), ocMONEY)
+         If bGondola Then .TextMatrix(.rows - 1, 15) = .TextMatrix(.rows - 1, 15) & "  (gôndola " & Format$(ValidateNull(rTabela("gondola")), ocMONEY) & ")"
          
          '.TextMatrix(.Rows - 1, 9) = ValidateNull(rTabela("var_quant"))
          '.TextMatrix(.Rows - 1, 11) = Format$(ValidateNull(rTabela("venda")), ocMONEY)
