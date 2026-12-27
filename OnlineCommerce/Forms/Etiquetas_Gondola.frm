@@ -1849,7 +1849,10 @@ With Grid
          If LCase$(fld.Name) = "gondola" Then bGondola = True
       Next
    End If
-   If bGondola Then .ColWidth(15) = 3200   'cabe "1,25  (gôndola 1,00)"
+   If bGondola Then   'preco da gondola na coluna VENDA: estreita a descricao para tudo caber na largura do grid
+      .ColWidth(6) = 5000
+      .ColWidth(15) = 3200
+   End If
    If Not rTabela Is Nothing Then
       Do While Not rTabela.EOF
          'ALINHAMENTO
