@@ -100,8 +100,12 @@ End Function
 '---- Preço impresso na gôndola (script 212) ----
 'Cada impressão grava o preço que saiu na etiqueta. Produto que já teve etiqueta e cujo preço de venda atual
 'ficou diferente entra no aviso "preço diferente da etiqueta de gôndola"; ao imprimir de novo, sai da lista.
-Private Const ETQ_VENDA_ATUAL As String = "(SELECT TOP 1 Produtos_Precos.VALOR_VV FROM Produtos_Precos " & _
-    "WHERE Produtos_Precos.COD_PRODUTO = p.codigo ORDER BY Produtos_Precos.CODIGO DESC)"
+'Subconsulta do preço de venda atual do produto p (o mesmo que sai na etiqueta).
+'Função, e não Const: no VB6 constante de módulo só pode ficar na seção de declarações, no início.
+Private Function EtqVendaAtualSQL() As String
+    EtqVendaAtualSQL = "(SELECT TOP 1 Produtos_Precos.VALOR_VV FROM Produtos_Precos " & _
+        "WHERE Produtos_Precos.COD_PRODUTO = p.codigo ORDER BY Produtos_Precos.CODIGO DESC)"
+End Function
 
 'True se a tabela Etiquetas_Gondola_Precos existe (sem provocar a mensagem de erro do Database).
 Public Function EtqTabelaPrecosExiste() As Boolean
@@ -153,7 +157,7 @@ End Sub
 
 'Condição SQL (sobre produtos p e Etiquetas_Gondola_Precos g): produto ativo, com preço, diferente do impresso.
 Public Function EtqCondicaoPrecoMudou() As String
-    EtqCondicaoPrecoMudou = "p.ativo = 1 AND ISNULL(" & ETQ_VENDA_ATUAL & ", 0) > 0 AND ISNULL(" & ETQ_VENDA_ATUAL & ", 0) <> g.preco"
+    EtqCondicaoPrecoMudou = "p.ativo = 1 AND ISNULL(" & EtqVendaAtualSQL() & ", 0) > 0 AND ISNULL(" & EtqVendaAtualSQL() & ", 0) <> g.preco"
 End Function
 
 'Quantos produtos estão com o preço de venda diferente da etiqueta de gôndola (0 sem a tabela).
