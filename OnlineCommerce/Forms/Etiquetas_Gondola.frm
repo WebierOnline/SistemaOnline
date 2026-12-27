@@ -1346,12 +1346,19 @@ Private Sub cmdImprimirEtiqueta_Click()
     If EtqEnviarRaw(cboImpressora.Text, sZPL, sErro) Then
         EtqSalvarImpressora cboImpressora.Text
         EtqSalvarModelo m.Codigo
-        EtqRegistrarPrecos sPrecos
-        MsgBox nEtq & " etiqueta(s) enviada(s) para a impressora.", vbInformation, "Etiquetas de Gôndola"
         If mbPrecoMudou Then
-            'os impressos sairam da lista: desmarca e mostra o que ainda falta
-            cmdDesmarcar_Click
-            CarregarPrecoMudou False
+            'lista do Preco Mudou: so marca como corrigido (grava o preco novo) se o usuario confirmar que saiu certo
+            If MsgBox(nEtq & " etiqueta(s) enviada(s) para a impressora." & vbCrLf & vbCrLf & _
+                      "As etiquetas saíram certas?" & vbCrLf & vbCrLf & _
+                      "Sim: os produtos ficam como corrigidos e saem da lista de preço diferente." & vbCrLf & _
+                      "Não: continuam na lista para imprimir de novo.", vbQuestion + vbYesNo, "Etiquetas de Gôndola") = vbYes Then
+                EtqRegistrarPrecos sPrecos
+                cmdDesmarcar_Click
+                CarregarPrecoMudou False
+            End If
+        Else
+            EtqRegistrarPrecos sPrecos
+            MsgBox nEtq & " etiqueta(s) enviada(s) para a impressora.", vbInformation, "Etiquetas de Gôndola"
         End If
     Else
         MsgBox sErro, vbExclamation, "Etiquetas de Gôndola"
