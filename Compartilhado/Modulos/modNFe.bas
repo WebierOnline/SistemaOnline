@@ -2135,10 +2135,16 @@ Public Function TransmitirNFCe(ByVal NumeroNota As Variant, ByVal SerieNF As Var
            End If
         End If
         
+        'Origem da mercadoria: no Simples (CRT 1) o ICMSCST de 3 digitos e so o CSOSN, sem a origem na frente;
+        'sem isso o 1o digito do CSOSN ia como origem (102 saia como estrangeira e 900 dava origem 9, invalida)
+        Dim sOrigICMS As String
+        sOrigICMS = Left(NFeItens!ICMSCST & "", 1)
+        If Left(Parametros!CRT, 1) = 1 And Len(Trim$(NFeItens!ICMSCST & "")) = 3 Then sOrigICMS = "0"
+        
         'desativei esse IF pq nao encontrei o campo TipoProduto na tabela de NFCeItens
         If vGasCounter = 1 Then
             If NFeCombustivel.RecordCount = 0 Then
-               iRetorno = sistNFCe.GerarItensImpostoEstadual(NFeItens!ValorTributos, Left(NFeItens!ICMSCST, 1), Right(NFeItens!ICMSCST, IIf(Left(Parametros!CRT, 1) = 1, 3, 2)), 3, NFeItens!Bc_Icms, NFeItens!Aliquota, NFeItens!Vlr_Icms, NFeItens!Bc_AliquotaReducao, _
+               iRetorno = sistNFCe.GerarItensImpostoEstadual(NFeItens!ValorTributos, sOrigICMS, Right(NFeItens!ICMSCST, IIf(Left(Parametros!CRT, 1) = 1, 3, 2)), 3, NFeItens!Bc_Icms, NFeItens!Aliquota, NFeItens!Vlr_Icms, NFeItens!Bc_AliquotaReducao, _
                                                              0, 0, 0, 5, 0, 0, NFeItens!BCSTRet, 0, NFeItens!ICMSSTRet, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, _
                                                              pAliqSN, vCredSN, 0, 0, 0, 0, mensagemAlerta, mensagemErro)
             Else
@@ -2149,7 +2155,7 @@ Public Function TransmitirNFCe(ByVal NumeroNota As Variant, ByVal SerieNF As Var
                infAdProd = "ICMS monofásico sobre combustíveis cobrado anteriormente conforme Convênio ICMS 199/2022. " + infAdProd
             End If
         Else
-            iRetorno = sistNFCe.GerarItensImpostoEstadual(NFeItens!ValorTributos, Left(NFeItens!ICMSCST, 1), Right(NFeItens!ICMSCST, IIf(Left(Parametros!CRT, 1) = 1, 3, 2)), 3, NFeItens!Bc_Icms, NFeItens!Aliquota, NFeItens!Vlr_Icms, NFeItens!Bc_AliquotaReducao, _
+            iRetorno = sistNFCe.GerarItensImpostoEstadual(NFeItens!ValorTributos, sOrigICMS, Right(NFeItens!ICMSCST, IIf(Left(Parametros!CRT, 1) = 1, 3, 2)), 3, NFeItens!Bc_Icms, NFeItens!Aliquota, NFeItens!Vlr_Icms, NFeItens!Bc_AliquotaReducao, _
                                                              0, 0, 0, 5, 0, 0, NFeItens!BCSTRet, 0, NFeItens!ICMSSTRet, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, _
                                                              pAliqSN, vCredSN, 0, 0, 0, 0, mensagemAlerta, mensagemErro)
         End If

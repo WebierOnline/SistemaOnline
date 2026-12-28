@@ -7923,7 +7923,12 @@ End If
                 cboConsProduto.Text = cboConsProduto.Text
             End If
         End If
-      sSQL = sSQL & "((produtos.cod_barra = '" & sConsProd & "') OR (produtos.EANCaixa = '" & sConsProd & "')) AND (produtos.codigo <> 1) ORDER BY " & INDICE
+      'filtro vazio virava EANCaixa = '' e trazia a tabela inteira (estourava a memoria do grid)
+      If sConsProd = "" Then
+         sSQL = sSQL & "(1 = 0) ORDER BY " & INDICE
+      Else
+         sSQL = sSQL & "((produtos.cod_barra = '" & sConsProd & "') OR (produtos.EANCaixa = '" & sConsProd & "')) AND (produtos.codigo <> 1) ORDER BY " & INDICE
+      End If
       Set r = dbData.OpenRecordset(sSQL)
       FormatarGrid_Produtos r
       If r.State <> 0 Then r.Close
@@ -7957,6 +7962,8 @@ End If
       Set r = Nothing
    
    ElseIf cboCriterios.Text = "DESCRIÇÃO" Then
+      'escolher o criterio ja dispara a busca: com o filtro vazio, LIKE '%%' trazia a tabela inteira e travava a tela
+      If Trim(cboConsProduto.Text) = "" Then vDescricao = "(1 = 0)"
       sSQL = sSQL & "(produtos.codigo <> 1) and " & vDescricao & " ORDER BY " & INDICE
       Set r = dbData.OpenRecordset(sSQL)
       FormatarGrid_Produtos r
