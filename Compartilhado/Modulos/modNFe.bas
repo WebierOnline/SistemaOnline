@@ -2117,7 +2117,7 @@ Public Function TransmitirNFCe(ByVal NumeroNota As Variant, ByVal SerieNF As Var
         infAdProd = Trim(infAdProd)
        
         iRetorno = sistNFCe.GerarItens(i, Trim$(NFeItens!IDProduto), RemoveAcento(NFeItens!DescricaoProduto), NFeItens!NCM, "", "", NFeItens!CodBarras, NFeItens!CodBarras, _
-                                       NFeItens!CFOP, NFeItens!QtdeMov, NFeItens!ValorUnit, NFeItens!UN, NFeItens!QtdeMov, NFeItens!ValorUnit, NFeItens!UN, Round(NFeItens!QtdeMov * NFeItens!ValorUnit, 2), NFeItens!ValorFrete, NFeItens!Desconto, NFeItens!ValorOutras, IIf(IsNull(NFeItens!ValorSeguro), 0, NFeItens!ValorSeguro), "", "", 0, "", "", "", "", "", IIf(NFeItens!CFOP = 1603, 0, 1), infAdProd, 0, "", 0, Round(NFeItens!QtdeMov * NFeItens!ValorUnit, 2), mensagemAlerta, mensagemErro)
+                                       NFeItens!CFOP, NFeItens!QtdeMov, NFeItens!ValorUnit, NFeItens!UN, NFeItens!QtdeMov, NFeItens!ValorUnit, NFeItens!UN, ValorItemNFCe(NFeItens!QtdeMov, NFeItens!ValorUnit), NFeItens!ValorFrete, NFeItens!Desconto, NFeItens!ValorOutras, IIf(IsNull(NFeItens!ValorSeguro), 0, NFeItens!ValorSeguro), "", "", 0, "", "", "", "", "", IIf(NFeItens!CFOP = 1603, 0, 1), infAdProd, 0, "", 0, ValorItemNFCe(NFeItens!QtdeMov, NFeItens!ValorUnit), mensagemAlerta, mensagemErro)
         
         GerarCAtivSNItem sistNFCe, NFeItens!IDProduto, SN_Campo(NFeItens, "cAtivSN", "")
 
@@ -3734,4 +3734,10 @@ Caifora:
     DownloadXML = False
     xCaminhoXML = ""
     Set sistNFe = Nothing
+End Function
+
+'Valor do item arredondado como o PDV/SQL (meio centavo sobe).
+'O Round do VB6 arredonda meio centavo para o par (24,465 -> 24,46) e o total difere da soma dos itens.
+Private Function ValorItemNFCe(ByVal Qtde As Variant, ByVal Unit As Variant) As Variant
+    ValorItemNFCe = Int(CDec(Qtde) * CDec(Unit) * 100 + CDec(1) / 2) / 100
 End Function
