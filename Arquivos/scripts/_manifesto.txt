@@ -208,3 +208,4 @@
 210|Categoria - Preencher 19.sql|GERAL
 211|AlterIndex_EntradaEstoque_NumeroNota_PorFornecedor.sql|GERAL
 212|Etiquetas_Gondola_Precos - Criar Tabela.sql|GERAL
+213|AlterTable_Fornecedor_AddColunasEndereco.sql|GERAL
