@@ -268,7 +268,7 @@ End Function
 
 '==============================================================================
 ' EMISSAO: contexto da nota e dados por item (usado por modNFe)
-' Vigencia: as regras do Simples so entram a partir de 01/01/2027. Para testar em
+' Vigencia: as regras do Simples so entram a partir de 01/03/2027 (Res. CGSN 200/2026 suspendeu janeiro e fevereiro). Para testar em
 ' homologacao antes disso, crie o arquivo vazio SN_HOMOLOG.txt na pasta do sistema.
 '==============================================================================
 
@@ -286,7 +286,7 @@ semcampo:
 End Function
 
 Public Function SN_Vigente(ByVal dtEmissao As Date) As Boolean
-    SN_Vigente = (dtEmissao >= DateSerial(2027, 1, 1))
+    SN_Vigente = (dtEmissao >= DateSerial(2027, 3, 1))
     If Not SN_Vigente Then
         On Error Resume Next
         SN_Vigente = (Dir$(App.Path & "\SN_HOMOLOG.txt") <> "")

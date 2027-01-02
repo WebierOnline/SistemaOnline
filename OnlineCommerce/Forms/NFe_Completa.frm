@@ -10784,6 +10784,23 @@ For i = 1 To GridPedidos.rows - 1
     End If
 Next i
 
+'Avisa se algum pedido marcado ja tem cupom (NFC-e) autorizado; o usuario decide se converte mesmo assim
+Dim sCupons As String, lCupom As Long
+For i = 1 To GridPedidos.rows - 1
+    If GridPedidos.RowData(i) = 1 And GridPedidos.TextMatrix(i, 2) <> "SIM" Then
+        lCupom = Val(SQLExecutaRetorno("SELECT TOP 1 NumeNota AS n FROM TbNFCe WHERE Num_OS_VD_Origem = " & Val(GridPedidos.TextMatrix(i, 1)) & _
+                                       " AND NFCeEnviada = 1 AND NFCeCancelada = 0 AND Inutilizada = 0", "n", "0"))
+        If lCupom > 0 Then sCupons = sCupons & vbCrLf & "Pedido " & Val(GridPedidos.TextMatrix(i, 1)) & ": cupom n" & Chr(186) & " " & lCupom
+    End If
+Next i
+If Len(sCupons) > 0 Then
+    LockWindowUpdate 0
+    If MsgBox("J" & Chr(225) & " existe cupom fiscal (NFC-e) autorizado para:" & vbCrLf & sCupons & vbCrLf & vbCrLf & _
+              "Gerar a NF-e pode registrar a mesma venda duas vezes no fisco. Confirme com o contador (a nota de venda j" & Chr(225) & " em cupom usa o CFOP 5929/6929)." & vbCrLf & vbCrLf & _
+              "Deseja converter assim mesmo?", vbExclamation + vbYesNo + vbDefaultButton2, "Online Commerce") = vbNo Then Exit Sub
+    If mbDaOS Then LockWindowUpdate Me.hwnd
+End If
+
 Dim bUnirEmUmaNota As Boolean
 bUnirEmUmaNota = False
 

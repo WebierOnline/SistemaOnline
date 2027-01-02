@@ -111,9 +111,17 @@ r.vEntradas = SomaSQL("SELECT SUM(ValorNota) FROM EntradaEstoque WHERE " & CondP
 'SAIDAS FISCAIS: NFCe + NFe (NFe so de saida, sem devolucao/ajuste; entrada propria fica de fora)
 r.vNFCe = SomaSQL("SELECT SUM(Valor_NF_Prod - DescontoPromocional) FROM TbNFCe WHERE (NFCeEnviada = 1) AND (NFCeCancelada = 0) " & _
                   "AND (Inutilizada = 0) AND " & CondPeriodo("DataEmissao", bMensal, nMes, nAno))
-r.vNFe = SomaSQL("SELECT SUM(ValorNota) FROM NotaFiscal WHERE (Enviada = 1) AND (Cancelada = 0) " & _
-                 "AND (ISNULL(CONVERT(varchar(1), TipoDocumento), '1') = '1') " & _
-                 "AND (ISNULL(LEFT(FinalidadeEmissaoNFe, 1), '') NOT IN ('3', '4')) AND " & CondPeriodo("DataEmissao", bMensal, nMes, nAno))
+'venda que ja tem cupom e depois virou NF-e conta uma vez so: de cada nota sai a parte dos itens de pedido com
+'NFC-e autorizada (ou com CFOP 5929/6929)
+r.vNFe = SomaSQL("SELECT SUM(x.ValorNota * (x.Total - x.NoCupom) / x.Total) FROM (" & _
+                 "SELECT n.CodigoNota, n.ValorNota, SUM(i.ValorTotalBruto) AS Total, " & _
+                 "SUM(CASE WHEN c.Pedido IS NOT NULL OR CONVERT(varchar(10), i.CFOP) IN ('5929','6929') THEN i.ValorTotalBruto ELSE 0 END) AS NoCupom " & _
+                 "FROM NotaFiscal n INNER JOIN NotaFiscalItens i ON i.CodigoNota = n.CodigoNota " & _
+                 "LEFT JOIN (SELECT DISTINCT Num_OS_VD_Origem AS Pedido FROM TbNFCe WHERE (NFCeEnviada = 1) AND (NFCeCancelada = 0) " & _
+                 "AND (Inutilizada = 0)) c ON c.Pedido = i.Cod_Pedido AND i.Cod_Pedido > 0 " & _
+                 "WHERE (n.Enviada = 1) AND (n.Cancelada = 0) AND (ISNULL(CONVERT(varchar(1), n.TipoDocumento), '1') = '1') " & _
+                 "AND (ISNULL(LEFT(n.FinalidadeEmissaoNFe, 1), '') NOT IN ('3', '4')) AND " & CondPeriodo("n.DataEmissao", bMensal, nMes, nAno) & _
+                 " GROUP BY n.CodigoNota, n.ValorNota) x WHERE x.Total > 0")
 r.vTotalSaidas = r.vNFCe + r.vNFe
 
 'METAS: 1 = entradas + 25%; 2 = recebimentos; 3 = a maior entre a 1 e a 2
@@ -261,7 +269,7 @@ LinhaRel "Falta emitir para o mínimo", Format(r.vRestante1, ocMONEY), True
 LinhaRel "Falta emitir para igualar o que recebi", Format(r.vRestante2, ocMONEY), True
 
 RF_LinhaAdd " ", "", False, 6
-RF_LinhaAdd "NF-e: somente notas de saída enviadas (sem canceladas, devoluções, ajustes e entradas próprias).", "", False, 7
+RF_LinhaAdd "NF-e: somente notas de saída enviadas (sem canceladas, devoluções, ajustes e entradas próprias). Venda com cupom conta uma vez.", "", False, 7
 RF_LinhaAdd "NFC-e: somente notas enviadas (sem canceladas e inutilizadas).", "", False, 7
 If r.bUsaOS Then RF_LinhaAdd "OS: terminadas no período. NFS-e: autorizadas, pela competência (não entram nas metas).", "", False, 7
 End Sub

@@ -15,7 +15,7 @@ Begin VB.Form Empresa_RBT12Simples
    StartUpPosition =   1  'CenterOwner
    Begin VB.Label lblInfo 
       BackStyle       =   0  'Transparent
-      Caption         =   "RBT12 = receita bruta dos 12 meses anteriores ao mes da apuracao (o valor do PGDAS-D e a fonte oficial). Usado na emissao a partir de 01/01/2027."
+      Caption         =   "RBT12 = receita bruta dos 12 meses anteriores ao mes anterior ao da apuracao (o valor do PGDAS-D e a fonte oficial). Usado na emissao a partir de 01/03/2027."
       ForeColor       =   &H00606060&
       Height          =   615
       Left            =   240
@@ -575,24 +575,34 @@ Private Sub cboAnexo_Click()
     If Not mCarregando Then AtualizarPrevia
 End Sub
 
-'Sugestao: soma NF-e (saida) e NFC-e autorizadas e nao canceladas dos 12 meses antes do mes da competencia
+'Sugestao: soma NF-e (saida) e NFC-e autorizadas e nao canceladas, menos as devolucoes de venda,
+'dos 12 meses anteriores ao mes anterior ao da competencia (ex.: 03/2027 = 02/2026 a 01/2027)
+'Venda que tem cupom e depois virou NF-e conta uma vez so (pelo cupom)
 Private Sub cmdCalcular_Click()
     Dim r As ADODB.Recordset, sComp As String, dIni As Date, dFim As Date
-    Dim dTot As Double, sIni As String, sFim As String
+    Dim dTot As Double, dDev As Double, sIni As String, sFim As String
     On Error GoTo erro
     sComp = CompAAAAMM(txtComp.Text)
     If sComp = "" Then
         MsgBox "Informe a competencia (MM/AAAA).", vbExclamation, "Aviso"
         Exit Sub
     End If
-    dFim = DateSerial(CLng(Left$(sComp, 4)), CLng(Right$(sComp, 2)), 1)
+    'dFim fica fora da soma: e o 1o dia do mes anterior ao da competencia
+    dFim = DateSerial(CLng(Left$(sComp, 4)), CLng(Right$(sComp, 2)) - 1, 1)
     dIni = DateAdd("m", -12, dFim)
     sIni = Format$(dIni, "yyyymmdd")
     sFim = Format$(dFim, "yyyymmdd")
 
-    Set r = dbData.OpenRecordset("SELECT ISNULL(SUM(ValorNota), 0) AS T FROM NotaFiscal WHERE TipoDocumento = 1 AND ISNULL(Cancelada, 0) = 0 " & _
-        "AND LEN(ISNULL(NumeroProtocolo, '')) > 1 AND ISNULL(FinalidadeEmissaoNFe, '') LIKE '1%' " & _
-        "AND DataEmissao >= '" & sIni & "' AND DataEmissao < '" & sFim & "'")
+    'NF-e: de cada nota desconta a parte dos itens ja contados em cupom (pedido com NFC-e autorizada ou CFOP 5929/6929)
+    Set r = dbData.OpenRecordset("SELECT ISNULL(SUM(x.ValorNota * (x.Total - x.NoCupom) / x.Total), 0) AS T FROM (" & _
+        "SELECT n.CodigoNota, n.ValorNota, SUM(i.ValorTotalBruto) AS Total, " & _
+        "SUM(CASE WHEN c.Pedido IS NOT NULL OR CONVERT(varchar(10), i.CFOP) IN ('5929','6929') THEN i.ValorTotalBruto ELSE 0 END) AS NoCupom " & _
+        "FROM NotaFiscal n INNER JOIN NotaFiscalItens i ON i.CodigoNota = n.CodigoNota " & _
+        "LEFT JOIN (SELECT DISTINCT Num_OS_VD_Origem AS Pedido FROM TbNFCe WHERE TipoNF = 'S' AND ISNULL(Cancelada, 0) = 0 " & _
+        "AND ISNULL(NFCeCancelada, 0) = 0 AND LEN(ISNULL(NFCeProtocolo, '')) > 1) c ON c.Pedido = i.Cod_Pedido AND i.Cod_Pedido > 0 " & _
+        "WHERE n.TipoDocumento = 1 AND ISNULL(n.Cancelada, 0) = 0 AND LEN(ISNULL(n.NumeroProtocolo, '')) > 1 " & _
+        "AND ISNULL(n.FinalidadeEmissaoNFe, '') LIKE '1%' AND n.DataEmissao >= '" & sIni & "' AND n.DataEmissao < '" & sFim & "' " & _
+        "GROUP BY n.CodigoNota, n.ValorNota) x WHERE x.Total > 0")
     If Not r Is Nothing Then
         If Not r.EOF Then dTot = dTot + CDbl(r("T"))
     End If
@@ -602,12 +612,22 @@ Private Sub cmdCalcular_Click()
     If Not r Is Nothing Then
         If Not r.EOF Then dTot = dTot + CDbl(r("T"))
     End If
+    'Devolucao de venda: NF-e de entrada autorizada com CFOP de devolucao (devolucao de compra e saida e nao entra)
+    Set r = dbData.OpenRecordset("SELECT ISNULL(SUM(n.ValorNota), 0) AS T FROM NotaFiscal n WHERE n.TipoDocumento = 0 AND ISNULL(n.Cancelada, 0) = 0 " & _
+        "AND LEN(ISNULL(n.NumeroProtocolo, '')) > 1 AND n.DataEmissao >= '" & sIni & "' AND n.DataEmissao < '" & sFim & "' " & _
+        "AND EXISTS (SELECT 1 FROM NotaFiscalItens i WHERE i.CodigoNota = n.CodigoNota AND CONVERT(varchar(10), i.CFOP) IN " & _
+        "('1201','1202','1410','1411','1660','1661','1662','2201','2202','2410','2411','2660','2661','2662'))")
+    If Not r Is Nothing Then
+        If Not r.EOF Then dDev = CDbl(r("T"))
+    End If
+    dTot = dTot - dDev
+    If dTot < 0 Then dTot = 0
 
     mCarregando = True
     txtRBT12.Text = Format$(dTot, "#,##0.00")
     mCarregando = False
     mOrigem = "SISTEMA"
-    lblOrigem.Caption = "Sugestao pelo sistema: notas de " & Format$(dIni, "mm/yyyy") & " a " & Format$(DateAdd("m", -1, dFim), "mm/yyyy") & ". Nao inclui receitas de fora do sistema. Confira com o PGDAS-D."
+    lblOrigem.Caption = "Sistema: notas de " & Format$(dIni, "mm/yyyy") & " a " & Format$(DateAdd("m", -1, dFim), "mm/yyyy") & ", menos devolucoes (R$ " & Format$(dDev, "#,##0.00") & "). Nao inclui receitas de fora. Confira com o PGDAS-D."
     AtualizarPrevia
     Exit Sub
 erro:
